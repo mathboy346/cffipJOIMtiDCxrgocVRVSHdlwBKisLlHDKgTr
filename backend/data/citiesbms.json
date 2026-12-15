@@ -1,0 +1,6056 @@
+[
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Mumbai",
+    "StateCode": "MH",
+    "RegionCode": "MUMBAI",
+    "RegionSlug": "mumbai",
+    "GeoHash": "te7",
+    "Lat": "19.076",
+    "Long": "72.8777",
+    "RegionNorm": "mumbai"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vizag (Visakhapatnam)",
+    "StateCode": "AP",
+    "RegionCode": "VIZA",
+    "RegionSlug": "vizag-visakhapatnam",
+    "GeoHash": "tg5",
+    "Lat": "17.686816",
+    "Long": "83.218482"
+  },
+  {
+    "StateName": "Delhi",
+    "RegionName": "Delhi-NCR",
+    "StateCode": "DL",
+    "RegionCode": "NCR",
+    "RegionSlug": "national-capital-region-ncr",
+    "GeoHash": "ttn",
+    "Lat": "28.6139",
+    "Long": "77.209",
+    "RegionNorm": "delhi ncr"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bengaluru",
+    "StateCode": "KT",
+    "RegionCode": "BANG",
+    "RegionSlug": "bengaluru",
+    "GeoHash": "tdr",
+    "Lat": "12.971599",
+    "Long": "77.594563",
+    "RegionNorm": "bengaluru"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Hyderabad",
+    "StateCode": "TG",
+    "RegionCode": "HYD",
+    "RegionSlug": "hyderabad",
+    "GeoHash": "tep",
+    "Lat": "17.385044",
+    "Long": "78.486671",
+    "RegionNorm": "hyderabad"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Chandigarh",
+    "StateCode": "PB",
+    "RegionCode": "CHD",
+    "RegionSlug": "chandigarh",
+    "GeoHash": "ttq",
+    "Lat": "30.733315",
+    "Long": "76.779418",
+    "RegionNorm": "chandigarh"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Ahmedabad",
+    "StateCode": "GJ",
+    "RegionCode": "AHD",
+    "RegionSlug": "ahmedabad",
+    "GeoHash": "ts5",
+    "Lat": "23.039568",
+    "Long": "72.566005",
+    "RegionNorm": "ahmedabad"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Pune",
+    "StateCode": "MH",
+    "RegionCode": "PUNE",
+    "RegionSlug": "pune",
+    "GeoHash": "tek",
+    "Lat": "18.52043",
+    "Long": "73.856744",
+    "RegionNorm": "pune"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Chennai",
+    "StateCode": "TN",
+    "RegionCode": "CHEN",
+    "RegionSlug": "chennai",
+    "GeoHash": "tf3",
+    "Lat": "13.056",
+    "Long": "80.206",
+    "RegionNorm": "chennai"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Kolkata",
+    "StateCode": "WB",
+    "RegionCode": "KOLK",
+    "RegionSlug": "kolkata",
+    "GeoHash": "tun",
+    "Lat": "22.641",
+    "Long": "88.411",
+    "RegionNorm": "kolkata"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kochi",
+    "StateCode": "KL",
+    "RegionCode": "KOCH",
+    "RegionSlug": "kochi",
+    "GeoHash": "t9y",
+    "Lat": "9.931233",
+    "Long": "76.267304",
+    "RegionNorm": "kochi"
+  },
+  {
+    "StateName": "Tripura",
+    "RegionName": "Agartala",
+    "StateCode": "TR",
+    "RegionCode": "AGAR",
+    "RegionSlug": "agartala",
+    "GeoHash": "wh0",
+    "Lat": "23.8333",
+    "Long": "91.2667",
+    "RegionNorm": "agartala"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Agra",
+    "StateCode": "UP",
+    "RegionCode": "AGRA",
+    "RegionSlug": "agra",
+    "GeoHash": "tsz",
+    "Lat": "27.17667",
+    "Long": "78.008075",
+    "RegionNorm": "agra"
+  },
+  {
+    "StateName": "Mizoram",
+    "RegionName": "Aizawl",
+    "StateCode": "MZ",
+    "RegionCode": "AIZW",
+    "RegionSlug": "aizawl",
+    "GeoHash": "wh1",
+    "Lat": "23.7307",
+    "Long": "92.7173",
+    "RegionNorm": "aizawl"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Ajmer",
+    "StateCode": "RJ",
+    "RegionCode": "AJMER",
+    "RegionSlug": "ajmer",
+    "GeoHash": "tst",
+    "Lat": "26.45",
+    "Long": "74.64",
+    "RegionNorm": "ajmer"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Aligarh",
+    "StateCode": "UP",
+    "RegionCode": "ALI",
+    "RegionSlug": "aligarh",
+    "GeoHash": "tsz",
+    "Lat": "27.89381",
+    "Long": "78.068138",
+    "RegionNorm": "aligarh"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Amritsar",
+    "StateCode": "PB",
+    "RegionCode": "AMRI",
+    "RegionSlug": "amritsar",
+    "GeoHash": "ttt",
+    "Lat": "31.633979",
+    "Long": "74.872264",
+    "RegionNorm": "amritsar"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Asansol",
+    "StateCode": "WB",
+    "RegionCode": "ASANSOL",
+    "RegionSlug": "asansol",
+    "GeoHash": "tuj",
+    "Lat": "23.6739",
+    "Long": "86.9524",
+    "RegionNorm": "asansol"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Bareilly",
+    "StateCode": "UP",
+    "RegionCode": "BARE",
+    "RegionSlug": "bareilly",
+    "GeoHash": "tv0",
+    "Lat": "28.364",
+    "Long": "79.415",
+    "RegionNorm": "bareilly"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Bhopal",
+    "StateCode": "MP",
+    "RegionCode": "BHOP",
+    "RegionSlug": "bhopal",
+    "GeoHash": "tsp",
+    "Lat": "23.259933",
+    "Long": "77.412615",
+    "RegionNorm": "bhopal"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Bhubaneswar",
+    "StateCode": "OR",
+    "RegionCode": "BHUB",
+    "RegionSlug": "bhubaneswar",
+    "GeoHash": "tgt",
+    "Lat": "20.296059",
+    "Long": "85.82454",
+    "RegionNorm": "bhubaneswar"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Bilaspur",
+    "StateCode": "CG",
+    "RegionCode": "BILA",
+    "RegionSlug": "bilaspur",
+    "GeoHash": "tgf",
+    "Lat": "22.063077",
+    "Long": "82.103576",
+    "RegionNorm": "bilaspur"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Bokaro",
+    "StateCode": "JH",
+    "RegionCode": "BOKA",
+    "RegionSlug": "bokaro",
+    "GeoHash": "tuj",
+    "Lat": "23.6693",
+    "Long": "86.1511",
+    "RegionNorm": "bokaro"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Coimbatore",
+    "StateCode": "TN",
+    "RegionCode": "COIM",
+    "RegionSlug": "coimbatore",
+    "GeoHash": "t9y",
+    "Lat": "11.016845",
+    "Long": "76.955832",
+    "RegionNorm": "coimbatore"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Cuttack",
+    "StateCode": "OR",
+    "RegionCode": "CUTT",
+    "RegionSlug": "cuttack",
+    "GeoHash": "tgt",
+    "Lat": "20.4625",
+    "Long": "85.883",
+    "RegionNorm": "cuttack"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Dehradun",
+    "StateCode": "UK",
+    "RegionCode": "DEH",
+    "RegionSlug": "dehradun",
+    "GeoHash": "ttr",
+    "Lat": "30.316495",
+    "Long": "78.032192",
+    "RegionNorm": "dehradun"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Dhanbad",
+    "StateCode": "JH",
+    "RegionCode": "DHAN",
+    "RegionSlug": "dhanbad",
+    "GeoHash": "tuj",
+    "Lat": "23.795653",
+    "Long": "86.430386",
+    "RegionNorm": "dhanbad"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Durgapur",
+    "StateCode": "WB",
+    "RegionCode": "DURGA",
+    "RegionSlug": "durgapur",
+    "GeoHash": "tun",
+    "Lat": "23.48",
+    "Long": "87.32",
+    "RegionNorm": "durgapur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Erode",
+    "StateCode": "TN",
+    "RegionCode": "EROD",
+    "RegionSlug": "erode",
+    "GeoHash": "tdp",
+    "Lat": "11.340399",
+    "Long": "77.716942",
+    "RegionNorm": "erode"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Gorakhpur",
+    "StateCode": "UP",
+    "RegionCode": "GRKP",
+    "RegionSlug": "gorakhpur",
+    "GeoHash": "tug",
+    "Lat": "26.760555",
+    "Long": "83.373168",
+    "RegionNorm": "gorakhpur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Guntur",
+    "StateCode": "AP",
+    "RegionCode": "GUNT",
+    "RegionSlug": "guntur",
+    "GeoHash": "tfc",
+    "Lat": "16.3008",
+    "Long": "80.4428",
+    "RegionNorm": "guntur"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Guwahati",
+    "StateCode": "AS",
+    "RegionCode": "GUW",
+    "RegionSlug": "guwahati",
+    "GeoHash": "wh9",
+    "Lat": "26.144435",
+    "Long": "91.733179",
+    "RegionNorm": "guwahati"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Gwalior",
+    "StateCode": "MP",
+    "RegionCode": "GWAL",
+    "RegionSlug": "gwalior",
+    "GeoHash": "tsx",
+    "Lat": "26.218287",
+    "Long": "78.182831",
+    "RegionNorm": "gwalior"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Haldwani",
+    "StateCode": "UK",
+    "RegionCode": "HALD",
+    "RegionSlug": "haldwani",
+    "GeoHash": "tv0",
+    "Lat": "29.2183",
+    "Long": "79.513",
+    "RegionNorm": "haldwani"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Haridwar",
+    "StateCode": "UK",
+    "RegionCode": "HRDR",
+    "RegionSlug": "haridwar",
+    "GeoHash": "ttr",
+    "Lat": "29.945691",
+    "Long": "78.164248",
+    "RegionNorm": "haridwar"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Howrah",
+    "StateCode": "WB",
+    "RegionCode": "HWRH",
+    "RegionSlug": "howrah",
+    "GeoHash": "tun",
+    "Lat": "22.5958",
+    "Long": "88.2636",
+    "RegionNorm": "howrah"
+  },
+  {
+    "StateName": "Manipur",
+    "RegionName": "Imphal",
+    "StateCode": "MN",
+    "RegionCode": "IMPH",
+    "RegionSlug": "imphal",
+    "GeoHash": "wh6",
+    "Lat": "24.806134",
+    "Long": "93.86637",
+    "RegionNorm": "imphal"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Indore",
+    "StateCode": "MP",
+    "RegionCode": "IND",
+    "RegionSlug": "indore",
+    "GeoHash": "tsj",
+    "Lat": "22.7287",
+    "Long": "75.8654",
+    "RegionNorm": "indore"
+  },
+  {
+    "StateName": "Arunachal Pradesh",
+    "RegionName": "Itanagar",
+    "StateCode": "AR",
+    "RegionCode": "ITNG",
+    "RegionSlug": "itanagar",
+    "GeoHash": "whf",
+    "Lat": "27.084223",
+    "Long": "93.605238",
+    "RegionNorm": "itanagar"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Jabalpur",
+    "StateCode": "MP",
+    "RegionCode": "JABL",
+    "RegionSlug": "jabalpur",
+    "GeoHash": "tu0",
+    "Lat": "23.1667",
+    "Long": "79.95",
+    "RegionNorm": "jabalpur"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Jaipur",
+    "StateCode": "RJ",
+    "RegionCode": "JAIP",
+    "RegionSlug": "jaipur",
+    "GeoHash": "tsv",
+    "Lat": "26.912417",
+    "Long": "75.787288",
+    "RegionNorm": "jaipur"
+  },
+  {
+    "StateName": "Jammu and Kashmir",
+    "RegionName": "Jammu",
+    "StateCode": "JK",
+    "RegionCode": "JAMM",
+    "RegionSlug": "jammu",
+    "GeoHash": "twn",
+    "Lat": "34.024288",
+    "Long": "76.092468",
+    "RegionNorm": "jammu"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Jamshedpur",
+    "StateCode": "JH",
+    "RegionCode": "JMDP",
+    "RegionSlug": "jamshedpur",
+    "GeoHash": "tuj",
+    "Lat": "22.805235",
+    "Long": "86.207356",
+    "RegionNorm": "jamshedpur"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Jodhpur",
+    "StateCode": "RJ",
+    "RegionCode": "JODH",
+    "RegionSlug": "jodhpur",
+    "GeoHash": "tse",
+    "Lat": "26.238947",
+    "Long": "73.024309",
+    "RegionNorm": "jodhpur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kakinada",
+    "StateCode": "AP",
+    "RegionCode": "KAKI",
+    "RegionSlug": "kakinada",
+    "GeoHash": "tg4",
+    "Lat": "16.945181",
+    "Long": "82.238647",
+    "RegionNorm": "kakinada"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kannur",
+    "StateCode": "KL",
+    "RegionCode": "KANN",
+    "RegionSlug": "kannur",
+    "GeoHash": "tdj",
+    "Lat": "11.9709",
+    "Long": "75.6208",
+    "RegionNorm": "kannur"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Kanpur",
+    "StateCode": "UP",
+    "RegionCode": "KANP",
+    "RegionSlug": "kanpur",
+    "GeoHash": "tu9",
+    "Lat": "26.4634",
+    "Long": "80.3229",
+    "RegionNorm": "kanpur"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Karimnagar",
+    "StateCode": "TG",
+    "RegionCode": "KARIM",
+    "RegionSlug": "karimnagar",
+    "GeoHash": "tg2",
+    "Lat": "18.5962",
+    "Long": "79.2902",
+    "RegionNorm": "karimnagar"
+  },
+  {
+    "StateName": "Nagaland",
+    "RegionName": "Kohima",
+    "StateCode": "NL",
+    "RegionCode": "KOHI",
+    "RegionSlug": "kohima",
+    "GeoHash": "whd",
+    "Lat": "25.6586",
+    "Long": "94.1053",
+    "RegionNorm": "kohima"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kollam",
+    "StateCode": "KL",
+    "RegionCode": "KOLM",
+    "RegionSlug": "kollam",
+    "GeoHash": "t9w",
+    "Lat": "8.8932",
+    "Long": "76.6141",
+    "RegionNorm": "kollam"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Kota",
+    "StateCode": "RJ",
+    "RegionCode": "KOTA",
+    "RegionSlug": "kota",
+    "GeoHash": "tsm",
+    "Lat": "25.169511",
+    "Long": "75.85399",
+    "RegionNorm": "kota"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kozhikode",
+    "StateCode": "KL",
+    "RegionCode": "KOZH",
+    "RegionSlug": "kozhikode",
+    "GeoHash": "tdj",
+    "Lat": "11.255827",
+    "Long": "75.740774",
+    "RegionNorm": "kozhikode"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Lucknow",
+    "StateCode": "UP",
+    "RegionCode": "LUCK",
+    "RegionSlug": "lucknow",
+    "GeoHash": "tuc",
+    "Lat": "26.846511",
+    "Long": "80.946683",
+    "RegionNorm": "lucknow"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Ludhiana",
+    "StateCode": "PB",
+    "RegionCode": "LUDH",
+    "RegionSlug": "ludhiana",
+    "GeoHash": "ttm",
+    "Lat": "30.900965",
+    "Long": "75.857276",
+    "RegionNorm": "ludhiana"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Madurai",
+    "StateCode": "TN",
+    "RegionCode": "MADU",
+    "RegionSlug": "madurai",
+    "GeoHash": "t9z",
+    "Lat": "9.925201",
+    "Long": "78.119775",
+    "RegionNorm": "madurai"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Malappuram",
+    "StateCode": "KL",
+    "RegionCode": "MALP",
+    "RegionSlug": "malappuram",
+    "GeoHash": "t9y",
+    "Lat": "11.0732",
+    "Long": "76.074",
+    "RegionNorm": "malappuram"
+  },
+  {
+    "StateName": "Goa",
+    "RegionName": "Margao",
+    "StateCode": "GA",
+    "RegionCode": "MARG",
+    "RegionSlug": "margao",
+    "GeoHash": "tds",
+    "Lat": "15.2832",
+    "Long": "73.9862",
+    "RegionNorm": "margao"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Mathura",
+    "StateCode": "UP",
+    "RegionCode": "MATH",
+    "RegionSlug": "mathura",
+    "GeoHash": "tsz",
+    "Lat": "27.492413",
+    "Long": "77.673673",
+    "RegionNorm": "mathura"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Meerut",
+    "StateCode": "UP",
+    "RegionCode": "MERT",
+    "RegionSlug": "meerut",
+    "GeoHash": "ttp",
+    "Lat": "28.984462",
+    "Long": "77.706414",
+    "RegionNorm": "meerut"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Moradabad",
+    "StateCode": "UP",
+    "RegionCode": "MORA",
+    "RegionSlug": "moradabad",
+    "GeoHash": "tv0",
+    "Lat": "28.831593",
+    "Long": "78.778276",
+    "RegionNorm": "moradabad"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Muzaffarpur",
+    "StateCode": "BR",
+    "RegionCode": "MUZA",
+    "RegionSlug": "muzaffarpur",
+    "GeoHash": "tus",
+    "Lat": "26.122272",
+    "Long": "85.377883",
+    "RegionNorm": "muzaffarpur"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Nagpur",
+    "StateCode": "MH",
+    "RegionCode": "NAGP",
+    "RegionSlug": "nagpur",
+    "GeoHash": "tgb",
+    "Lat": "21.1458",
+    "Long": "79.088155",
+    "RegionNorm": "nagpur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Nellore",
+    "StateCode": "AP",
+    "RegionCode": "NELL",
+    "RegionSlug": "nellore",
+    "GeoHash": "tf8",
+    "Lat": "14.4426",
+    "Long": "79.9865",
+    "RegionNorm": "nellore"
+  },
+  {
+    "StateName": "Goa",
+    "RegionName": "Panaji",
+    "StateCode": "GA",
+    "RegionCode": "PANA",
+    "RegionSlug": "panaji",
+    "GeoHash": "tdu",
+    "Lat": "15.4909",
+    "Long": "73.8278",
+    "RegionNorm": "panaji"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Patna",
+    "StateCode": "BR",
+    "RegionCode": "PATN",
+    "RegionSlug": "patna",
+    "GeoHash": "tus",
+    "Lat": "25.61046",
+    "Long": "85.141667",
+    "RegionNorm": "patna"
+  },
+  {
+    "StateName": "Andaman and Nicobar",
+    "RegionName": "Port Blair",
+    "StateCode": "AN",
+    "RegionCode": "PORT",
+    "RegionSlug": "port-blair",
+    "GeoHash": "w41",
+    "Lat": "11.6683",
+    "Long": "92.7378",
+    "RegionNorm": "port blair"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Raipur",
+    "StateCode": "CG",
+    "RegionCode": "RAIPUR",
+    "RegionSlug": "raipur",
+    "GeoHash": "tgf",
+    "Lat": "21.251384",
+    "Long": "81.629641",
+    "RegionNorm": "raipur"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Ranchi",
+    "StateCode": "JH",
+    "RegionCode": "RANC",
+    "RegionSlug": "ranchi",
+    "GeoHash": "tuh",
+    "Lat": "23.3441",
+    "Long": "85.309562",
+    "RegionNorm": "ranchi"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Rewa",
+    "StateCode": "MP",
+    "RegionCode": "RWAA",
+    "RegionSlug": "rewa",
+    "GeoHash": "tu3",
+    "Lat": "24.5373",
+    "Long": "81.3042",
+    "RegionNorm": "rewa"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Salem",
+    "StateCode": "TN",
+    "RegionCode": "SALM",
+    "RegionSlug": "salem",
+    "GeoHash": "tdp",
+    "Lat": "11.65",
+    "Long": "78.16",
+    "RegionNorm": "salem"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Satna",
+    "StateCode": "MP",
+    "RegionCode": "SATN",
+    "RegionSlug": "satna",
+    "GeoHash": "tu3",
+    "Lat": "24.6005",
+    "Long": "80.8322",
+    "RegionNorm": "satna"
+  },
+  {
+    "StateName": "Meghalaya",
+    "RegionName": "Shillong",
+    "StateCode": "ML",
+    "RegionCode": "SHLG",
+    "RegionSlug": "shillong",
+    "GeoHash": "wh9",
+    "Lat": "25.577967",
+    "Long": "91.893982",
+    "RegionNorm": "shillong"
+  },
+  {
+    "StateName": "Himachal Pradesh",
+    "RegionName": "Shimla",
+    "StateCode": "HP",
+    "RegionCode": "SMLA",
+    "RegionSlug": "shimla",
+    "GeoHash": "ttw",
+    "Lat": "31.104605",
+    "Long": "77.173424",
+    "RegionNorm": "shimla"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Siliguri",
+    "StateCode": "WB",
+    "RegionCode": "SILI",
+    "RegionSlug": "siliguri",
+    "GeoHash": "tuw",
+    "Lat": "26.708698",
+    "Long": "88.425536",
+    "RegionNorm": "siliguri"
+  },
+  {
+    "StateName": "Himachal Pradesh",
+    "RegionName": "Solan",
+    "StateCode": "HP",
+    "RegionCode": "SCO",
+    "RegionSlug": "solan",
+    "GeoHash": "ttq",
+    "Lat": "30.9045",
+    "Long": "77.0967",
+    "RegionNorm": "solan"
+  },
+  {
+    "StateName": "Jammu and Kashmir",
+    "RegionName": "Srinagar",
+    "StateCode": "JK",
+    "RegionCode": "SRNG",
+    "RegionSlug": "srinagar",
+    "GeoHash": "twj",
+    "Lat": "34.0837",
+    "Long": "74.7973",
+    "RegionNorm": "srinagar"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Surat",
+    "StateCode": "GJ",
+    "RegionCode": "SURT",
+    "RegionSlug": "surat",
+    "GeoHash": "teg",
+    "Lat": "21.195",
+    "Long": "72.819444",
+    "RegionNorm": "surat"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Thrissur",
+    "StateCode": "KL",
+    "RegionCode": "THSR",
+    "RegionSlug": "thrissur",
+    "GeoHash": "t9y",
+    "Lat": "10.5276",
+    "Long": "76.2144",
+    "RegionNorm": "thrissur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Tirunelveli",
+    "StateCode": "TN",
+    "RegionCode": "TIRV",
+    "RegionSlug": "tirunelveli",
+    "GeoHash": "t9x",
+    "Lat": "8.73",
+    "Long": "77.7",
+    "RegionNorm": "tirunelveli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Tirupati",
+    "StateCode": "AP",
+    "RegionCode": "TIRU",
+    "RegionSlug": "tirupati",
+    "GeoHash": "tf2",
+    "Lat": "13.6288",
+    "Long": "79.4192",
+    "RegionNorm": "tirupati"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Udaipur",
+    "StateCode": "RJ",
+    "RegionCode": "UDAI",
+    "RegionSlug": "udaipur",
+    "GeoHash": "tsk",
+    "Lat": "24.58",
+    "Long": "73.68",
+    "RegionNorm": "udaipur"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Vadodara",
+    "StateCode": "GJ",
+    "RegionCode": "VAD",
+    "RegionSlug": "vadodara",
+    "GeoHash": "teu",
+    "Lat": "22.30731",
+    "Long": "73.181098",
+    "RegionNorm": "vadodara"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Varanasi",
+    "StateCode": "UP",
+    "RegionCode": "VAR",
+    "RegionSlug": "varanasi",
+    "GeoHash": "tue",
+    "Lat": "25.317645",
+    "Long": "82.973914",
+    "RegionNorm": "varanasi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vijayawada",
+    "StateCode": "AP",
+    "RegionCode": "VIJA",
+    "RegionSlug": "vijayawada",
+    "GeoHash": "tfc",
+    "Lat": "16.519",
+    "Long": "80.6215",
+    "RegionNorm": "vijayawada"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Warangal",
+    "StateCode": "TG",
+    "RegionCode": "WAR",
+    "RegionSlug": "warangal",
+    "GeoHash": "tg0",
+    "Lat": "18.000055",
+    "Long": "79.588167",
+    "RegionNorm": "warangal"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Addanki",
+    "StateCode": "AP",
+    "RegionCode": "ADKI",
+    "RegionSlug": "addanki",
+    "GeoHash": "tfb",
+    "Lat": "15.8107",
+    "Long": "79.9724",
+    "RegionNorm": "addanki"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Adoni",
+    "StateCode": "AP",
+    "RegionCode": "ADNI",
+    "RegionSlug": "adoni",
+    "GeoHash": "tdy",
+    "Lat": "15.6322",
+    "Long": "77.2728",
+    "RegionNorm": "adoni"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Agiripalli",
+    "StateCode": "AP",
+    "RegionCode": "AGIR",
+    "RegionSlug": "agiripalli",
+    "GeoHash": "tfc",
+    "Lat": "16.68",
+    "Long": "80.7852",
+    "RegionNorm": "agiripalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Akividu",
+    "StateCode": "AP",
+    "RegionCode": "AKVD",
+    "RegionSlug": "akividu",
+    "GeoHash": "tfc",
+    "Lat": "16.5823",
+    "Long": "81.3784",
+    "RegionNorm": "akividu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Allagadda",
+    "StateCode": "AP",
+    "RegionCode": "ALGD",
+    "RegionSlug": "allagadda",
+    "GeoHash": "tdx",
+    "Lat": "15.0735",
+    "Long": "78.2824",
+    "RegionNorm": "allagadda"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Amadalavalasa",
+    "StateCode": "AP",
+    "RegionCode": "ADAM",
+    "RegionSlug": "amadalavalasa",
+    "GeoHash": "tg7",
+    "Lat": "18.4101",
+    "Long": "83.903",
+    "RegionNorm": "amadalavalasa"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Amalapuram",
+    "StateCode": "AP",
+    "RegionCode": "AMAP",
+    "RegionSlug": "amalapuram",
+    "GeoHash": "tff",
+    "Lat": "16.5721",
+    "Long": "82.0009",
+    "RegionNorm": "amalapuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Amaravathi",
+    "StateCode": "AP",
+    "RegionCode": "AVTI",
+    "RegionSlug": "amaravathi",
+    "GeoHash": "tfc",
+    "Lat": "16.573",
+    "Long": "80.3575",
+    "RegionNorm": "amaravathi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Anakapalle",
+    "StateCode": "AP",
+    "RegionCode": "ANKP",
+    "RegionSlug": "anakapalle",
+    "GeoHash": "tg5",
+    "Lat": "17.6896",
+    "Long": "82.9977",
+    "RegionNorm": "anakapalle"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Anantapalli",
+    "StateCode": "AP",
+    "RegionCode": "ANTT",
+    "RegionSlug": "anantapalli",
+    "GeoHash": "tg1",
+    "Lat": "16.975553",
+    "Long": "81.439344",
+    "RegionNorm": "anantapalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Anantapur",
+    "StateCode": "AP",
+    "RegionCode": "ANAN",
+    "RegionSlug": "anantapur",
+    "GeoHash": "tdx",
+    "Lat": "14.5216",
+    "Long": "77.7452",
+    "RegionNorm": "anantapur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Anaparthi",
+    "StateCode": "AP",
+    "RegionCode": "ANPT",
+    "RegionSlug": "anaparthi",
+    "GeoHash": "tg4",
+    "Lat": "16.9341",
+    "Long": "81.9555",
+    "RegionNorm": "anaparthi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Angara",
+    "StateCode": "AP",
+    "RegionCode": "ANGR",
+    "RegionSlug": "angara",
+    "GeoHash": "tff",
+    "Lat": "16.77274",
+    "Long": "81.924555",
+    "RegionNorm": "angara"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Annavaram",
+    "StateCode": "AP",
+    "RegionCode": "ANVR",
+    "RegionSlug": "annavaram",
+    "GeoHash": "tg4",
+    "Lat": "17.2789",
+    "Long": "82.4013",
+    "RegionNorm": "annavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Atmakur (Nellore)",
+    "StateCode": "AP",
+    "RegionCode": "ATMK",
+    "RegionSlug": "atmakur-nellore",
+    "GeoHash": "tf8",
+    "Lat": "14.6167",
+    "Long": "79.6245",
+    "RegionNorm": "atmakur (nellore)"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Attili",
+    "StateCode": "AP",
+    "RegionCode": "ATLI",
+    "RegionSlug": "attili",
+    "GeoHash": "tff",
+    "Lat": "16.6885",
+    "Long": "81.6037",
+    "RegionNorm": "attili"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "B. Kothakota",
+    "StateCode": "AP",
+    "RegionCode": "BKOT",
+    "RegionSlug": "b-kothakota",
+    "GeoHash": "tdr",
+    "Lat": "13.65674",
+    "Long": "78.265857",
+    "RegionNorm": "b. kothakota"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Badvel",
+    "StateCode": "AP",
+    "RegionCode": "BADV",
+    "RegionSlug": "badvel",
+    "GeoHash": "tf8",
+    "Lat": "14.7309",
+    "Long": "79.0589",
+    "RegionNorm": "badvel"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Balijipeta",
+    "StateCode": "AP",
+    "RegionCode": "BLIJ",
+    "RegionSlug": "balijipeta",
+    "GeoHash": "tg7",
+    "Lat": "18.6149",
+    "Long": "83.5297",
+    "RegionNorm": "balijipeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Banaganapalli",
+    "StateCode": "AP",
+    "RegionCode": "BNPL",
+    "RegionSlug": "banaganapalli",
+    "GeoHash": "tdx",
+    "Lat": "15.3184",
+    "Long": "78.2279",
+    "RegionNorm": "banaganapalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bangarupalem",
+    "StateCode": "AP",
+    "RegionCode": "BGPM",
+    "RegionSlug": "bangarupalem",
+    "GeoHash": "tdm",
+    "Lat": "13.5508",
+    "Long": "74.8185",
+    "RegionNorm": "bangarupalem"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bantumilli",
+    "StateCode": "AP",
+    "RegionCode": "BANT",
+    "RegionSlug": "bantumilli",
+    "GeoHash": "tfc",
+    "Lat": "16.3703",
+    "Long": "81.2714",
+    "RegionNorm": "bantumilli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bapatla",
+    "StateCode": "AP",
+    "RegionCode": "BAPA",
+    "RegionSlug": "bapatla",
+    "GeoHash": "tfc",
+    "Lat": "15.9059",
+    "Long": "80.4716",
+    "RegionNorm": "bapatla"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bestavaripeta",
+    "StateCode": "AP",
+    "RegionCode": "BEST",
+    "RegionSlug": "bestavaripeta",
+    "GeoHash": "tfb",
+    "Lat": "15.5503",
+    "Long": "79.1026",
+    "RegionNorm": "bestavaripeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bethamcherla",
+    "StateCode": "AP",
+    "RegionCode": "BETH",
+    "RegionSlug": "bethamcherla",
+    "GeoHash": "tdx",
+    "Lat": "15.4576",
+    "Long": "78.1518",
+    "RegionNorm": "bethamcherla"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bhattiprolu",
+    "StateCode": "AP",
+    "RegionCode": "BATT",
+    "RegionSlug": "bhattiprolu",
+    "GeoHash": "tfc",
+    "Lat": "16.10376",
+    "Long": "80.78423",
+    "RegionNorm": "bhattiprolu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bhimadole",
+    "StateCode": "AP",
+    "RegionCode": "BMDE",
+    "RegionSlug": "bhimadole",
+    "GeoHash": "tfc",
+    "Lat": "16.8175",
+    "Long": "81.2601",
+    "RegionNorm": "bhimadole"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bhimavaram",
+    "StateCode": "AP",
+    "RegionCode": "BHIM",
+    "RegionSlug": "bhimavaram",
+    "GeoHash": "tfc",
+    "Lat": "16.5449",
+    "Long": "81.5212",
+    "RegionNorm": "bhimavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bhogapuram",
+    "StateCode": "AP",
+    "RegionCode": "BHOG",
+    "RegionSlug": "bhogapuram",
+    "GeoHash": "tg5",
+    "Lat": "18.0307",
+    "Long": "83.4937",
+    "RegionNorm": "bhogapuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Bobbili",
+    "StateCode": "AP",
+    "RegionCode": "BOBB",
+    "RegionSlug": "bobbili",
+    "GeoHash": "tg7",
+    "Lat": "18.573504",
+    "Long": "83.357791",
+    "RegionNorm": "bobbili"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Buchireddypalem",
+    "StateCode": "AP",
+    "RegionCode": "BCHR",
+    "RegionSlug": "buchireddypalem",
+    "GeoHash": "tf8",
+    "Lat": "14.5351",
+    "Long": "79.8773",
+    "RegionNorm": "buchireddypalem"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Buttayagudem",
+    "StateCode": "AP",
+    "RegionCode": "BUTY",
+    "RegionSlug": "buttayagudem",
+    "GeoHash": "tg1",
+    "Lat": "17.2027",
+    "Long": "81.32",
+    "RegionNorm": "buttayagudem"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chagallu",
+    "StateCode": "AP",
+    "RegionCode": "CHAG",
+    "RegionSlug": "chagallu",
+    "GeoHash": "tg4",
+    "Lat": "16.993",
+    "Long": "81.6668",
+    "RegionNorm": "chagallu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Challapalli",
+    "StateCode": "AP",
+    "RegionCode": "CHAP",
+    "RegionSlug": "challapalli",
+    "GeoHash": "tfc",
+    "Lat": "16.1148",
+    "Long": "80.9291",
+    "RegionNorm": "challapalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chebrolu",
+    "StateCode": "AP",
+    "RegionCode": "CHEB",
+    "RegionSlug": "chebrolu",
+    "GeoHash": "tfc",
+    "Lat": "16.2007",
+    "Long": "80.5286",
+    "RegionNorm": "chebrolu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Cheepurupalli",
+    "StateCode": "AP",
+    "RegionCode": "CHEE",
+    "RegionSlug": "cheepurupalli",
+    "GeoHash": "tg7",
+    "Lat": "18.3105",
+    "Long": "83.5683",
+    "RegionNorm": "cheepurupalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chilakaluripet",
+    "StateCode": "AP",
+    "RegionCode": "CHIL",
+    "RegionSlug": "chilakaluripet",
+    "GeoHash": "tfc",
+    "Lat": "16.0924",
+    "Long": "80.1624",
+    "RegionNorm": "chilakaluripet"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chinnamandem",
+    "StateCode": "AP",
+    "RegionCode": "CHNA",
+    "RegionSlug": "chinnamandem",
+    "GeoHash": "tdr",
+    "Lat": "13.9365",
+    "Long": "78.6824",
+    "RegionNorm": "chinnamandem"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chintalapudi",
+    "StateCode": "AP",
+    "RegionCode": "CHPD",
+    "RegionSlug": "chintalapudi",
+    "GeoHash": "tg1",
+    "Lat": "17.0697",
+    "Long": "80.9876",
+    "RegionNorm": "chintalapudi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chinturu",
+    "StateCode": "AP",
+    "RegionCode": "CHTN",
+    "RegionSlug": "chinturu",
+    "GeoHash": "tg1",
+    "Lat": "17.743896",
+    "Long": "81.397595",
+    "RegionNorm": "chinturu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chirala",
+    "StateCode": "AP",
+    "RegionCode": "CHIR",
+    "RegionSlug": "chirala",
+    "GeoHash": "tfc",
+    "Lat": "15.8136",
+    "Long": "80.3547",
+    "RegionNorm": "chirala"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chittoor",
+    "StateCode": "AP",
+    "RegionCode": "CHTT",
+    "RegionSlug": "chittoor",
+    "GeoHash": "tf2",
+    "Lat": "13.2218",
+    "Long": "79.101",
+    "RegionNorm": "chittoor"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Chodavaram",
+    "StateCode": "AP",
+    "RegionCode": "CDVM",
+    "RegionSlug": "chodavaram",
+    "GeoHash": "tg4",
+    "Lat": "17.831381",
+    "Long": "82.934022",
+    "RegionNorm": "chodavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Cumbum (AP)",
+    "StateCode": "AP",
+    "RegionCode": "CUMB",
+    "RegionSlug": "cumbum-ap",
+    "GeoHash": "tfb",
+    "Lat": "15.590055",
+    "Long": "79.112387",
+    "RegionNorm": "cumbum (ap)"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Darlapudi",
+    "StateCode": "AP",
+    "RegionCode": "DRLA",
+    "RegionSlug": "darlapudi",
+    "GeoHash": "tg4",
+    "Lat": "17.484624",
+    "Long": "82.735847",
+    "RegionNorm": "darlapudi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Darsi",
+    "StateCode": "AP",
+    "RegionCode": "DARS",
+    "RegionSlug": "darsi",
+    "GeoHash": "tfb",
+    "Lat": "15.77",
+    "Long": "79.6794",
+    "RegionNorm": "darsi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Davuluru",
+    "StateCode": "AP",
+    "RegionCode": "DVLR",
+    "RegionSlug": "davuluru",
+    "GeoHash": "tfc",
+    "Lat": "16.2633",
+    "Long": "80.7429",
+    "RegionNorm": "davuluru"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Devarapalle",
+    "StateCode": "AP",
+    "RegionCode": "DVRL",
+    "RegionSlug": "devarapalle",
+    "GeoHash": "tg5",
+    "Lat": "17.9878",
+    "Long": "82.9838",
+    "RegionNorm": "devarapalle"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Devarapalli",
+    "StateCode": "AP",
+    "RegionCode": "DVRP",
+    "RegionSlug": "devarapalli",
+    "GeoHash": "tg1",
+    "Lat": "17.035",
+    "Long": "81.5624",
+    "RegionNorm": "devarapalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Dharmavaram",
+    "StateCode": "AP",
+    "RegionCode": "DDMA",
+    "RegionSlug": "dharmavaram",
+    "GeoHash": "tdx",
+    "Lat": "14.4137",
+    "Long": "77.7126",
+    "RegionNorm": "dharmavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Dhone",
+    "StateCode": "AP",
+    "RegionCode": "DHON",
+    "RegionSlug": "dhone",
+    "GeoHash": "tdx",
+    "Lat": "15.396",
+    "Long": "77.8732",
+    "RegionNorm": "dhone"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Dowlaiswaram",
+    "StateCode": "AP",
+    "RegionCode": "DOWL",
+    "RegionSlug": "dowlaiswaram",
+    "GeoHash": "tg4",
+    "Lat": "16.9558",
+    "Long": "81.7927",
+    "RegionNorm": "dowlaiswaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Draksharamam",
+    "StateCode": "AP",
+    "RegionCode": "DAKR",
+    "RegionSlug": "draksharamam",
+    "GeoHash": "tff",
+    "Lat": "16.7914",
+    "Long": "82.0598",
+    "RegionNorm": "draksharamam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "East Godavari",
+    "StateCode": "AP",
+    "RegionCode": "ESTG",
+    "RegionSlug": "east-godavari",
+    "GeoHash": "tg4",
+    "Lat": "17.3213",
+    "Long": "82.0407",
+    "RegionNorm": "east godavari"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Edlapadu",
+    "StateCode": "AP",
+    "RegionCode": "EDLP",
+    "RegionSlug": "edlapadu",
+    "GeoHash": "tfc",
+    "Lat": "16.1718",
+    "Long": "80.2286",
+    "RegionNorm": "edlapadu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Elesvaram",
+    "StateCode": "AP",
+    "RegionCode": "ELES",
+    "RegionSlug": "elesvaram",
+    "GeoHash": "tg4",
+    "Lat": "17.288251",
+    "Long": "82.106207",
+    "RegionNorm": "elesvaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Eluru",
+    "StateCode": "AP",
+    "RegionCode": "ELRU",
+    "RegionSlug": "eluru",
+    "GeoHash": "tfc",
+    "Lat": "16.703285",
+    "Long": "81.100388",
+    "RegionNorm": "eluru"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "G.Mamidada",
+    "StateCode": "AP",
+    "RegionCode": "GMAD",
+    "RegionSlug": "gmamidada",
+    "GeoHash": "tg4",
+    "Lat": "16.9385",
+    "Long": "82.0761",
+    "RegionNorm": "g.mamidada"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Gajapathinagaram",
+    "StateCode": "AP",
+    "RegionCode": "GJPT",
+    "RegionSlug": "gajapathinagaram",
+    "GeoHash": "tg5",
+    "Lat": "18.2798",
+    "Long": "83.3333",
+    "RegionNorm": "gajapathinagaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Gampalagudem",
+    "StateCode": "AP",
+    "RegionCode": "GMPL",
+    "RegionSlug": "gampalagudem",
+    "GeoHash": "tg1",
+    "Lat": "16.9923",
+    "Long": "80.5272",
+    "RegionNorm": "gampalagudem"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Acharapakkam",
+    "StateCode": "TN",
+    "RegionCode": "ACHA",
+    "RegionSlug": "acharapakkam",
+    "GeoHash": "tf0",
+    "Lat": "12.4035",
+    "Long": "79.8157",
+    "RegionNorm": "acharapakkam"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Alangudi",
+    "StateCode": "TN",
+    "RegionCode": "ALNI",
+    "RegionSlug": "alangudi",
+    "GeoHash": "tcb",
+    "Lat": "10.3589",
+    "Long": "78.9769",
+    "RegionNorm": "alangudi"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Alangulam",
+    "StateCode": "TN",
+    "RegionCode": "ALKM",
+    "RegionSlug": "alangulam",
+    "GeoHash": "t9x",
+    "Lat": "8.8646",
+    "Long": "77.496",
+    "RegionNorm": "alangulam"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Ambur",
+    "StateCode": "TN",
+    "RegionCode": "AMBR",
+    "RegionSlug": "ambur",
+    "GeoHash": "tdr",
+    "Lat": "12.7904",
+    "Long": "78.7166",
+    "RegionNorm": "ambur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Anthiyur",
+    "StateCode": "TN",
+    "RegionCode": "ATYR",
+    "RegionSlug": "anthiyur",
+    "GeoHash": "tdp",
+    "Lat": "11.5771",
+    "Long": "77.5877",
+    "RegionNorm": "anthiyur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Arakkonam",
+    "StateCode": "TN",
+    "RegionCode": "ARAK",
+    "RegionSlug": "arakkonam",
+    "GeoHash": "tf2",
+    "Lat": "13.0752",
+    "Long": "79.6558",
+    "RegionNorm": "arakkonam"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Aranthangi",
+    "StateCode": "TN",
+    "RegionCode": "ARNT",
+    "RegionSlug": "aranthangi",
+    "GeoHash": "tcb",
+    "Lat": "10.1692",
+    "Long": "79.0023",
+    "RegionNorm": "aranthangi"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Aravakurichi",
+    "StateCode": "TN",
+    "RegionCode": "ARAV",
+    "RegionSlug": "aravakurichi",
+    "GeoHash": "t9z",
+    "Lat": "10.7747",
+    "Long": "77.909",
+    "RegionNorm": "aravakurichi"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Ariyalur",
+    "StateCode": "TN",
+    "RegionCode": "ARIY",
+    "RegionSlug": "ariyalur",
+    "GeoHash": "tcb",
+    "Lat": "11.2399",
+    "Long": "79.2902",
+    "RegionNorm": "ariyalur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Arni",
+    "StateCode": "TN",
+    "RegionCode": "ARNI",
+    "RegionSlug": "arni",
+    "GeoHash": "tf2",
+    "Lat": "12.67",
+    "Long": "79.28",
+    "RegionNorm": "arni"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Aruppukottai",
+    "StateCode": "TN",
+    "RegionCode": "ARUP",
+    "RegionSlug": "aruppukottai",
+    "GeoHash": "t9x",
+    "Lat": "9.521597",
+    "Long": "78.088196",
+    "RegionNorm": "aruppukottai"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Attur",
+    "StateCode": "TN",
+    "RegionCode": "ATTR",
+    "RegionSlug": "attur",
+    "GeoHash": "tdp",
+    "Lat": "11.5963",
+    "Long": "78.5989",
+    "RegionNorm": "attur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Auroville",
+    "StateCode": "TN",
+    "RegionCode": "AURV",
+    "RegionSlug": "auroville",
+    "GeoHash": "tf0",
+    "Lat": "12.003136",
+    "Long": "79.801769",
+    "RegionNorm": "auroville"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Avinashi",
+    "StateCode": "TN",
+    "RegionCode": "AVII",
+    "RegionSlug": "avinashi",
+    "GeoHash": "t9y",
+    "Lat": "11.1914",
+    "Long": "77.2689",
+    "RegionNorm": "avinashi"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Batlagundu",
+    "StateCode": "TN",
+    "RegionCode": "BTGD",
+    "RegionSlug": "batlagundu",
+    "GeoHash": "t9z",
+    "Lat": "10.1638",
+    "Long": "77.7591",
+    "RegionNorm": "batlagundu"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Bhavani",
+    "StateCode": "TN",
+    "RegionCode": "BHNI",
+    "RegionSlug": "bhavani",
+    "GeoHash": "tdp",
+    "Lat": "11.4501",
+    "Long": "77.6822",
+    "RegionNorm": "bhavani"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Bodinayakanur",
+    "StateCode": "TN",
+    "RegionCode": "BODI",
+    "RegionSlug": "bodinayakanur",
+    "GeoHash": "t9z",
+    "Lat": "10.0106",
+    "Long": "77.3497",
+    "RegionNorm": "bodinayakanur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Bommidi",
+    "StateCode": "TN",
+    "RegionCode": "BOMM",
+    "RegionSlug": "bommidi",
+    "GeoHash": "tdp",
+    "Lat": "11.9836",
+    "Long": "78.2463",
+    "RegionNorm": "bommidi"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Chengalpattu",
+    "StateCode": "TN",
+    "RegionCode": "CHET",
+    "RegionSlug": "chengalpattu",
+    "GeoHash": "tf2",
+    "Lat": "12.684",
+    "Long": "79.9833",
+    "RegionNorm": "chengalpattu"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Chetpet",
+    "StateCode": "TN",
+    "RegionCode": "PPPT",
+    "RegionSlug": "chetpet",
+    "GeoHash": "tf3",
+    "Lat": "13.0714",
+    "Long": "80.2417",
+    "RegionNorm": "chetpet"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Cheyyar",
+    "StateCode": "TN",
+    "RegionCode": "CHEY",
+    "RegionSlug": "cheyyar",
+    "GeoHash": "tf2",
+    "Lat": "12.662",
+    "Long": "79.5435",
+    "RegionNorm": "cheyyar"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Cheyyur",
+    "StateCode": "TN",
+    "RegionCode": "CHYR",
+    "RegionSlug": "cheyyur",
+    "GeoHash": "tf0",
+    "Lat": "12.34264",
+    "Long": "80.0114",
+    "RegionNorm": "cheyyur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Chidambaram",
+    "StateCode": "TN",
+    "RegionCode": "CHID",
+    "RegionSlug": "chidambaram",
+    "GeoHash": "tf0",
+    "Lat": "11.3982",
+    "Long": "79.6954",
+    "RegionNorm": "chidambaram"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Chinnalapatti",
+    "StateCode": "TN",
+    "RegionCode": "CNPT",
+    "RegionSlug": "chinnalapatti",
+    "GeoHash": "t9z",
+    "Lat": "10.2851",
+    "Long": "77.9225",
+    "RegionNorm": "chinnalapatti"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Chinnamanur",
+    "StateCode": "TN",
+    "RegionCode": "CHAR",
+    "RegionSlug": "chinnamanur",
+    "GeoHash": "t9x",
+    "Lat": "9.8422",
+    "Long": "77.3828",
+    "RegionNorm": "chinnamanur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Coonoor",
+    "StateCode": "TN",
+    "RegionCode": "CUNR",
+    "RegionSlug": "coonoor",
+    "GeoHash": "tdn",
+    "Lat": "11.353",
+    "Long": "76.7959",
+    "RegionNorm": "coonoor"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Cuddalore",
+    "StateCode": "TN",
+    "RegionCode": "CUDD",
+    "RegionSlug": "cuddalore",
+    "GeoHash": "tf0",
+    "Lat": "11.7447",
+    "Long": "79.768",
+    "RegionNorm": "cuddalore"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Cumbum",
+    "StateCode": "TN",
+    "RegionCode": "CMBM",
+    "RegionSlug": "cumbum",
+    "GeoHash": "t9w",
+    "Lat": "9.7344",
+    "Long": "77.2807",
+    "RegionNorm": "cumbum"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Devakottai",
+    "StateCode": "TN",
+    "RegionCode": "DEVA",
+    "RegionSlug": "devakottai",
+    "GeoHash": "tcb",
+    "Lat": "9.944",
+    "Long": "78.8219",
+    "RegionNorm": "devakottai"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Dharapuram",
+    "StateCode": "TN",
+    "RegionCode": "DHAR",
+    "RegionSlug": "dharapuram",
+    "GeoHash": "t9z",
+    "Lat": "10.7329",
+    "Long": "77.5218",
+    "RegionNorm": "dharapuram"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Dharmapuri",
+    "StateCode": "TN",
+    "RegionCode": "DMPI",
+    "RegionSlug": "dharmapuri",
+    "GeoHash": "tdp",
+    "Lat": "12.0933",
+    "Long": "78.202",
+    "RegionNorm": "dharmapuri"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Dindigul",
+    "StateCode": "TN",
+    "RegionCode": "DIND",
+    "RegionSlug": "dindigul",
+    "GeoHash": "t9z",
+    "Lat": "10.3673",
+    "Long": "77.9803",
+    "RegionNorm": "dindigul"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Gingee",
+    "StateCode": "TN",
+    "RegionCode": "GING",
+    "RegionSlug": "gingee",
+    "GeoHash": "tf0",
+    "Lat": "12.2524",
+    "Long": "79.4113",
+    "RegionNorm": "gingee"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Gobichettipalayam",
+    "StateCode": "TN",
+    "RegionCode": "GOBI",
+    "RegionSlug": "gobichettipalayam",
+    "GeoHash": "tdp",
+    "Lat": "11.4504",
+    "Long": "77.43",
+    "RegionNorm": "gobichettipalayam"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Gudiyatham",
+    "StateCode": "TN",
+    "RegionCode": "GDTM",
+    "RegionSlug": "gudiyatham",
+    "GeoHash": "tf2",
+    "Lat": "12.9447",
+    "Long": "78.8709",
+    "RegionNorm": "gudiyatham"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Harur",
+    "StateCode": "TN",
+    "RegionCode": "HRUR",
+    "RegionSlug": "harur",
+    "GeoHash": "tdp",
+    "Lat": "12.047",
+    "Long": "78.4833",
+    "RegionNorm": "harur"
+  },
+  {
+    "StateName": "Tamil Nadu",
+    "RegionName": "Hosur",
+    "StateCode": "TN",
+    "RegionCode": "HSUR",
+    "RegionSlug": "hosur",
+    "GeoHash": "tdr",
+    "Lat": "12.735519",
+    "Long": "77.827987",
+    "RegionNorm": "hosur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Alur",
+    "StateCode": "KT",
+    "RegionCode": "ALUR",
+    "RegionSlug": "alur",
+    "GeoHash": "tdq",
+    "Lat": "12.9793",
+    "Long": "75.9913",
+    "RegionNorm": "alur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Anekal",
+    "StateCode": "KT",
+    "RegionCode": "ANEK",
+    "RegionSlug": "anekal",
+    "GeoHash": "tdr",
+    "Lat": "12.7105",
+    "Long": "77.6911",
+    "RegionNorm": "anekal"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Ankola",
+    "StateCode": "KT",
+    "RegionCode": "ANKO",
+    "RegionSlug": "ankola",
+    "GeoHash": "tds",
+    "Lat": "14.6653",
+    "Long": "74.3001",
+    "RegionNorm": "ankola"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Annigeri",
+    "StateCode": "KT",
+    "RegionCode": "ANGI",
+    "RegionSlug": "annigeri",
+    "GeoHash": "tdt",
+    "Lat": "15.4273",
+    "Long": "75.4316",
+    "RegionNorm": "annigeri"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Arkalgud",
+    "StateCode": "KT",
+    "RegionCode": "ARGU",
+    "RegionSlug": "arkalgud",
+    "GeoHash": "tdq",
+    "Lat": "12.764",
+    "Long": "76.0609",
+    "RegionNorm": "arkalgud"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Arsikere",
+    "StateCode": "KT",
+    "RegionCode": "ARSI",
+    "RegionSlug": "arsikere",
+    "GeoHash": "tdq",
+    "Lat": "13.3105",
+    "Long": "76.2537",
+    "RegionNorm": "arsikere"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Athani",
+    "StateCode": "KT",
+    "RegionCode": "ATHN",
+    "RegionSlug": "athani",
+    "GeoHash": "tdv",
+    "Lat": "16.7269",
+    "Long": "75.0641",
+    "RegionNorm": "athani"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Attibele",
+    "StateCode": "KT",
+    "RegionCode": "ATTO",
+    "RegionSlug": "attibele",
+    "GeoHash": "tdr",
+    "Lat": "12.779",
+    "Long": "77.7702",
+    "RegionNorm": "attibele"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Badami",
+    "StateCode": "KT",
+    "RegionCode": "BAMA",
+    "RegionSlug": "badami",
+    "GeoHash": "tdv",
+    "Lat": "15.9186",
+    "Long": "75.6761",
+    "RegionNorm": "badami"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bagalkot",
+    "StateCode": "KT",
+    "RegionCode": "BAGA",
+    "RegionSlug": "bagalkot",
+    "GeoHash": "tdv",
+    "Lat": "16.1725",
+    "Long": "75.6557",
+    "RegionNorm": "bagalkot"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bagepalli",
+    "StateCode": "KT",
+    "RegionCode": "BGPI",
+    "RegionSlug": "bagepalli",
+    "GeoHash": "tdr",
+    "Lat": "13.783573",
+    "Long": "77.792202",
+    "RegionNorm": "bagepalli"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Baindur",
+    "StateCode": "KT",
+    "RegionCode": "BAND",
+    "RegionSlug": "baindur",
+    "GeoHash": "tdm",
+    "Lat": "13.866593",
+    "Long": "74.627623",
+    "RegionNorm": "baindur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Banahatti",
+    "StateCode": "KT",
+    "RegionCode": "BANZ",
+    "RegionSlug": "banahatti",
+    "GeoHash": "tdv",
+    "Lat": "16.4823",
+    "Long": "75.1224",
+    "RegionNorm": "banahatti"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bangarpet",
+    "StateCode": "KT",
+    "RegionCode": "BAGT",
+    "RegionSlug": "bangarpet",
+    "GeoHash": "tdr",
+    "Lat": "12.9915",
+    "Long": "78.1788",
+    "RegionNorm": "bangarpet"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Belagavi (Belgaum)",
+    "StateCode": "KT",
+    "RegionCode": "BELG",
+    "RegionSlug": "belagavi-belgaum",
+    "GeoHash": "tdu",
+    "Lat": "15.85036",
+    "Long": "74.504669",
+    "RegionNorm": "belagavi (belgaum)"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Belakavadi",
+    "StateCode": "KT",
+    "RegionCode": "BLVD",
+    "RegionSlug": "belakavadi",
+    "GeoHash": "tdn",
+    "Lat": "12.256719",
+    "Long": "77.122898",
+    "RegionNorm": "belakavadi"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bellary",
+    "StateCode": "KT",
+    "RegionCode": "BLRY",
+    "RegionSlug": "bellary",
+    "GeoHash": "tdw",
+    "Lat": "15.1394",
+    "Long": "76.9214",
+    "RegionNorm": "bellary"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Belur",
+    "StateCode": "KT",
+    "RegionCode": "BELU",
+    "RegionSlug": "belur",
+    "GeoHash": "tdm",
+    "Lat": "13.1623",
+    "Long": "75.8679",
+    "RegionNorm": "belur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bhadravati",
+    "StateCode": "KT",
+    "RegionCode": "BDVT",
+    "RegionSlug": "bhadravati",
+    "GeoHash": "tdm",
+    "Lat": "13.833",
+    "Long": "75.7081",
+    "RegionNorm": "bhadravati"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bharamasagara",
+    "StateCode": "KT",
+    "RegionCode": "BASA",
+    "RegionSlug": "bharamasagara",
+    "GeoHash": "tdw",
+    "Lat": "14.3334",
+    "Long": "76.7048",
+    "RegionNorm": "bharamasagara"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bhatkal",
+    "StateCode": "KT",
+    "RegionCode": "BAKL",
+    "RegionSlug": "bhatkal",
+    "GeoHash": "tdm",
+    "Lat": "13.9978",
+    "Long": "74.5405",
+    "RegionNorm": "bhatkal"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bidadi",
+    "StateCode": "KT",
+    "RegionCode": "BIDI",
+    "RegionSlug": "bidadi",
+    "GeoHash": "tdr",
+    "Lat": "12.7984",
+    "Long": "77.3872",
+    "RegionNorm": "bidadi"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bidar",
+    "StateCode": "KT",
+    "RegionCode": "BIDR",
+    "RegionSlug": "bidar",
+    "GeoHash": "tep",
+    "Lat": "17.920053",
+    "Long": "77.519781",
+    "RegionNorm": "bidar"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Bilgi",
+    "StateCode": "KT",
+    "RegionCode": "BILG",
+    "RegionSlug": "bilgi",
+    "GeoHash": "tdv",
+    "Lat": "16.340545",
+    "Long": "75.629668",
+    "RegionNorm": "bilgi"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Byadagi",
+    "StateCode": "KT",
+    "RegionCode": "BYAD",
+    "RegionSlug": "byadagi",
+    "GeoHash": "tdt",
+    "Lat": "14.6814",
+    "Long": "75.4869",
+    "RegionNorm": "byadagi"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Byadgi",
+    "StateCode": "KT",
+    "RegionCode": "BYDA",
+    "RegionSlug": "byadgi",
+    "GeoHash": "tdt",
+    "Lat": "14.6814",
+    "Long": "75.4869",
+    "RegionNorm": "byadgi"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Challakere",
+    "StateCode": "KT",
+    "RegionCode": "CHLA",
+    "RegionSlug": "challakere",
+    "GeoHash": "tdw",
+    "Lat": "14.3134",
+    "Long": "76.6528",
+    "RegionNorm": "challakere"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chamarajnagar",
+    "StateCode": "KT",
+    "RegionCode": "CHAJ",
+    "RegionSlug": "chamarajnagar",
+    "GeoHash": "tdn",
+    "Lat": "11.926147",
+    "Long": "76.943733",
+    "RegionNorm": "chamarajnagar"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Channagiri",
+    "StateCode": "KT",
+    "RegionCode": "CHGI",
+    "RegionSlug": "channagiri",
+    "GeoHash": "tdm",
+    "Lat": "14.0242",
+    "Long": "75.926",
+    "RegionNorm": "channagiri"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Channapatna",
+    "StateCode": "KT",
+    "RegionCode": "CPTN",
+    "RegionSlug": "channapatna",
+    "GeoHash": "tdn",
+    "Lat": "12.6511",
+    "Long": "77.194619",
+    "RegionNorm": "channapatna"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Channarayapatna",
+    "StateCode": "KT",
+    "RegionCode": "CHNN",
+    "RegionSlug": "channarayapatna",
+    "GeoHash": "tdq",
+    "Lat": "12.9",
+    "Long": "76.3899",
+    "RegionNorm": "channarayapatna"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chelur",
+    "StateCode": "KT",
+    "RegionCode": "CHEO",
+    "RegionSlug": "chelur",
+    "GeoHash": "tdr",
+    "Lat": "13.7096",
+    "Long": "78.1006",
+    "RegionNorm": "chelur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chickmagaluru",
+    "StateCode": "KT",
+    "RegionCode": "CHKA",
+    "RegionSlug": "chickmagaluru",
+    "GeoHash": "tdm",
+    "Lat": "13.3153",
+    "Long": "75.7754",
+    "RegionNorm": "chickmagaluru"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chikkaballapur",
+    "StateCode": "KT",
+    "RegionCode": "CHIK",
+    "RegionSlug": "chikkaballapur",
+    "GeoHash": "tdr",
+    "Lat": "13.4324",
+    "Long": "77.728",
+    "RegionNorm": "chikkaballapur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chikmagalur",
+    "StateCode": "KT",
+    "RegionCode": "CHUR",
+    "RegionSlug": "chikmagalur",
+    "GeoHash": "tdm",
+    "Lat": "13.3153",
+    "Long": "75.7754",
+    "RegionNorm": "chikmagalur"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chikodi",
+    "StateCode": "KT",
+    "RegionCode": "CHOK",
+    "RegionSlug": "chikodi",
+    "GeoHash": "tdv",
+    "Lat": "16.4292",
+    "Long": "74.5879",
+    "RegionNorm": "chikodi"
+  },
+  {
+    "StateName": "Karnataka",
+    "RegionName": "Chintamani",
+    "StateCode": "KT",
+    "RegionCode": "CHTI",
+    "RegionSlug": "chintamani",
+    "GeoHash": "tdr",
+    "Lat": "13.402",
+    "Long": "78.0551",
+    "RegionNorm": "chintamani"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Ahilyanagar (Ahmednagar)",
+    "StateCode": "MH",
+    "RegionCode": "AHMED",
+    "RegionSlug": "ahilyanagar-ahmednagar",
+    "GeoHash": "tem",
+    "Lat": "19.11033",
+    "Long": "74.672868",
+    "RegionNorm": "ahilyanagar (ahmednagar)"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Akluj",
+    "StateCode": "MH",
+    "RegionCode": "AKLJ",
+    "RegionSlug": "akluj",
+    "GeoHash": "tej",
+    "Lat": "17.8824",
+    "Long": "75.0205",
+    "RegionNorm": "akluj"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Akola",
+    "StateCode": "MH",
+    "RegionCode": "AKOL",
+    "RegionSlug": "akola",
+    "GeoHash": "tew",
+    "Lat": "20.70388",
+    "Long": "76.997093",
+    "RegionNorm": "akola"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Akot",
+    "StateCode": "MH",
+    "RegionCode": "TKOT",
+    "RegionSlug": "akot",
+    "GeoHash": "tey",
+    "Lat": "21.0973",
+    "Long": "77.0536",
+    "RegionNorm": "akot"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Alibaug",
+    "StateCode": "MH",
+    "RegionCode": "ALBG",
+    "RegionSlug": "alibaug",
+    "GeoHash": "te7",
+    "Lat": "18.6554",
+    "Long": "72.8671",
+    "RegionNorm": "alibaug"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Amalner",
+    "StateCode": "MH",
+    "RegionCode": "AMLN",
+    "RegionSlug": "amalner",
+    "GeoHash": "tet",
+    "Lat": "21.0419",
+    "Long": "75.0582",
+    "RegionNorm": "amalner"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Ambajogai",
+    "StateCode": "MH",
+    "RegionCode": "AMBG",
+    "RegionSlug": "ambajogai",
+    "GeoHash": "teq",
+    "Lat": "18.7271",
+    "Long": "76.3811",
+    "RegionNorm": "ambajogai"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Amgaon",
+    "StateCode": "MH",
+    "RegionCode": "AMGN",
+    "RegionSlug": "amgaon",
+    "GeoHash": "tgc",
+    "Lat": "21.367209",
+    "Long": "80.381205",
+    "RegionNorm": "amgaon"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Amravati",
+    "StateCode": "MH",
+    "RegionCode": "AMRA",
+    "RegionSlug": "amravati",
+    "GeoHash": "tex",
+    "Lat": "20.938882",
+    "Long": "77.780457",
+    "RegionNorm": "amravati"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Ashta (Maharashtra)",
+    "StateCode": "MH",
+    "RegionCode": "ASMA",
+    "RegionSlug": "ashta-maharashtra",
+    "GeoHash": "teh",
+    "Lat": "16.9483",
+    "Long": "74.4115",
+    "RegionNorm": "ashta (maharashtra)"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Atpadi",
+    "StateCode": "MH",
+    "RegionCode": "ATPA",
+    "RegionSlug": "atpadi",
+    "GeoHash": "tej",
+    "Lat": "17.4287",
+    "Long": "74.9383",
+    "RegionNorm": "atpadi"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Baramati",
+    "StateCode": "MH",
+    "RegionCode": "BARA",
+    "RegionSlug": "baramati",
+    "GeoHash": "tej",
+    "Lat": "18.1841",
+    "Long": "74.6108",
+    "RegionNorm": "baramati"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Barshi",
+    "StateCode": "MH",
+    "RegionCode": "BRHI",
+    "RegionSlug": "barshi",
+    "GeoHash": "tej",
+    "Lat": "18.2334",
+    "Long": "75.6941",
+    "RegionNorm": "barshi"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Beed",
+    "StateCode": "MH",
+    "RegionCode": "BEED",
+    "RegionSlug": "beed",
+    "GeoHash": "tem",
+    "Lat": "18.996469",
+    "Long": "75.731634",
+    "RegionNorm": "beed"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Bhandara",
+    "StateCode": "MH",
+    "RegionCode": "BHAA",
+    "RegionSlug": "bhandara",
+    "GeoHash": "tg8",
+    "Lat": "21.0736",
+    "Long": "79.8297",
+    "RegionNorm": "bhandara"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Bhusawal",
+    "StateCode": "MH",
+    "RegionCode": "BHUS",
+    "RegionSlug": "bhusawal",
+    "GeoHash": "tet",
+    "Lat": "21.04552",
+    "Long": "75.801096",
+    "RegionNorm": "bhusawal"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Boisar",
+    "StateCode": "MH",
+    "RegionCode": "BOIS",
+    "RegionSlug": "boisar",
+    "GeoHash": "tee",
+    "Lat": "19.8",
+    "Long": "72.75",
+    "RegionNorm": "boisar"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Brahmapuri",
+    "StateCode": "MH",
+    "RegionCode": "BHMP",
+    "RegionSlug": "brahmapuri",
+    "GeoHash": "tg8",
+    "Lat": "20.609698",
+    "Long": "79.855912",
+    "RegionNorm": "brahmapuri"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Buldana",
+    "StateCode": "MH",
+    "RegionCode": "BULD",
+    "RegionSlug": "buldana",
+    "GeoHash": "tew",
+    "Lat": "20.4561",
+    "Long": "76.3637",
+    "RegionNorm": "buldana"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Chakan",
+    "StateCode": "MH",
+    "RegionCode": "CHAK",
+    "RegionSlug": "chakan",
+    "GeoHash": "tek",
+    "Lat": "18.7632",
+    "Long": "73.8613",
+    "RegionNorm": "chakan"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Chalisgaon",
+    "StateCode": "MH",
+    "RegionCode": "CHLS",
+    "RegionSlug": "chalisgaon",
+    "GeoHash": "tet",
+    "Lat": "20.4641",
+    "Long": "74.9969",
+    "RegionNorm": "chalisgaon"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Chandrapur",
+    "StateCode": "MH",
+    "RegionCode": "CHAN",
+    "RegionSlug": "chandrapur",
+    "GeoHash": "tg8",
+    "Lat": "19.95",
+    "Long": "79.3",
+    "RegionNorm": "chandrapur"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Chhatrapati Sambhajinagar (Aurangabad)",
+    "StateCode": "MH",
+    "RegionCode": "AURA",
+    "RegionSlug": "chhatrapati-sambhajinagar-aurangabad",
+    "GeoHash": "tet",
+    "Lat": "19.876",
+    "Long": "75.349",
+    "RegionNorm": "chhatrapati sambhajinagar (aurangabad)"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Chikhli",
+    "StateCode": "MH",
+    "RegionCode": "CHIH",
+    "RegionSlug": "chikhli",
+    "GeoHash": "tew",
+    "Lat": "20.345909",
+    "Long": "76.252764",
+    "RegionNorm": "chikhli"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Chiplun",
+    "StateCode": "MH",
+    "RegionCode": "CHPL",
+    "RegionSlug": "chiplun",
+    "GeoHash": "teh",
+    "Lat": "17.5319",
+    "Long": "73.5151",
+    "RegionNorm": "chiplun"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Dahanu",
+    "StateCode": "MH",
+    "RegionCode": "DHAU",
+    "RegionSlug": "dahanu",
+    "GeoHash": "tee",
+    "Lat": "19.9811",
+    "Long": "72.7452",
+    "RegionNorm": "dahanu"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Darwha",
+    "StateCode": "MH",
+    "RegionCode": "DARA",
+    "RegionSlug": "darwha",
+    "GeoHash": "tex",
+    "Lat": "20.3104",
+    "Long": "77.7738",
+    "RegionNorm": "darwha"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Daund",
+    "StateCode": "MH",
+    "RegionCode": "DAUN",
+    "RegionSlug": "daund",
+    "GeoHash": "tem",
+    "Lat": "18.4631",
+    "Long": "74.584",
+    "RegionNorm": "daund"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Deogadh",
+    "StateCode": "MH",
+    "RegionCode": "DEOD",
+    "RegionSlug": "deogadh",
+    "GeoHash": "tek",
+    "Lat": "18.649045",
+    "Long": "73.498393",
+    "RegionNorm": "deogadh"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Deoli",
+    "StateCode": "MH",
+    "RegionCode": "DEOL",
+    "RegionSlug": "deoli",
+    "GeoHash": "tex",
+    "Lat": "20.65",
+    "Long": "78.4786",
+    "RegionNorm": "deoli"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Devgad",
+    "StateCode": "MH",
+    "RegionCode": "DEGA",
+    "RegionSlug": "devgad",
+    "GeoHash": "tdu",
+    "Lat": "16.3754",
+    "Long": "73.3886",
+    "RegionNorm": "devgad"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Dharashiv (Osmanabad)",
+    "StateCode": "MH",
+    "RegionCode": "OSMA",
+    "RegionSlug": "dharashiv-osmanabad",
+    "GeoHash": "ten",
+    "Lat": "18.207",
+    "Long": "76.1784",
+    "RegionNorm": "dharashiv (osmanabad)"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Dhule",
+    "StateCode": "MH",
+    "RegionCode": "DHLE",
+    "RegionSlug": "dhule",
+    "GeoHash": "tet",
+    "Lat": "20.9042",
+    "Long": "74.7749",
+    "RegionNorm": "dhule"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Digras",
+    "StateCode": "MH",
+    "RegionCode": "DIGR",
+    "RegionSlug": "digras",
+    "GeoHash": "tex",
+    "Lat": "20.1073",
+    "Long": "77.7166",
+    "RegionNorm": "digras"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Erandol",
+    "StateCode": "MH",
+    "RegionCode": "ERAN",
+    "RegionSlug": "erandol",
+    "GeoHash": "tet",
+    "Lat": "20.9266",
+    "Long": "75.3325",
+    "RegionNorm": "erandol"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Gadchiroli",
+    "StateCode": "MH",
+    "RegionCode": "GDRO",
+    "RegionSlug": "gadchiroli",
+    "GeoHash": "tg3",
+    "Lat": "19.4969",
+    "Long": "80.2767",
+    "RegionNorm": "gadchiroli"
+  },
+  {
+    "StateName": "Maharashtra",
+    "RegionName": "Georai",
+    "StateCode": "MH",
+    "RegionCode": "GEOR",
+    "RegionSlug": "georai",
+    "GeoHash": "tem",
+    "Lat": "19.2606",
+    "Long": "75.7546",
+    "RegionNorm": "georai"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Achampet",
+    "StateCode": "TG",
+    "RegionCode": "ACHM",
+    "RegionSlug": "achampet",
+    "GeoHash": "tdz",
+    "Lat": "16.399035",
+    "Long": "78.636713",
+    "RegionNorm": "achampet"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Adilabad",
+    "StateCode": "TG",
+    "RegionCode": "ADIL",
+    "RegionSlug": "adilabad",
+    "GeoHash": "tg2",
+    "Lat": "19.6667",
+    "Long": "78.5333",
+    "RegionNorm": "adilabad"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Amangal",
+    "StateCode": "TG",
+    "RegionCode": "AMAN",
+    "RegionSlug": "amangal",
+    "GeoHash": "tdz",
+    "Lat": "16.8494",
+    "Long": "78.5303",
+    "RegionNorm": "amangal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Armoor",
+    "StateCode": "TG",
+    "RegionCode": "ARMO",
+    "RegionSlug": "armoor",
+    "GeoHash": "ter",
+    "Lat": "18.7895",
+    "Long": "78.2893",
+    "RegionNorm": "armoor"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Aswaraopeta",
+    "StateCode": "TG",
+    "RegionCode": "ASWA",
+    "RegionSlug": "aswaraopeta",
+    "GeoHash": "tg1",
+    "Lat": "17.2445",
+    "Long": "81.1313",
+    "RegionNorm": "aswaraopeta"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Aushapur",
+    "StateCode": "TG",
+    "RegionCode": "AUSH",
+    "RegionSlug": "aushapur",
+    "GeoHash": "tep",
+    "Lat": "17.462",
+    "Long": "78.7356",
+    "RegionNorm": "aushapur"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Banswada",
+    "StateCode": "TG",
+    "RegionCode": "BNSA",
+    "RegionSlug": "banswada",
+    "GeoHash": "ter",
+    "Lat": "18.3818",
+    "Long": "77.8758",
+    "RegionNorm": "banswada"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bellampalli",
+    "StateCode": "TG",
+    "RegionCode": "BELL",
+    "RegionSlug": "bellampalli",
+    "GeoHash": "tg2",
+    "Lat": "19.0716",
+    "Long": "79.4912",
+    "RegionNorm": "bellampalli"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bhadrachalam",
+    "StateCode": "TG",
+    "RegionCode": "BHDR",
+    "RegionSlug": "bhadrachalam",
+    "GeoHash": "tg1",
+    "Lat": "17.6688",
+    "Long": "80.8936",
+    "RegionNorm": "bhadrachalam"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bhainsa",
+    "StateCode": "TG",
+    "RegionCode": "BHAN",
+    "RegionSlug": "bhainsa",
+    "GeoHash": "ter",
+    "Lat": "19.1031",
+    "Long": "77.9653",
+    "RegionNorm": "bhainsa"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bheemgal",
+    "StateCode": "TG",
+    "RegionCode": "BHMG",
+    "RegionSlug": "bheemgal",
+    "GeoHash": "ter",
+    "Lat": "18.7016",
+    "Long": "78.4553",
+    "RegionNorm": "bheemgal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bhongir",
+    "StateCode": "TG",
+    "RegionCode": "BHON",
+    "RegionSlug": "bhongir",
+    "GeoHash": "tg0",
+    "Lat": "17.5035",
+    "Long": "78.8892",
+    "RegionNorm": "bhongir"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bhupalpalle",
+    "StateCode": "TG",
+    "RegionCode": "BHUP",
+    "RegionSlug": "bhupalpalle",
+    "GeoHash": "tg2",
+    "Lat": "18.4314",
+    "Long": "79.8605",
+    "RegionNorm": "bhupalpalle"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bhuvanagiri",
+    "StateCode": "TG",
+    "RegionCode": "BHUV",
+    "RegionSlug": "bhuvanagiri",
+    "GeoHash": "tf0",
+    "Lat": "11.4459",
+    "Long": "79.653",
+    "RegionNorm": "bhuvanagiri"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bibinagar",
+    "StateCode": "TG",
+    "RegionCode": "BBNG",
+    "RegionSlug": "bibinagar",
+    "GeoHash": "tg0",
+    "Lat": "17.4723",
+    "Long": "78.7974",
+    "RegionNorm": "bibinagar"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bichkunda",
+    "StateCode": "TG",
+    "RegionCode": "BHCK",
+    "RegionSlug": "bichkunda",
+    "GeoHash": "ter",
+    "Lat": "18.4014",
+    "Long": "77.7066",
+    "RegionNorm": "bichkunda"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bodhan",
+    "StateCode": "TG",
+    "RegionCode": "BODH",
+    "RegionSlug": "bodhan",
+    "GeoHash": "ter",
+    "Lat": "18.6794",
+    "Long": "77.8767",
+    "RegionNorm": "bodhan"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bonakal",
+    "StateCode": "TG",
+    "RegionCode": "BNKL",
+    "RegionSlug": "bonakal",
+    "GeoHash": "tg1",
+    "Lat": "17.0252",
+    "Long": "80.2642",
+    "RegionNorm": "bonakal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Chandur",
+    "StateCode": "TG",
+    "RegionCode": "CAND",
+    "RegionSlug": "chandur",
+    "GeoHash": "tg0",
+    "Lat": "16.9795",
+    "Long": "79.056",
+    "RegionNorm": "chandur"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Chelpur",
+    "StateCode": "TG",
+    "RegionCode": "CHEL",
+    "RegionSlug": "chelpur",
+    "GeoHash": "tg2",
+    "Lat": "18.3705",
+    "Long": "79.8451",
+    "RegionNorm": "chelpur"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Chennur",
+    "StateCode": "TG",
+    "RegionCode": "CHNU",
+    "RegionSlug": "chennur",
+    "GeoHash": "tg2",
+    "Lat": "18.8541",
+    "Long": "79.791",
+    "RegionNorm": "chennur"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Cherial",
+    "StateCode": "TG",
+    "RegionCode": "CHRY",
+    "RegionSlug": "cherial",
+    "GeoHash": "tg0",
+    "Lat": "17.9283",
+    "Long": "78.9684",
+    "RegionNorm": "cherial"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Cherla",
+    "StateCode": "TG",
+    "RegionCode": "CHRL",
+    "RegionSlug": "cherla",
+    "GeoHash": "tg1",
+    "Lat": "18.0725",
+    "Long": "80.8267",
+    "RegionNorm": "cherla"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Chevella",
+    "StateCode": "TG",
+    "RegionCode": "CHEV",
+    "RegionSlug": "chevella",
+    "GeoHash": "tep",
+    "Lat": "17.3124",
+    "Long": "78.1385",
+    "RegionNorm": "chevella"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Choutuppal",
+    "StateCode": "TG",
+    "RegionCode": "CHOU",
+    "RegionSlug": "choutuppal",
+    "GeoHash": "tg0",
+    "Lat": "17.250523",
+    "Long": "78.897665",
+    "RegionNorm": "choutuppal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Damarcherla",
+    "StateCode": "TG",
+    "RegionCode": "DAMC",
+    "RegionSlug": "damarcherla",
+    "GeoHash": "uq5",
+    "Lat": "79.6355",
+    "Long": "16.7274",
+    "RegionNorm": "damarcherla"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Dammapeta",
+    "StateCode": "TG",
+    "RegionCode": "DMPT",
+    "RegionSlug": "dammapeta",
+    "GeoHash": "tg1",
+    "Lat": "17.2674",
+    "Long": "81.0106",
+    "RegionNorm": "dammapeta"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Devarakadra",
+    "StateCode": "TG",
+    "RegionCode": "DEVR",
+    "RegionSlug": "devarakadra",
+    "GeoHash": "tdz",
+    "Lat": "16.6248",
+    "Long": "77.841",
+    "RegionNorm": "devarakadra"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Devarakonda",
+    "StateCode": "TG",
+    "RegionCode": "DEVK",
+    "RegionSlug": "devarakonda",
+    "GeoHash": "tfb",
+    "Lat": "16.688531",
+    "Long": "78.906362",
+    "RegionNorm": "devarakonda"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Dharpally",
+    "StateCode": "TG",
+    "RegionCode": "DPLL",
+    "RegionSlug": "dharpally",
+    "GeoHash": "ter",
+    "Lat": "18.784848",
+    "Long": "78.295187",
+    "RegionNorm": "dharpally"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Dornakal",
+    "StateCode": "TG",
+    "RegionCode": "DORN",
+    "RegionSlug": "dornakal",
+    "GeoHash": "tg1",
+    "Lat": "17.4451",
+    "Long": "80.1568",
+    "RegionNorm": "dornakal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Dubbaka",
+    "StateCode": "TG",
+    "RegionCode": "DBBK",
+    "RegionSlug": "dubbaka",
+    "GeoHash": "tep",
+    "Lat": "18.1765",
+    "Long": "78.6654",
+    "RegionNorm": "dubbaka"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Enkoor",
+    "StateCode": "TG",
+    "RegionCode": "ENKR",
+    "RegionSlug": "enkoor",
+    "GeoHash": "tg1",
+    "Lat": "17.331",
+    "Long": "80.4403",
+    "RegionNorm": "enkoor"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Adimali",
+    "StateCode": "KL",
+    "RegionCode": "ADIM",
+    "RegionSlug": "adimali",
+    "GeoHash": "t9y",
+    "Lat": "10.0115",
+    "Long": "76.9528",
+    "RegionNorm": "adimali"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Alakode",
+    "StateCode": "KL",
+    "RegionCode": "ALAK",
+    "RegionSlug": "alakode",
+    "GeoHash": "tdj",
+    "Lat": "12.191",
+    "Long": "75.4673",
+    "RegionNorm": "alakode"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Alappuzha",
+    "StateCode": "KL",
+    "RegionCode": "ALPZ",
+    "RegionSlug": "alappuzha",
+    "GeoHash": "t9w",
+    "Lat": "9.4981",
+    "Long": "76.3388",
+    "RegionNorm": "alappuzha"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Alathur",
+    "StateCode": "KL",
+    "RegionCode": "ALAR",
+    "RegionSlug": "alathur",
+    "GeoHash": "t9y",
+    "Lat": "10.6454",
+    "Long": "76.5458",
+    "RegionNorm": "alathur"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Anaikatti",
+    "StateCode": "KL",
+    "RegionCode": "ANAI",
+    "RegionSlug": "anaikatti",
+    "GeoHash": "t9y",
+    "Lat": "11.1048",
+    "Long": "76.7683",
+    "RegionNorm": "anaikatti"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Anchal",
+    "StateCode": "KL",
+    "RegionCode": "ANHL",
+    "RegionSlug": "anchal",
+    "GeoHash": "t9w",
+    "Lat": "8.93",
+    "Long": "76.9065",
+    "RegionNorm": "anchal"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Angadipuram",
+    "StateCode": "KL",
+    "RegionCode": "ANDM",
+    "RegionSlug": "angadipuram",
+    "GeoHash": "t9y",
+    "Lat": "10.9718",
+    "Long": "76.2103",
+    "RegionNorm": "angadipuram"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Angamaly",
+    "StateCode": "KL",
+    "RegionCode": "ANGA",
+    "RegionSlug": "angamaly",
+    "GeoHash": "t9y",
+    "Lat": "10.1849",
+    "Long": "76.3753",
+    "RegionNorm": "angamaly"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Attingal",
+    "StateCode": "KL",
+    "RegionCode": "ATTI",
+    "RegionSlug": "attingal",
+    "GeoHash": "t9w",
+    "Lat": "8.6982",
+    "Long": "76.8137",
+    "RegionNorm": "attingal"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Calicut",
+    "StateCode": "KL",
+    "RegionCode": "CALC",
+    "RegionSlug": "calicut",
+    "GeoHash": "tdj",
+    "Lat": "11.2588",
+    "Long": "75.7804",
+    "RegionNorm": "calicut"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Chalakudy",
+    "StateCode": "KL",
+    "RegionCode": "CHAL",
+    "RegionSlug": "chalakudy",
+    "GeoHash": "t9y",
+    "Lat": "10.307",
+    "Long": "76.3341",
+    "RegionNorm": "chalakudy"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Changanassery",
+    "StateCode": "KL",
+    "RegionCode": "CNSY",
+    "RegionSlug": "changanassery",
+    "GeoHash": "t9w",
+    "Lat": "9.4459",
+    "Long": "76.541",
+    "RegionNorm": "changanassery"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Changaramkulam",
+    "StateCode": "KL",
+    "RegionCode": "CHAA",
+    "RegionSlug": "changaramkulam",
+    "GeoHash": "t9y",
+    "Lat": "10.7363",
+    "Long": "76.029",
+    "RegionNorm": "changaramkulam"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Chendrapinni",
+    "StateCode": "KL",
+    "RegionCode": "CNPI",
+    "RegionSlug": "chendrapinni",
+    "GeoHash": "t9y",
+    "Lat": "10.3564",
+    "Long": "76.1276",
+    "RegionNorm": "chendrapinni"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Chengannur",
+    "StateCode": "KL",
+    "RegionCode": "CHEG",
+    "RegionSlug": "chengannur",
+    "GeoHash": "t9w",
+    "Lat": "9.3183",
+    "Long": "76.6111",
+    "RegionNorm": "chengannur"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Chenthrapini",
+    "StateCode": "KL",
+    "RegionCode": "CHEI",
+    "RegionSlug": "chenthrapini",
+    "GeoHash": "t9y",
+    "Lat": "10.356484",
+    "Long": "76.123613",
+    "RegionNorm": "chenthrapini"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Cherpulassery",
+    "StateCode": "KL",
+    "RegionCode": "CHER",
+    "RegionSlug": "cherpulassery",
+    "GeoHash": "t9y",
+    "Lat": "10.8789",
+    "Long": "76.3114",
+    "RegionNorm": "cherpulassery"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Cherthala",
+    "StateCode": "KL",
+    "RegionCode": "CRTL",
+    "RegionSlug": "cherthala",
+    "GeoHash": "t9w",
+    "Lat": "9.6836",
+    "Long": "76.3365",
+    "RegionNorm": "cherthala"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Edappal",
+    "StateCode": "KL",
+    "RegionCode": "EDPL",
+    "RegionSlug": "edappal",
+    "GeoHash": "t9y",
+    "Lat": "10.7839",
+    "Long": "76.0076",
+    "RegionNorm": "edappal"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Eramalloor",
+    "StateCode": "KL",
+    "RegionCode": "ERMR",
+    "RegionSlug": "eramalloor",
+    "GeoHash": "t9w",
+    "Lat": "9.8247",
+    "Long": "76.3145",
+    "RegionNorm": "eramalloor"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Erattupetta",
+    "StateCode": "KL",
+    "RegionCode": "ERAT",
+    "RegionSlug": "erattupetta",
+    "GeoHash": "t9w",
+    "Lat": "9.6858",
+    "Long": "76.7751",
+    "RegionNorm": "erattupetta"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Ernakulam",
+    "StateCode": "KL",
+    "RegionCode": "ERNK",
+    "RegionSlug": "ernakulam",
+    "GeoHash": "t9y",
+    "Lat": "10.0718",
+    "Long": "76.5488",
+    "RegionNorm": "ernakulam"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Ettumanoor",
+    "StateCode": "KL",
+    "RegionCode": "ETTU",
+    "RegionSlug": "ettumanoor",
+    "GeoHash": "t9w",
+    "Lat": "9.6706",
+    "Long": "76.5579",
+    "RegionNorm": "ettumanoor"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Goolikkadavu",
+    "StateCode": "KL",
+    "RegionCode": "GOOL",
+    "RegionSlug": "goolikkadavu",
+    "GeoHash": "t9y",
+    "Lat": "11.0956",
+    "Long": "76.6412",
+    "RegionNorm": "goolikkadavu"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Guruvayur",
+    "StateCode": "KL",
+    "RegionCode": "GUVY",
+    "RegionSlug": "guruvayur",
+    "GeoHash": "t9y",
+    "Lat": "10.5946",
+    "Long": "76.0369",
+    "RegionNorm": "guruvayur"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Haripad",
+    "StateCode": "KL",
+    "RegionCode": "HRPD",
+    "RegionSlug": "haripad",
+    "GeoHash": "t9w",
+    "Lat": "9.2815",
+    "Long": "76.4534",
+    "RegionNorm": "haripad"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Idukki",
+    "StateCode": "KL",
+    "RegionCode": "IDKI",
+    "RegionSlug": "idukki",
+    "GeoHash": "t9y",
+    "Lat": "9.9189",
+    "Long": "77.1025",
+    "RegionNorm": "idukki"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Irinjalakuda",
+    "StateCode": "KL",
+    "RegionCode": "IRNK",
+    "RegionSlug": "irinjalakuda",
+    "GeoHash": "t9y",
+    "Lat": "10.3447",
+    "Long": "76.2094",
+    "RegionNorm": "irinjalakuda"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kadakkal",
+    "StateCode": "KL",
+    "RegionCode": "KDKL",
+    "RegionSlug": "kadakkal",
+    "GeoHash": "t9w",
+    "Lat": "8.8293",
+    "Long": "76.9222",
+    "RegionNorm": "kadakkal"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kalady",
+    "StateCode": "KL",
+    "RegionCode": "KLDY",
+    "RegionSlug": "kalady",
+    "GeoHash": "t9y",
+    "Lat": "10.171",
+    "Long": "76.446",
+    "RegionNorm": "kalady"
+  },
+  {
+    "StateName": "Kerala",
+    "RegionName": "Kallachi",
+    "StateCode": "KL",
+    "RegionCode": "KALC",
+    "RegionSlug": "kallachi",
+    "GeoHash": "tdj",
+    "Lat": "11.6863",
+    "Long": "75.6775",
+    "RegionNorm": "kallachi"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Akbarpur",
+    "StateCode": "UP",
+    "RegionCode": "AKBR",
+    "RegionSlug": "akbarpur",
+    "GeoHash": "tud",
+    "Lat": "26.433258",
+    "Long": "82.518696",
+    "RegionNorm": "akbarpur"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Amanpur",
+    "StateCode": "UP",
+    "RegionCode": "ZAMA",
+    "RegionSlug": "amanpur",
+    "GeoHash": "tsz",
+    "Lat": "27.7126",
+    "Long": "78.7391",
+    "RegionNorm": "amanpur"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Amroha",
+    "StateCode": "UP",
+    "RegionCode": "AMRO",
+    "RegionSlug": "amroha",
+    "GeoHash": "ttp",
+    "Lat": "28.9044",
+    "Long": "78.4673",
+    "RegionNorm": "amroha"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Atraulia",
+    "StateCode": "UP",
+    "RegionCode": "ATRA",
+    "RegionSlug": "atraulia",
+    "GeoHash": "tud",
+    "Lat": "26.3337",
+    "Long": "82.9468",
+    "RegionNorm": "atraulia"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Ayodhya",
+    "StateCode": "UP",
+    "RegionCode": "AYOD",
+    "RegionSlug": "ayodhya",
+    "GeoHash": "tuf",
+    "Lat": "26.7922",
+    "Long": "82.1998",
+    "RegionNorm": "ayodhya"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Azamgarh",
+    "StateCode": "UP",
+    "RegionCode": "AZMG",
+    "RegionSlug": "azamgarh",
+    "GeoHash": "tue",
+    "Lat": "26.0737",
+    "Long": "83.1859",
+    "RegionNorm": "azamgarh"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Badaun",
+    "StateCode": "UP",
+    "RegionCode": "BADN",
+    "RegionSlug": "badaun",
+    "GeoHash": "tub",
+    "Lat": "28.0337",
+    "Long": "79.1205",
+    "RegionNorm": "badaun"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Bahraich",
+    "StateCode": "UP",
+    "RegionCode": "BHRH",
+    "RegionSlug": "bahraich",
+    "GeoHash": "tuf",
+    "Lat": "27.570867",
+    "Long": "81.598175",
+    "RegionNorm": "bahraich"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Ballia",
+    "StateCode": "UP",
+    "RegionCode": "ALBI",
+    "RegionSlug": "ballia",
+    "GeoHash": "tue",
+    "Lat": "25.758671",
+    "Long": "84.148743",
+    "RegionNorm": "ballia"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Balrampur",
+    "StateCode": "UP",
+    "RegionCode": "BLUR",
+    "RegionSlug": "balrampur",
+    "GeoHash": "tuf",
+    "Lat": "27.4307",
+    "Long": "82.1805",
+    "RegionNorm": "balrampur"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Barabanki",
+    "StateCode": "UP",
+    "RegionCode": "BARK",
+    "RegionSlug": "barabanki",
+    "GeoHash": "tuc",
+    "Lat": "26.9955",
+    "Long": "81.2519",
+    "RegionNorm": "barabanki"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Baraut",
+    "StateCode": "UP",
+    "RegionCode": "BARL",
+    "RegionSlug": "baraut",
+    "GeoHash": "ttn",
+    "Lat": "29.0999",
+    "Long": "77.2606",
+    "RegionNorm": "baraut"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Basti",
+    "StateCode": "UP",
+    "RegionCode": "BAST",
+    "RegionSlug": "basti",
+    "GeoHash": "tuf",
+    "Lat": "26.814",
+    "Long": "82.763",
+    "RegionNorm": "basti"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Bijnor",
+    "StateCode": "UP",
+    "RegionCode": "BIJ",
+    "RegionSlug": "bijnor",
+    "GeoHash": "ttp",
+    "Lat": "29.372442",
+    "Long": "78.135847",
+    "RegionNorm": "bijnor"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Bulandshahr",
+    "StateCode": "UP",
+    "RegionCode": "BULA",
+    "RegionSlug": "bulandshahr",
+    "GeoHash": "ttp",
+    "Lat": "28.407",
+    "Long": "77.8498",
+    "RegionNorm": "bulandshahr"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Chandausi",
+    "StateCode": "UP",
+    "RegionCode": "CHDN",
+    "RegionSlug": "chandausi",
+    "GeoHash": "tv0",
+    "Lat": "28.4481",
+    "Long": "78.7796",
+    "RegionNorm": "chandausi"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Chandpur Siau",
+    "StateCode": "UP",
+    "RegionCode": "CHHA",
+    "RegionSlug": "chandpur-siau",
+    "GeoHash": "ttp",
+    "Lat": "29.134576",
+    "Long": "78.24978",
+    "RegionNorm": "chandpur siau"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Chhibramau",
+    "StateCode": "UP",
+    "RegionCode": "CHHI",
+    "RegionSlug": "chhibramau",
+    "GeoHash": "tub",
+    "Lat": "27.15",
+    "Long": "79.4999",
+    "RegionNorm": "chhibramau"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Chiraiyakot",
+    "StateCode": "UP",
+    "RegionCode": "CHYO",
+    "RegionSlug": "chiraiyakot",
+    "GeoHash": "tue",
+    "Lat": "25.8824",
+    "Long": "83.3308",
+    "RegionNorm": "chiraiyakot"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Dankaur",
+    "StateCode": "UP",
+    "RegionCode": "DAUK",
+    "RegionSlug": "dankaur",
+    "GeoHash": "ttp",
+    "Lat": "28.3477",
+    "Long": "77.5533",
+    "RegionNorm": "dankaur"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Deoria",
+    "StateCode": "UP",
+    "RegionCode": "DEEO",
+    "RegionSlug": "deoria",
+    "GeoHash": "tue",
+    "Lat": "26.5024",
+    "Long": "83.7791",
+    "RegionNorm": "deoria"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Dhampur",
+    "StateCode": "UP",
+    "RegionCode": "DHPR",
+    "RegionSlug": "dhampur",
+    "GeoHash": "ttp",
+    "Lat": "29.309565",
+    "Long": "78.51083",
+    "RegionNorm": "dhampur"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Dhanaura",
+    "StateCode": "UP",
+    "RegionCode": "CFFG",
+    "RegionSlug": "dhanaura",
+    "GeoHash": "ttp",
+    "Lat": "28.9546",
+    "Long": "78.2647",
+    "RegionNorm": "dhanaura"
+  },
+  {
+    "StateName": "Uttar Pradesh",
+    "RegionName": "Dhaulana",
+    "StateCode": "UP",
+    "RegionCode": "DHAL",
+    "RegionSlug": "dhaulana",
+    "GeoHash": "ttp",
+    "Lat": "28.6324",
+    "Long": "77.6507",
+    "RegionNorm": "dhaulana"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Alipurduar",
+    "StateCode": "WB",
+    "RegionCode": "ALIP",
+    "RegionSlug": "alipurduar",
+    "GeoHash": "tux",
+    "Lat": "26.4922",
+    "Long": "89.532",
+    "RegionNorm": "alipurduar"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Arambagh",
+    "StateCode": "WB",
+    "RegionCode": "AMBH",
+    "RegionSlug": "arambagh",
+    "GeoHash": "tun",
+    "Lat": "22.88615",
+    "Long": "87.78427",
+    "RegionNorm": "arambagh"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Ashoknagar (West Bengal)",
+    "StateCode": "WB",
+    "RegionCode": "ASNA",
+    "RegionSlug": "ashoknagar-west-bengal",
+    "GeoHash": "tup",
+    "Lat": "22.8252",
+    "Long": "88.6287",
+    "RegionNorm": "ashoknagar (west bengal)"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Aurangabad (West Bengal)",
+    "StateCode": "WB",
+    "RegionCode": "AURW",
+    "RegionSlug": "aurangabad-west-bengal",
+    "GeoHash": "tuq",
+    "Lat": "24.5976",
+    "Long": "88.0339",
+    "RegionNorm": "aurangabad (west bengal)"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Baghmari",
+    "StateCode": "WB",
+    "RegionCode": "BGAM",
+    "RegionSlug": "baghmari",
+    "GeoHash": "tun",
+    "Lat": "22.587",
+    "Long": "88.3876",
+    "RegionNorm": "baghmari"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bagnan",
+    "StateCode": "WB",
+    "RegionCode": "BAGN",
+    "RegionSlug": "bagnan",
+    "GeoHash": "tgy",
+    "Lat": "22.4671",
+    "Long": "87.9702",
+    "RegionNorm": "bagnan"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Baidyabati",
+    "StateCode": "WB",
+    "RegionCode": "BAID",
+    "RegionSlug": "baidyabati",
+    "GeoHash": "tun",
+    "Lat": "22.7958",
+    "Long": "88.3191",
+    "RegionNorm": "baidyabati"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bakhrahat",
+    "StateCode": "WB",
+    "RegionCode": "BART",
+    "RegionSlug": "bakhrahat",
+    "GeoHash": "tgy",
+    "Lat": "22.3879",
+    "Long": "88.20593",
+    "RegionNorm": "bakhrahat"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Balurghat",
+    "StateCode": "WB",
+    "RegionCode": "BALU",
+    "RegionSlug": "balurghat",
+    "GeoHash": "tur",
+    "Lat": "25.2373",
+    "Long": "88.7831",
+    "RegionNorm": "balurghat"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bangaon",
+    "StateCode": "WB",
+    "RegionCode": "BAGO",
+    "RegionSlug": "bangaon",
+    "GeoHash": "tup",
+    "Lat": "23.0467",
+    "Long": "88.8291",
+    "RegionNorm": "bangaon"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bankura",
+    "StateCode": "WB",
+    "RegionCode": "BNKU",
+    "RegionSlug": "bankura",
+    "GeoHash": "tuj",
+    "Lat": "23.233061",
+    "Long": "87.048755",
+    "RegionNorm": "bankura"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Barasat",
+    "StateCode": "WB",
+    "RegionCode": "BSRT",
+    "RegionSlug": "barasat",
+    "GeoHash": "tgy",
+    "Lat": "22.341493",
+    "Long": "88.146189",
+    "RegionNorm": "barasat"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Barrackpore",
+    "StateCode": "WB",
+    "RegionCode": "BARR",
+    "RegionSlug": "barrackpore",
+    "GeoHash": "tun",
+    "Lat": "22.752709",
+    "Long": "88.351656",
+    "RegionNorm": "barrackpore"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Baruipur",
+    "StateCode": "WB",
+    "RegionCode": "BARU",
+    "RegionSlug": "baruipur",
+    "GeoHash": "tgy",
+    "Lat": "22.3597",
+    "Long": "88.4318",
+    "RegionNorm": "baruipur"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Basirhat",
+    "StateCode": "WB",
+    "RegionCode": "BIRH",
+    "RegionSlug": "basirhat",
+    "GeoHash": "tup",
+    "Lat": "22.6574",
+    "Long": "88.8672",
+    "RegionNorm": "basirhat"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Belghoria",
+    "StateCode": "WB",
+    "RegionCode": "BELB",
+    "RegionSlug": "belghoria",
+    "GeoHash": "tun",
+    "Lat": "22.667",
+    "Long": "88.3796",
+    "RegionNorm": "belghoria"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Berachampa",
+    "StateCode": "WB",
+    "RegionCode": "BRAC",
+    "RegionSlug": "berachampa",
+    "GeoHash": "tup",
+    "Lat": "22.696882",
+    "Long": "88.669667",
+    "RegionNorm": "berachampa"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Berhampore (W.B.)",
+    "StateCode": "WB",
+    "RegionCode": "BEHA",
+    "RegionSlug": "berhampore-wb",
+    "GeoHash": "tuq",
+    "Lat": "24.0988",
+    "Long": "88.2679",
+    "RegionNorm": "berhampore (w.b.)"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Betberia",
+    "StateCode": "WB",
+    "RegionCode": "BETB",
+    "RegionSlug": "betberia",
+    "GeoHash": "tgy",
+    "Lat": "22.3529",
+    "Long": "88.5771",
+    "RegionNorm": "betberia"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bishnupur",
+    "StateCode": "WB",
+    "RegionCode": "VVDF",
+    "RegionSlug": "bishnupur",
+    "GeoHash": "tun",
+    "Lat": "23.0679",
+    "Long": "87.3165",
+    "RegionNorm": "bishnupur"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bolpur",
+    "StateCode": "WB",
+    "RegionCode": "BLPR",
+    "RegionSlug": "bolpur",
+    "GeoHash": "tun",
+    "Lat": "23.66837",
+    "Long": "87.682201",
+    "RegionNorm": "bolpur"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Bongaon",
+    "StateCode": "WB",
+    "RegionCode": "BONI",
+    "RegionSlug": "bongaon",
+    "GeoHash": "tup",
+    "Lat": "23.044",
+    "Long": "88.8277",
+    "RegionNorm": "bongaon"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Burdwan",
+    "StateCode": "WB",
+    "RegionCode": "BURD",
+    "RegionSlug": "burdwan",
+    "GeoHash": "tun",
+    "Lat": "23.23243",
+    "Long": "87.863731",
+    "RegionNorm": "burdwan"
+  },
+  {
+    "StateName": "West Bengal",
+    "RegionName": "Canning",
+    "StateCode": "WB",
+    "RegionCode": "CANN",
+    "RegionSlug": "canning",
+    "GeoHash": "tgz",
+    "Lat": "22.314022",
+    "Long": "88.667895",
+    "RegionNorm": "canning"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Adipur",
+    "StateCode": "GJ",
+    "RegionCode": "ADPR",
+    "RegionSlug": "adipur",
+    "GeoHash": "ts1",
+    "Lat": "23.073639",
+    "Long": "70.090562",
+    "RegionNorm": "adipur"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Amreli",
+    "StateCode": "GJ",
+    "RegionCode": "AMRE",
+    "RegionSlug": "amreli",
+    "GeoHash": "tef",
+    "Lat": "21.60451",
+    "Long": "71.221475",
+    "RegionNorm": "amreli"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Anand",
+    "StateCode": "GJ",
+    "RegionCode": "AND",
+    "RegionSlug": "anand",
+    "GeoHash": "ts5",
+    "Lat": "22.560869",
+    "Long": "72.954773",
+    "RegionNorm": "anand"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Anjar",
+    "StateCode": "GJ",
+    "RegionCode": "ANJR",
+    "RegionSlug": "anjar",
+    "GeoHash": "ts1",
+    "Lat": "23.1135",
+    "Long": "70.026",
+    "RegionNorm": "anjar"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Anklav",
+    "StateCode": "GJ",
+    "RegionCode": "ANKV",
+    "RegionSlug": "anklav",
+    "GeoHash": "teg",
+    "Lat": "22.3775",
+    "Long": "72.9992",
+    "RegionNorm": "anklav"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Ankleshwar",
+    "StateCode": "GJ",
+    "RegionCode": "ANKL",
+    "RegionSlug": "ankleshwar",
+    "GeoHash": "teg",
+    "Lat": "21.6264",
+    "Long": "73.0152",
+    "RegionNorm": "ankleshwar"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Babra",
+    "StateCode": "GJ",
+    "RegionCode": "BABT",
+    "RegionSlug": "babra",
+    "GeoHash": "tef",
+    "Lat": "21.843286",
+    "Long": "71.305801",
+    "RegionNorm": "babra"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Banaskantha",
+    "StateCode": "GJ",
+    "RegionCode": "BANA",
+    "RegionSlug": "banaskantha",
+    "GeoHash": "ts7",
+    "Lat": "24.3455",
+    "Long": "71.7622",
+    "RegionNorm": "banaskantha"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bardoli",
+    "StateCode": "GJ",
+    "RegionCode": "BRDL",
+    "RegionSlug": "bardoli",
+    "GeoHash": "teg",
+    "Lat": "21.1257",
+    "Long": "73.1121",
+    "RegionNorm": "bardoli"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bareja",
+    "StateCode": "GJ",
+    "RegionCode": "BEJA",
+    "RegionSlug": "bareja",
+    "GeoHash": "ts5",
+    "Lat": "22.8545",
+    "Long": "72.5918",
+    "RegionNorm": "bareja"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bavla",
+    "StateCode": "GJ",
+    "RegionCode": "BAVL",
+    "RegionSlug": "bavla",
+    "GeoHash": "ts5",
+    "Lat": "22.8298",
+    "Long": "72.3638",
+    "RegionNorm": "bavla"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bayad",
+    "StateCode": "GJ",
+    "RegionCode": "BAYA",
+    "RegionSlug": "bayad",
+    "GeoHash": "tsh",
+    "Lat": "23.2298",
+    "Long": "73.2205",
+    "RegionNorm": "bayad"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bharuch",
+    "StateCode": "GJ",
+    "RegionCode": "BHAR",
+    "RegionSlug": "bharuch",
+    "GeoHash": "teg",
+    "Lat": "21.724644",
+    "Long": "73.002294",
+    "RegionNorm": "bharuch"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bhavnagar",
+    "StateCode": "GJ",
+    "RegionCode": "BHNG",
+    "RegionSlug": "bhavnagar",
+    "GeoHash": "teg",
+    "Lat": "21.763997",
+    "Long": "72.156404",
+    "RegionNorm": "bhavnagar"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bhuj",
+    "StateCode": "GJ",
+    "RegionCode": "BHUJ",
+    "RegionSlug": "bhuj",
+    "GeoHash": "ts1",
+    "Lat": "23.250736",
+    "Long": "69.633901",
+    "RegionNorm": "bhuj"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Bilimora",
+    "StateCode": "GJ",
+    "RegionCode": "BILI",
+    "RegionSlug": "bilimora",
+    "GeoHash": "tee",
+    "Lat": "20.769",
+    "Long": "72.9778",
+    "RegionNorm": "bilimora"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Borsad",
+    "StateCode": "GJ",
+    "RegionCode": "BORM",
+    "RegionSlug": "borsad",
+    "GeoHash": "teg",
+    "Lat": "22.4171",
+    "Long": "72.8967",
+    "RegionNorm": "borsad"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Botad",
+    "StateCode": "GJ",
+    "RegionCode": "BOTA",
+    "RegionSlug": "botad",
+    "GeoHash": "tef",
+    "Lat": "22.172062",
+    "Long": "71.659544",
+    "RegionNorm": "botad"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Buhari",
+    "StateCode": "GJ",
+    "RegionCode": "BUHA",
+    "RegionSlug": "buhari",
+    "GeoHash": "teg",
+    "Lat": "22.16469",
+    "Long": "73.04608",
+    "RegionNorm": "buhari"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Chotila",
+    "StateCode": "GJ",
+    "RegionCode": "CHOT",
+    "RegionSlug": "chotila",
+    "GeoHash": "tef",
+    "Lat": "22.4236",
+    "Long": "71.1946",
+    "RegionNorm": "chotila"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Dahegam",
+    "StateCode": "GJ",
+    "RegionCode": "DHGM",
+    "RegionSlug": "dahegam",
+    "GeoHash": "ts5",
+    "Lat": "23.164362",
+    "Long": "72.810512",
+    "RegionNorm": "dahegam"
+  },
+  {
+    "StateName": "Gujarat",
+    "RegionName": "Dahod",
+    "StateCode": "GJ",
+    "RegionCode": "DAHO",
+    "RegionSlug": "dahod",
+    "GeoHash": "tsh",
+    "Lat": "22.8596",
+    "Long": "74.124",
+    "RegionNorm": "dahod"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Agar Malwa",
+    "StateCode": "MP",
+    "RegionCode": "AGOR",
+    "RegionSlug": "agar-malwa",
+    "GeoHash": "tsn",
+    "Lat": "23.711416",
+    "Long": "76.00976",
+    "RegionNorm": "agar malwa"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Anjad",
+    "StateCode": "MP",
+    "RegionCode": "ANJA",
+    "RegionSlug": "anjad",
+    "GeoHash": "tev",
+    "Lat": "22.0431",
+    "Long": "75.0538",
+    "RegionNorm": "anjad"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Ashoknagar",
+    "StateCode": "MP",
+    "RegionCode": "AKMP",
+    "RegionSlug": "ashoknagar",
+    "GeoHash": "tsr",
+    "Lat": "24.577162",
+    "Long": "77.731527",
+    "RegionNorm": "ashoknagar"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Ashta",
+    "StateCode": "MP",
+    "RegionCode": "ASTA",
+    "RegionSlug": "ashta",
+    "GeoHash": "tsn",
+    "Lat": "23.018",
+    "Long": "76.716",
+    "RegionNorm": "ashta"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Badnagar",
+    "StateCode": "MP",
+    "RegionCode": "BADA",
+    "RegionSlug": "badnagar",
+    "GeoHash": "tsj",
+    "Lat": "23.0504",
+    "Long": "75.3774",
+    "RegionNorm": "badnagar"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Badnawar",
+    "StateCode": "MP",
+    "RegionCode": "BADR",
+    "RegionSlug": "badnawar",
+    "GeoHash": "tsj",
+    "Lat": "23.0208",
+    "Long": "75.2336",
+    "RegionNorm": "badnawar"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Baihar",
+    "StateCode": "MP",
+    "RegionCode": "BIAH",
+    "RegionSlug": "baihar",
+    "GeoHash": "tgc",
+    "Lat": "22.1012",
+    "Long": "80.5494",
+    "RegionNorm": "baihar"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Balaghat",
+    "StateCode": "MP",
+    "RegionCode": "BLGT",
+    "RegionSlug": "balaghat",
+    "GeoHash": "tgc",
+    "Lat": "21.9667",
+    "Long": "80.3333",
+    "RegionNorm": "balaghat"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Barwaha",
+    "StateCode": "MP",
+    "RegionCode": "BARH",
+    "RegionSlug": "barwaha",
+    "GeoHash": "tey",
+    "Lat": "22.2532",
+    "Long": "76.0408",
+    "RegionNorm": "barwaha"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Barwani",
+    "StateCode": "MP",
+    "RegionCode": "BRWN",
+    "RegionSlug": "barwani",
+    "GeoHash": "tev",
+    "Lat": "22.0363",
+    "Long": "74.9033",
+    "RegionNorm": "barwani"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Betul",
+    "StateCode": "MP",
+    "RegionCode": "BETU",
+    "RegionSlug": "betul",
+    "GeoHash": "tez",
+    "Lat": "21.919408",
+    "Long": "78.063812",
+    "RegionNorm": "betul"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Bhind",
+    "StateCode": "MP",
+    "RegionCode": "BIND",
+    "RegionSlug": "bhind",
+    "GeoHash": "tu8",
+    "Lat": "26.5638",
+    "Long": "78.7861",
+    "RegionNorm": "bhind"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Biaora",
+    "StateCode": "MP",
+    "RegionCode": "BIAR",
+    "RegionSlug": "biaora",
+    "GeoHash": "tsq",
+    "Lat": "23.9186",
+    "Long": "76.9113",
+    "RegionNorm": "biaora"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Burhanpur",
+    "StateCode": "MP",
+    "RegionCode": "BRHP",
+    "RegionSlug": "burhanpur",
+    "GeoHash": "tey",
+    "Lat": "21.31939",
+    "Long": "76.222426",
+    "RegionNorm": "burhanpur"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Burhar",
+    "StateCode": "MP",
+    "RegionCode": "BRHR",
+    "RegionSlug": "burhar",
+    "GeoHash": "tu4",
+    "Lat": "23.192",
+    "Long": "81.5706",
+    "RegionNorm": "burhar"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Chhatarpur",
+    "StateCode": "MP",
+    "RegionCode": "CHHT",
+    "RegionSlug": "chhatarpur",
+    "GeoHash": "tu2",
+    "Lat": "24.9164",
+    "Long": "79.5812",
+    "RegionNorm": "chhatarpur"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Chhindwara",
+    "StateCode": "MP",
+    "RegionCode": "CHIN",
+    "RegionSlug": "chhindwara",
+    "GeoHash": "tgb",
+    "Lat": "22.057314",
+    "Long": "78.93602",
+    "RegionNorm": "chhindwara"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Dabra",
+    "StateCode": "MP",
+    "RegionCode": "DABR",
+    "RegionSlug": "dabra",
+    "GeoHash": "tsx",
+    "Lat": "25.8907",
+    "Long": "78.3325",
+    "RegionNorm": "dabra"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Damoh",
+    "StateCode": "MP",
+    "RegionCode": "DAMO",
+    "RegionSlug": "damoh",
+    "GeoHash": "tu0",
+    "Lat": "23.8381",
+    "Long": "79.4422",
+    "RegionNorm": "damoh"
+  },
+  {
+    "StateName": "Madhya Pradesh",
+    "RegionName": "Datia",
+    "StateCode": "MP",
+    "RegionCode": "DATI",
+    "RegionSlug": "datia",
+    "GeoHash": "tsx",
+    "Lat": "25.6653",
+    "Long": "78.4609",
+    "RegionNorm": "datia"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Abu Road",
+    "StateCode": "RJ",
+    "RegionCode": "ABRD",
+    "RegionSlug": "abu-road",
+    "GeoHash": "ts7",
+    "Lat": "24.531445",
+    "Long": "72.73336",
+    "RegionNorm": "abu road"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Ahore",
+    "StateCode": "RJ",
+    "RegionCode": "AHOR",
+    "RegionSlug": "ahore",
+    "GeoHash": "tse",
+    "Lat": "25.3723",
+    "Long": "72.7777",
+    "RegionNorm": "ahore"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Alsisar (Rajasthan)",
+    "StateCode": "RJ",
+    "RegionCode": "ALSR",
+    "RegionSlug": "alsisar-rajasthan",
+    "GeoHash": "ttj",
+    "Lat": "28.3067",
+    "Long": "75.2873",
+    "RegionNorm": "alsisar (rajasthan)"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Alwar",
+    "StateCode": "RJ",
+    "RegionCode": "ALWR",
+    "RegionSlug": "alwar",
+    "GeoHash": "tsy",
+    "Lat": "27.554637",
+    "Long": "76.611356",
+    "RegionNorm": "alwar"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Bagru",
+    "StateCode": "RJ",
+    "RegionCode": "BAGU",
+    "RegionSlug": "bagru",
+    "GeoHash": "tsv",
+    "Lat": "26.8093",
+    "Long": "75.5417",
+    "RegionNorm": "bagru"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Balotra",
+    "StateCode": "RJ",
+    "RegionCode": "BALO",
+    "RegionSlug": "balotra",
+    "GeoHash": "tse",
+    "Lat": "25.8309",
+    "Long": "72.2401",
+    "RegionNorm": "balotra"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Banswara",
+    "StateCode": "RJ",
+    "RegionCode": "BANS",
+    "RegionSlug": "banswara",
+    "GeoHash": "tsh",
+    "Lat": "23.549983",
+    "Long": "74.450557",
+    "RegionNorm": "banswara"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Baran",
+    "StateCode": "RJ",
+    "RegionCode": "BARN",
+    "RegionSlug": "baran",
+    "GeoHash": "tsq",
+    "Lat": "25.1011",
+    "Long": "76.5132",
+    "RegionNorm": "baran"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Barmer",
+    "StateCode": "RJ",
+    "RegionCode": "BARM",
+    "RegionSlug": "barmer",
+    "GeoHash": "tsd",
+    "Lat": "25.7532",
+    "Long": "71.4181",
+    "RegionNorm": "barmer"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Bayana",
+    "StateCode": "RJ",
+    "RegionCode": "BANY",
+    "RegionSlug": "bayana",
+    "GeoHash": "tsy",
+    "Lat": "26.9158",
+    "Long": "77.2894",
+    "RegionNorm": "bayana"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Beawar",
+    "StateCode": "RJ",
+    "RegionCode": "BEAW",
+    "RegionSlug": "beawar",
+    "GeoHash": "tss",
+    "Lat": "26.101054",
+    "Long": "74.319248",
+    "RegionNorm": "beawar"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Behror",
+    "StateCode": "RJ",
+    "RegionCode": "BEHR",
+    "RegionSlug": "behror",
+    "GeoHash": "tsy",
+    "Lat": "27.8947",
+    "Long": "76.282",
+    "RegionNorm": "behror"
+  },
+  {
+    "StateName": "Rajasthan",
+    "RegionName": "Bharatpur",
+    "StateCode": "RJ",
+    "RegionCode": "BHRT",
+    "RegionSlug": "bharatpur",
+    "GeoHash": "tsz",
+    "Lat": "27.218081",
+    "Long": "77.493289",
+    "RegionNorm": "bharatpur"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Anandapur",
+    "StateCode": "OR",
+    "RegionCode": "ANPR",
+    "RegionSlug": "anandapur",
+    "GeoHash": "tgv",
+    "Lat": "21.2148",
+    "Long": "86.1249",
+    "RegionNorm": "anandapur"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Angul",
+    "StateCode": "OR",
+    "RegionCode": "ANGL",
+    "RegionSlug": "angul",
+    "GeoHash": "tgs",
+    "Lat": "20.9211",
+    "Long": "84.8568",
+    "RegionNorm": "angul"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Asika",
+    "StateCode": "OR",
+    "RegionCode": "ASIK",
+    "RegionSlug": "asika",
+    "GeoHash": "tgk",
+    "Lat": "19.6159",
+    "Long": "84.6649",
+    "RegionNorm": "asika"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Athagarh",
+    "StateCode": "OR",
+    "RegionCode": "ATHG",
+    "RegionSlug": "athagarh",
+    "GeoHash": "tgs",
+    "Lat": "20.5174",
+    "Long": "85.6306",
+    "RegionNorm": "athagarh"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Balangir",
+    "StateCode": "OR",
+    "RegionCode": "BALG",
+    "RegionSlug": "balangir",
+    "GeoHash": "tge",
+    "Lat": "20.6723",
+    "Long": "83.1649",
+    "RegionNorm": "balangir"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Balasore",
+    "StateCode": "OR",
+    "RegionCode": "BLSR",
+    "RegionSlug": "balasore",
+    "GeoHash": "tgv",
+    "Lat": "21.3469",
+    "Long": "86.6611",
+    "RegionNorm": "balasore"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Banki",
+    "StateCode": "OR",
+    "RegionCode": "BANK",
+    "RegionSlug": "banki",
+    "GeoHash": "tgs",
+    "Lat": "20.3766",
+    "Long": "85.529",
+    "RegionNorm": "banki"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Barbil",
+    "StateCode": "OR",
+    "RegionCode": "BABR",
+    "RegionSlug": "barbil",
+    "GeoHash": "tgu",
+    "Lat": "22.105999",
+    "Long": "85.387459",
+    "RegionNorm": "barbil"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Bargarh",
+    "StateCode": "OR",
+    "RegionCode": "BARG",
+    "RegionSlug": "bargarh",
+    "GeoHash": "tgg",
+    "Lat": "21.255",
+    "Long": "83.507",
+    "RegionNorm": "bargarh"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Baripada",
+    "StateCode": "OR",
+    "RegionCode": "BARI",
+    "RegionSlug": "baripada",
+    "GeoHash": "tgv",
+    "Lat": "21.9322",
+    "Long": "86.7517",
+    "RegionNorm": "baripada"
+  },
+  {
+    "StateName": "Odisha",
+    "RegionName": "Beguniapada",
+    "StateCode": "OR",
+    "RegionCode": "BEGU",
+    "RegionSlug": "beguniapada",
+    "GeoHash": "tgk",
+    "Lat": "19.6245",
+    "Long": "84.9411",
+    "RegionNorm": "beguniapada"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Akaltara",
+    "StateCode": "CG",
+    "RegionCode": "AKAL",
+    "RegionSlug": "akaltara",
+    "GeoHash": "tgf",
+    "Lat": "22.024497",
+    "Long": "82.423551",
+    "RegionNorm": "akaltara"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Ambikapur",
+    "StateCode": "CG",
+    "RegionCode": "AMBI",
+    "RegionSlug": "ambikapur",
+    "GeoHash": "tu5",
+    "Lat": "23.1355",
+    "Long": "83.1818",
+    "RegionNorm": "ambikapur"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Bagbahara",
+    "StateCode": "CG",
+    "RegionCode": "BBHA",
+    "RegionSlug": "bagbahara",
+    "GeoHash": "tgd",
+    "Lat": "21.0595",
+    "Long": "82.3723",
+    "RegionNorm": "bagbahara"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Baikunthpur",
+    "StateCode": "CG",
+    "RegionCode": "BKTH",
+    "RegionSlug": "baikunthpur",
+    "GeoHash": "tu4",
+    "Lat": "23.27915",
+    "Long": "82.563616",
+    "RegionNorm": "baikunthpur"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Balod",
+    "StateCode": "CG",
+    "RegionCode": "BALD",
+    "RegionSlug": "balod",
+    "GeoHash": "tg9",
+    "Lat": "20.7311",
+    "Long": "81.2023",
+    "RegionNorm": "balod"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Baloda Bazar",
+    "StateCode": "CG",
+    "RegionCode": "BBCH",
+    "RegionSlug": "baloda-bazar",
+    "GeoHash": "tgf",
+    "Lat": "21.656966",
+    "Long": "82.155384",
+    "RegionNorm": "baloda bazar"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Basna",
+    "StateCode": "CG",
+    "RegionCode": "BASN",
+    "RegionSlug": "basna",
+    "GeoHash": "tgf",
+    "Lat": "21.277329",
+    "Long": "82.822188",
+    "RegionNorm": "basna"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Bemetara",
+    "StateCode": "CG",
+    "RegionCode": "BMTA",
+    "RegionSlug": "bemetara",
+    "GeoHash": "tgc",
+    "Lat": "21.6894",
+    "Long": "81.5596",
+    "RegionNorm": "bemetara"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Bhatapara",
+    "StateCode": "CG",
+    "RegionCode": "BTAP",
+    "RegionSlug": "bhatapara",
+    "GeoHash": "tgf",
+    "Lat": "21.7384",
+    "Long": "81.948",
+    "RegionNorm": "bhatapara"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Bhatgaon",
+    "StateCode": "CG",
+    "RegionCode": "BHAZ",
+    "RegionSlug": "bhatgaon",
+    "GeoHash": "tgf",
+    "Lat": "21.1576",
+    "Long": "81.7199",
+    "RegionNorm": "bhatgaon"
+  },
+  {
+    "StateName": "Chhattisgarh",
+    "RegionName": "Bhilai",
+    "StateCode": "CG",
+    "RegionCode": "BHILAI",
+    "RegionSlug": "bhilai",
+    "GeoHash": "tgc",
+    "Lat": "21.209545",
+    "Long": "81.378813",
+    "RegionNorm": "bhilai"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Abohar",
+    "StateCode": "PB",
+    "RegionCode": "ABOR",
+    "RegionSlug": "abohar",
+    "GeoHash": "ttk",
+    "Lat": "30.1453",
+    "Long": "74.1993",
+    "RegionNorm": "abohar"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Ahmedgarh",
+    "StateCode": "PB",
+    "RegionCode": "AHMG",
+    "RegionSlug": "ahmedgarh",
+    "GeoHash": "ttm",
+    "Lat": "30.678192",
+    "Long": "75.827631",
+    "RegionNorm": "ahmedgarh"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Apra",
+    "StateCode": "PB",
+    "RegionCode": "APRA",
+    "RegionSlug": "apra",
+    "GeoHash": "ttt",
+    "Lat": "31.0861",
+    "Long": "75.8781",
+    "RegionNorm": "apra"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Bagha Purana",
+    "StateCode": "PB",
+    "RegionCode": "BAPU",
+    "RegionSlug": "bagha-purana",
+    "GeoHash": "ttm",
+    "Lat": "30.685679",
+    "Long": "75.094003",
+    "RegionNorm": "bagha purana"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Banga",
+    "StateCode": "PB",
+    "RegionCode": "BNGA",
+    "RegionSlug": "banga",
+    "GeoHash": "ttt",
+    "Lat": "31.11",
+    "Long": "75.59",
+    "RegionNorm": "banga"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Barnala",
+    "StateCode": "PB",
+    "RegionCode": "BAR",
+    "RegionSlug": "barnala",
+    "GeoHash": "ttm",
+    "Lat": "30.3819",
+    "Long": "75.5468",
+    "RegionNorm": "barnala"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Bathinda",
+    "StateCode": "PB",
+    "RegionCode": "BHAT",
+    "RegionSlug": "bathinda",
+    "GeoHash": "ttm",
+    "Lat": "30.210994",
+    "Long": "74.945475",
+    "RegionNorm": "bathinda"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Budhlada",
+    "StateCode": "PB",
+    "RegionCode": "BUDL",
+    "RegionSlug": "budhlada",
+    "GeoHash": "ttm",
+    "Lat": "29.9267",
+    "Long": "75.5542",
+    "RegionNorm": "budhlada"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Dasuya",
+    "StateCode": "PB",
+    "RegionCode": "DASU",
+    "RegionSlug": "dasuya",
+    "GeoHash": "ttt",
+    "Lat": "31.8132",
+    "Long": "75.6637",
+    "RegionNorm": "dasuya"
+  },
+  {
+    "StateName": "Punjab",
+    "RegionName": "Dhuri",
+    "StateCode": "PB",
+    "RegionCode": "DHRI",
+    "RegionSlug": "dhuri",
+    "GeoHash": "ttm",
+    "Lat": "30.37183",
+    "Long": "75.861707",
+    "RegionNorm": "dhuri"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Aurangabad (Bihar)",
+    "StateCode": "BR",
+    "RegionCode": "AUBI",
+    "RegionSlug": "aurangabad-bihar",
+    "GeoHash": "tu7",
+    "Lat": "24.7033",
+    "Long": "84.3542",
+    "RegionNorm": "aurangabad (bihar)"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Bagaha",
+    "StateCode": "BR",
+    "RegionCode": "BAAG",
+    "RegionSlug": "bagaha",
+    "GeoHash": "tug",
+    "Lat": "27.1222",
+    "Long": "84.0722",
+    "RegionNorm": "bagaha"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Basantpur",
+    "StateCode": "BR",
+    "RegionCode": "BABA",
+    "RegionSlug": "basantpur",
+    "GeoHash": "tus",
+    "Lat": "26.1728",
+    "Long": "84.6642",
+    "RegionNorm": "basantpur"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Begusarai",
+    "StateCode": "BR",
+    "RegionCode": "BEGS",
+    "RegionSlug": "begusarai",
+    "GeoHash": "tut",
+    "Lat": "25.4182",
+    "Long": "86.1272",
+    "RegionNorm": "begusarai"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Bettiah",
+    "StateCode": "BR",
+    "RegionCode": "BETA",
+    "RegionSlug": "bettiah",
+    "GeoHash": "tuu",
+    "Lat": "26.8026",
+    "Long": "84.5201",
+    "RegionNorm": "bettiah"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Bhagalpur",
+    "StateCode": "BR",
+    "RegionCode": "BHAG",
+    "RegionSlug": "bhagalpur",
+    "GeoHash": "tum",
+    "Lat": "25.2372",
+    "Long": "86.9746",
+    "RegionNorm": "bhagalpur"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Bihar Sharif",
+    "StateCode": "BR",
+    "RegionCode": "BIHS",
+    "RegionSlug": "bihar-sharif",
+    "GeoHash": "tuk",
+    "Lat": "25.205",
+    "Long": "85.5174",
+    "RegionNorm": "bihar sharif"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Bikramganj",
+    "StateCode": "BR",
+    "RegionCode": "BANJ",
+    "RegionSlug": "bikramganj",
+    "GeoHash": "tu7",
+    "Lat": "25.2233",
+    "Long": "84.2664",
+    "RegionNorm": "bikramganj"
+  },
+  {
+    "StateName": "Bihar",
+    "RegionName": "Biraul",
+    "StateCode": "BR",
+    "RegionCode": "BIRL",
+    "RegionSlug": "biraul",
+    "GeoHash": "tut",
+    "Lat": "25.9426",
+    "Long": "86.2438",
+    "RegionNorm": "biraul"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Barpeta Road",
+    "StateCode": "AS",
+    "RegionCode": "BRPD",
+    "RegionSlug": "barpeta-road",
+    "GeoHash": "wh8",
+    "Lat": "26.5028",
+    "Long": "90.9655",
+    "RegionNorm": "barpeta road"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Bihpuria",
+    "StateCode": "AS",
+    "RegionCode": "BIHP",
+    "RegionSlug": "bihpuria",
+    "GeoHash": "whf",
+    "Lat": "27.0191",
+    "Long": "93.9216",
+    "RegionNorm": "bihpuria"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Bijoynagar",
+    "StateCode": "AS",
+    "RegionCode": "BIJO",
+    "RegionSlug": "bijoynagar",
+    "GeoHash": "wh9",
+    "Lat": "26.100732",
+    "Long": "91.503208",
+    "RegionNorm": "bijoynagar"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Biswanath Chariali",
+    "StateCode": "AS",
+    "RegionCode": "BICH",
+    "RegionSlug": "biswanath-chariali",
+    "GeoHash": "whf",
+    "Lat": "26.7267",
+    "Long": "93.1479",
+    "RegionNorm": "biswanath chariali"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Bongaigaon",
+    "StateCode": "AS",
+    "RegionCode": "BONG",
+    "RegionSlug": "bongaigaon",
+    "GeoHash": "wh8",
+    "Lat": "26.489553",
+    "Long": "90.500879",
+    "RegionNorm": "bongaigaon"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Chaygaon",
+    "StateCode": "AS",
+    "RegionCode": "CHOG",
+    "RegionSlug": "chaygaon",
+    "GeoHash": "wh8",
+    "Lat": "26.0481",
+    "Long": "91.3867",
+    "RegionNorm": "chaygaon"
+  },
+  {
+    "StateName": "Assam",
+    "RegionName": "Dhekiajuli",
+    "StateCode": "AS",
+    "RegionCode": "DEKJ",
+    "RegionSlug": "dhekiajuli",
+    "GeoHash": "wh9",
+    "Lat": "26.629483",
+    "Long": "92.347232",
+    "RegionNorm": "dhekiajuli"
+  },
+  {
+    "StateName": "Haryana",
+    "RegionName": "Ambala",
+    "StateCode": "HR",
+    "RegionCode": "AMB",
+    "RegionSlug": "ambala",
+    "GeoHash": "ttq",
+    "Lat": "30.378179",
+    "Long": "76.776697",
+    "RegionNorm": "ambala"
+  },
+  {
+    "StateName": "Haryana",
+    "RegionName": "Badhra",
+    "StateCode": "HR",
+    "RegionCode": "BAHR",
+    "RegionSlug": "badhra",
+    "GeoHash": "ttj",
+    "Lat": "29.1043",
+    "Long": "75.1655",
+    "RegionNorm": "badhra"
+  },
+  {
+    "StateName": "Haryana",
+    "RegionName": "Bahadurgarh",
+    "StateCode": "HR",
+    "RegionCode": "BAHD",
+    "RegionSlug": "bahadurgarh",
+    "GeoHash": "ttn",
+    "Lat": "28.6924",
+    "Long": "76.924",
+    "RegionNorm": "bahadurgarh"
+  },
+  {
+    "StateName": "Haryana",
+    "RegionName": "Bhiwani",
+    "StateCode": "HR",
+    "RegionCode": "BHWN",
+    "RegionSlug": "bhiwani",
+    "GeoHash": "ttn",
+    "Lat": "28.799",
+    "Long": "76.1335",
+    "RegionNorm": "bhiwani"
+  },
+  {
+    "StateName": "Haryana",
+    "RegionName": "Charkhi Dadri",
+    "StateCode": "HR",
+    "RegionCode": "CCDD",
+    "RegionSlug": "charkhi-dadri",
+    "GeoHash": "ttn",
+    "Lat": "28.5921",
+    "Long": "76.2653",
+    "RegionNorm": "charkhi dadri"
+  },
+  {
+    "StateName": "Haryana",
+    "RegionName": "Cheeka",
+    "StateCode": "HR",
+    "RegionCode": "CHEK",
+    "RegionSlug": "cheeka",
+    "GeoHash": "ttq",
+    "Lat": "30.049",
+    "Long": "76.342",
+    "RegionNorm": "cheeka"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Almora",
+    "StateCode": "UK",
+    "RegionCode": "ALMO",
+    "RegionSlug": "almora",
+    "GeoHash": "tv2",
+    "Lat": "29.815",
+    "Long": "79.2902",
+    "RegionNorm": "almora"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Bazpur",
+    "StateCode": "UK",
+    "RegionCode": "BAZP",
+    "RegionSlug": "bazpur",
+    "GeoHash": "tv0",
+    "Lat": "29.1585",
+    "Long": "79.1464",
+    "RegionNorm": "bazpur"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Chamoli",
+    "StateCode": "UK",
+    "RegionCode": "CHMK",
+    "RegionSlug": "chamoli",
+    "GeoHash": "tv2",
+    "Lat": "30.2937",
+    "Long": "79.5603",
+    "RegionNorm": "chamoli"
+  },
+  {
+    "StateName": "Uttarakhand",
+    "RegionName": "Garhwal",
+    "StateCode": "UK",
+    "RegionCode": "GRAH",
+    "RegionSlug": "garhwal",
+    "GeoHash": "tv2",
+    "Lat": "29.86876",
+    "Long": "78.83826",
+    "RegionNorm": "garhwal"
+  },
+  {
+    "StateName": "Himachal Pradesh",
+    "RegionName": "Baddi",
+    "StateCode": "HP",
+    "RegionCode": "BADD",
+    "RegionSlug": "baddi",
+    "GeoHash": "ttw",
+    "Lat": "30.9578",
+    "Long": "76.7914",
+    "RegionNorm": "baddi"
+  },
+  {
+    "StateName": "Himachal Pradesh",
+    "RegionName": "Baijnath",
+    "StateCode": "HP",
+    "RegionCode": "BAIJ",
+    "RegionSlug": "baijnath",
+    "GeoHash": "ttw",
+    "Lat": "32.0521",
+    "Long": "76.6493",
+    "RegionNorm": "baijnath"
+  },
+  {
+    "StateName": "Himachal Pradesh",
+    "RegionName": "Bhuntar",
+    "StateCode": "HP",
+    "RegionCode": "BHUN",
+    "RegionSlug": "bhuntar",
+    "GeoHash": "ttw",
+    "Lat": "31.8944",
+    "Long": "77.2178",
+    "RegionNorm": "bhuntar"
+  },
+  {
+    "StateName": "Himachal Pradesh",
+    "RegionName": "Bilaspur (Himachal Pradesh)",
+    "StateCode": "HP",
+    "RegionCode": "BIPS",
+    "RegionSlug": "bilaspur-himachal-pradesh",
+    "GeoHash": "ttw",
+    "Lat": "31.4009",
+    "Long": "76.379691",
+    "RegionNorm": "bilaspur (himachal pradesh)"
+  },
+  {
+    "StateName": "",
+    "RegionName": "Bhutan",
+    "StateCode": "",
+    "RegionCode": "BHUT",
+    "RegionSlug": "bhutan",
+    "GeoHash": "whb",
+    "Lat": "27.413755",
+    "Long": "90.404506",
+    "RegionNorm": "bhutan"
+  },
+  {
+    "StateName": "",
+    "RegionName": "Chon Buri",
+    "StateCode": "",
+    "RegionCode": "CHBR",
+    "RegionSlug": "chon-buri",
+    "GeoHash": "w62",
+    "Lat": "13.2017",
+    "Long": "101.2524",
+    "RegionNorm": "chon buri"
+  },
+  {
+    "StateName": "",
+    "RegionName": "Colombo",
+    "StateCode": "",
+    "RegionCode": "COLO",
+    "RegionSlug": "colombo",
+    "GeoHash": "tc0",
+    "Lat": "6.9271",
+    "Long": "79.8612",
+    "RegionNorm": "colombo"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Barharwa",
+    "StateCode": "JH",
+    "RegionCode": "BRWA",
+    "RegionSlug": "barharwa",
+    "GeoHash": "tuq",
+    "Lat": "24.8566",
+    "Long": "87.7776",
+    "RegionNorm": "barharwa"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Barhi",
+    "StateCode": "JH",
+    "RegionCode": "BHAI",
+    "RegionSlug": "barhi",
+    "GeoHash": "tuk",
+    "Lat": "24.303252",
+    "Long": "85.406079",
+    "RegionNorm": "barhi"
+  },
+  {
+    "StateName": "Jharkhand",
+    "RegionName": "Barwadih",
+    "StateCode": "JH",
+    "RegionCode": "BARQ",
+    "RegionSlug": "barwadih",
+    "GeoHash": "tu5",
+    "Lat": "23.843732",
+    "Long": "84.116386",
+    "RegionNorm": "barwadih"
+  },
+  {
+    "StateName": "Arunachal Pradesh",
+    "RegionName": "Aalo",
+    "StateCode": "AR",
+    "RegionCode": "AALU",
+    "RegionSlug": "aalo",
+    "GeoHash": "wj5",
+    "Lat": "28.163707",
+    "Long": "94.787013",
+    "RegionNorm": "aalo"
+  },
+  {
+    "StateName": "Arunachal Pradesh",
+    "RegionName": "Bomdila",
+    "StateCode": "AR",
+    "RegionCode": "BMDA",
+    "RegionSlug": "bomdila",
+    "GeoHash": "whc",
+    "Lat": "27.264494",
+    "Long": "92.415932",
+    "RegionNorm": "bomdila"
+  },
+  {
+    "StateName": "Arunachal Pradesh",
+    "RegionName": "Daporijo",
+    "StateCode": "AR",
+    "RegionCode": "DAPO",
+    "RegionSlug": "daporijo",
+    "GeoHash": "whg",
+    "Lat": "27.9863",
+    "Long": "94.2205",
+    "RegionNorm": "daporijo"
+  },
+  {
+    "StateName": "Jammu and Kashmir",
+    "RegionName": "Baramulla",
+    "StateCode": "JK",
+    "RegionCode": "BRML",
+    "RegionSlug": "baramulla",
+    "GeoHash": "twh",
+    "Lat": "34.1473",
+    "Long": "74.2649",
+    "RegionNorm": "baramulla"
+  },
+  {
+    "StateName": "Jammu and Kashmir",
+    "RegionName": "Billawar",
+    "StateCode": "JK",
+    "RegionCode": "BILL",
+    "RegionSlug": "billawar",
+    "GeoHash": "ttv",
+    "Lat": "32.6136",
+    "Long": "75.6041",
+    "RegionNorm": "billawar"
+  },
+  {
+    "StateName": "Meghalaya",
+    "RegionName": "Cherrapunji",
+    "StateCode": "ML",
+    "RegionCode": "CHPU",
+    "RegionSlug": "cherrapunji",
+    "GeoHash": "wh3",
+    "Lat": "25.273684",
+    "Long": "91.725358",
+    "RegionNorm": "cherrapunji"
+  },
+  {
+    "StateName": "Sikkim",
+    "RegionName": "Gangtok",
+    "StateCode": "SK",
+    "RegionCode": "GANG",
+    "RegionSlug": "gangtok",
+    "GeoHash": "tuz",
+    "Lat": "27.3389",
+    "Long": "88.6065",
+    "RegionNorm": "gangtok"
+  },
+  {
+    "StateName": "Goa",
+    "RegionName": "Arambol",
+    "StateCode": "GA",
+    "RegionCode": "ARMB",
+    "RegionSlug": "arambol",
+    "GeoHash": "tdu",
+    "Lat": "15.684689",
+    "Long": "73.703284",
+    "RegionNorm": "arambol"
+  },
+  {
+    "StateName": "Nagaland",
+    "RegionName": "Dimapur",
+    "StateCode": "NL",
+    "RegionCode": "DMPR",
+    "RegionSlug": "dimapur",
+    "GeoHash": "whd",
+    "Lat": "25.863",
+    "Long": "93.7537",
+    "RegionNorm": "dimapur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "B.Kothakota",
+    "RegionSlug": "bkothakota"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Cherukupalli",
+    "RegionSlug": "cherukupalli"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Ganapavaram",
+    "RegionSlug": "ganapavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Gokavaram",
+    "RegionSlug": "gokavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Gudivada",
+    "RegionSlug": "gudivada"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Guntakal",
+    "RegionSlug": "guntakal"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Hindupuram",
+    "RegionSlug": "hindupuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Jaggampeta",
+    "RegionSlug": "jaggampeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Jaggayyapeta",
+    "RegionSlug": "jaggayyapeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Jangareddy Gudem",
+    "RegionSlug": "jangareddy-gudem"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kaikaluru",
+    "RegionSlug": "kaikaluru"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kanipakam",
+    "RegionSlug": "kanipakam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Karempudi",
+    "RegionSlug": "karempudi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kasibugga",
+    "RegionSlug": "kasibugga"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kathipudi",
+    "RegionSlug": "kathipudi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Katrenikona",
+    "RegionSlug": "katrenikona"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kavali",
+    "RegionSlug": "kavali"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "K.D Peta",
+    "RegionSlug": "kd-peta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Khajipet",
+    "RegionSlug": "khajipet"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Konithiwada",
+    "RegionSlug": "konithiwada"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kotabommali",
+    "RegionSlug": "kotabommali"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kota Nellore",
+    "RegionSlug": "kota-nellore"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kothacheruvu",
+    "RegionSlug": "kothacheruvu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kothapeta",
+    "RegionSlug": "kothapeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kovur (Nellore)",
+    "RegionSlug": "kovur-nellore"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kruthivennu",
+    "RegionSlug": "kruthivennu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kuppam",
+    "RegionSlug": "kuppam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Kurnool",
+    "RegionSlug": "kurnool"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Lakkavaram",
+    "RegionSlug": "lakkavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Macherla",
+    "RegionSlug": "macherla"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Machilipatnam",
+    "RegionSlug": "machilipatnam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Madhavaram",
+    "RegionSlug": "madhavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Malikipuram",
+    "RegionSlug": "malikipuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Martur",
+    "RegionSlug": "martur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Medarametla",
+    "RegionSlug": "medarametla"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Mylavaram",
+    "RegionSlug": "mylavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Nagaram",
+    "RegionSlug": "nagaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Naidupeta",
+    "RegionSlug": "naidupeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Nandigama",
+    "RegionSlug": "nandigama"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Narasannapeta",
+    "RegionSlug": "narasannapeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Narasaraopet",
+    "RegionSlug": "narasaraopet"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Narsapur",
+    "RegionSlug": "narsapur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Narsipatnam",
+    "RegionSlug": "narsipatnam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Nellimarla",
+    "RegionSlug": "nellimarla"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Palakollu",
+    "RegionSlug": "palakollu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Palasa",
+    "RegionSlug": "palasa"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Pamarru",
+    "RegionSlug": "pamarru"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Parvathipuram",
+    "RegionSlug": "parvathipuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Payakaraopeta",
+    "RegionSlug": "payakaraopeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "P Dharmavaram",
+    "RegionSlug": "p-dharmavaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Pedakurapadu",
+    "RegionSlug": "pedakurapadu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Pedanandipadu",
+    "RegionSlug": "pedanandipadu"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Peddapuram",
+    "RegionSlug": "peddapuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Penugonda",
+    "RegionSlug": "penugonda"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Penumuru",
+    "RegionSlug": "penumuru"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Pithapuram",
+    "RegionSlug": "pithapuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Ponnur",
+    "RegionSlug": "ponnur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Rajahmundry",
+    "RegionSlug": "rajahmundry"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Rajam",
+    "RegionSlug": "rajam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Rajavommangi",
+    "RegionSlug": "rajavommangi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Ramabhadrapuram",
+    "RegionSlug": "ramabhadrapuram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Rapur",
+    "RegionSlug": "rapur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Ravulapalem",
+    "RegionSlug": "ravulapalem"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Razole",
+    "RegionSlug": "razole"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Routhulapudi",
+    "RegionSlug": "routhulapudi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Srikakulam",
+    "RegionSlug": "srikakulam"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Srikalahasti",
+    "RegionSlug": "srikalahasti"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Sullurpeta",
+    "RegionSlug": "sullurpeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Tadikalapudi",
+    "RegionSlug": "tadikalapudi"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Tadipatri",
+    "RegionSlug": "tadipatri"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Tanuku",
+    "RegionSlug": "tanuku"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Tatipaka",
+    "RegionSlug": "tatipaka"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Tenali",
+    "RegionSlug": "tenali"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Thavanampalle",
+    "RegionSlug": "thavanampalle"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vinjamur",
+    "RegionSlug": "vinjamur"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vissannapeta",
+    "RegionSlug": "vissannapeta"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vizag",
+    "RegionSlug": "vizag"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vizianagaram",
+    "RegionSlug": "vizianagaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Vuyyuru",
+    "RegionSlug": "vuyyuru"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Yelamanchili",
+    "RegionSlug": "yelamanchili"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Yeleswaram",
+    "RegionSlug": "yeleswaram"
+  },
+  {
+    "StateName": "Andhra Pradesh",
+    "RegionName": "Yerraguntla",
+    "RegionSlug": "yerraguntla"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Bellampally",
+    "RegionSlug": "bellampally"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Gadwal",
+    "RegionSlug": "gadwal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Gajwel",
+    "RegionSlug": "gajwel"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Godavarikhani",
+    "RegionSlug": "godavarikhani"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Huzurabad",
+    "RegionSlug": "huzurabad"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Jagtial",
+    "RegionSlug": "jagtial"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Jammikunta",
+    "RegionSlug": "jammikunta"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Jangaon",
+    "RegionSlug": "jangaon"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Kalluru",
+    "RegionSlug": "kalluru"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Kalwakurthy",
+    "RegionSlug": "kalwakurthy"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Khammam",
+    "RegionSlug": "khammam"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Kothagudem",
+    "RegionSlug": "kothagudem"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Mahabubabad",
+    "RegionSlug": "mahabubabad"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Mahbubnagar",
+    "RegionSlug": "mahbubnagar"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Mancherial",
+    "RegionSlug": "mancherial"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Nalgonda",
+    "RegionSlug": "nalgonda"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Narayanpet",
+    "RegionSlug": "narayanpet"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Nekkonda",
+    "RegionSlug": "nekkonda"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Nirmal",
+    "RegionSlug": "nirmal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Nizamabad",
+    "RegionSlug": "nizamabad"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Palvancha",
+    "RegionSlug": "palvancha"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Parkal",
+    "RegionSlug": "parkal"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Peddapalli",
+    "RegionSlug": "peddapalli"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Sangareddy",
+    "RegionSlug": "sangareddy"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Shadnagar",
+    "RegionSlug": "shadnagar"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Sirpur Kagaznagar",
+    "RegionSlug": "sirpur-kagaznagar"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Tandur",
+    "RegionSlug": "tandur"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Vemulawada",
+    "RegionSlug": "vemulawada"
+  },
+  {
+    "StateName": "Telangana",
+    "RegionName": "Wanaparthy",
+    "RegionSlug": "wanaparthy"
+  }
+]

@@ -1,0 +1,212 @@
+# Manual: workflow_dispatch (triggered by an external scheduler)
+#
+# Partial results are expected and tolerated: a shard that fails, times out or
+# only scrapes some of its venues no longer discards the whole cycle. `combine`
+# always runs on whatever the shards produced, reports coverage (a warning
+# annotation + job summary when it is below 98% or nothing was scraped), and
+# the ingest jobs write what there is. Missing data therefore shows up as a
+# warning on a green run; genuine breakage in combine/ingest (for example the
+# database being unreachable after retries) still fails the run.
+name: Pipeline A
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pipeline-a
+  cancel-in-progress: false
+
+jobs:
+  shards:
+    name: Shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # A shard job dying (runner lost, hard timeout) must not fail the run or
+    # skip combine; its venues just show up as missing in the coverage report.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-scrape.txt
+
+      - name: Run shard
+        id: shard
+        continue-on-error: true
+        # Under the job timeout, so a slow shard stops (the script has its own
+        # SHARD_TIME_BUDGET_S, a little below this) and the artifact still uploads.
+        timeout-minutes: 40
+        env:
+          SHARD_ID: ${{ matrix.shard }}
+          SHARD_TIME_BUDGET_S: "1800"
+        run: |
+          mkdir -p shard_out
+          OUT=$(python -m backend.scrapers.sharded.daily_shard)
+          cp "$OUT" "shard_out/detailed${{ matrix.shard }}.json"
+          cp "$(dirname "$OUT")/status${{ matrix.shard }}.json" shard_out/
+
+      - name: Flag failed shard
+        if: steps.shard.outcome == 'failure'
+        run: echo "::warning title=Shard ${{ matrix.shard }} failed::the shard step failed or timed out, so its venues are missing from this cycle (see the coverage report in the Combine job)"
+
+      - name: Upload shard artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: detailed-${{ matrix.shard }}
+          path: shard_out/
+          retention-days: 1
+          if-no-files-found: ignore
+
+  combine:
+    name: Combine shards
+    needs: shards
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Download shard artifacts
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          path: shard_data
+          pattern: detailed-*
+          merge-multiple: true
+
+      # The artifact service occasionally fails a listing/download request;
+      # one retry avoids dropping a whole cycle over that.
+      - name: Download shard artifacts (retry)
+        if: steps.download.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          path: shard_data
+          pattern: detailed-*
+          merge-multiple: true
+
+      - name: Combine shards
+        run: |
+          mkdir -p shard_data combined
+          python -m backend.scrapers.sharded.combine \
+            --mode daily \
+            --input-dir shard_data \
+            --output combined/final_rows.json
+
+      - name: Upload combined rows
+        uses: actions/upload-artifact@v7
+        with:
+          name: combined-daily
+          path: |
+            combined/final_rows.json
+            combined/coverage.json
+          retention-days: 1
+
+  ingest-granular:
+    name: Ingest granular
+    needs: combine
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download combined rows
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: combined-daily
+          path: combined
+
+      - name: Download combined rows (retry)
+        if: steps.download.outcome == 'failure'
+        uses: actions/download-artifact@v8
+        with:
+          name: combined-daily
+          path: combined
+
+      - name: Ingest granular records
+        env:
+          DATABASE_URL: ${{ secrets.PIPE_DSN }}
+          SHOW_LOG_USE_COPY: "1"
+        run: |
+          python -m backend.jobs.ingest_combined \
+            --mode daily \
+            --rows-file combined/final_rows.json \
+            --granular-only
+
+  ingest-aggregates:
+    name: Ingest aggregates
+    needs: combine
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download combined rows
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: combined-daily
+          path: combined
+
+      - name: Download combined rows (retry)
+        if: steps.download.outcome == 'failure'
+        uses: actions/download-artifact@v8
+        with:
+          name: combined-daily
+          path: combined
+
+      - name: Ingest aggregate records
+        env:
+          DATABASE_URL: ${{ secrets.PIPE_DSN }}
+        run: |
+          python -m backend.jobs.ingest_combined \
+            --mode daily \
+            --rows-file combined/final_rows.json \
+            --aggregates-only

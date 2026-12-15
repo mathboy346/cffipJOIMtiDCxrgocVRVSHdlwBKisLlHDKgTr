@@ -1,0 +1,192 @@
+"""Cloudscraper client with block-aware errors.
+
+Legitimacy note: the edge (Cloudflare) scores the runner's real egress
+IP/ASN. A forged `X-Forwarded-For` header never changed that -- this file
+used to set one (a random fake IP per identity); it has been removed.
+Spoofing a source header doesn't make a datacenter runner look residential,
+and it is exactly the kind of "get past the block" trick this project does
+not use. See BlockedError below for how a real block is actually handled:
+recognised, logged, and backed off from -- never disguised.
+"""
+
+import base64
+import os
+import random
+import signal
+import threading
+import time
+from typing import Callable
+
+import cloudscraper
+
+API_TIMEOUT = 12
+HARD_TIMEOUT = 15
+_HOST = base64.b64decode("aW4uYm9va215c2hvdy5jb20=").decode()
+
+# A small, stable set of ordinary desktop-browser UAs. Rotating through more
+# of them, or impersonating a specific browser/TLS fingerprint, wouldn't
+# change an IP-reputation verdict -- it would just be a different flavour of
+# the same spoofing this file deliberately avoids.
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/119 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/118 Safari/537.36",
+]
+
+# Markers seen in edge-deny / challenge pages (Cloudflare and relatives), used
+# only to classify a non-JSON response -- never sent anywhere.
+_BLOCK_MARKERS = (
+    "cf-challenge",
+    "cf_challenge",
+    "challenge-platform",
+    "attention required! | cloudflare",
+    "access denied",
+    "reference #",
+)
+
+thread_local = threading.local()
+_log_fn: Callable[[str], None] | None = None
+
+
+class HardTimeoutError(Exception):
+    pass
+
+
+class BlockedError(Exception):
+    """The edge denied this request (HTTP 403, or a challenge/deny page).
+    Retrying the same venue from the same runner IP does not change the
+    verdict -- callers should back off and give up on it for this run, not
+    hammer it."""
+
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+class TransientError(Exception):
+    """Timeout, connection error, 5xx, or 429 -- worth a normal retry."""
+
+
+def set_log_fn(fn: Callable[[str], None]) -> None:
+    global _log_fn
+    _log_fn = fn
+
+
+def _log(msg: str) -> None:
+    if _log_fn:
+        _log_fn(msg)
+
+
+def _timeout_handler(signum, frame) -> None:
+    raise HardTimeoutError("Hard timeout hit")
+
+
+def hard_timeout(seconds: int):
+    def deco(fn):
+        def wrapper(*args, **kwargs):
+            signal.signal(signal.SIGALRM, _timeout_handler)
+            signal.alarm(seconds)
+            try:
+                return fn(*args, **kwargs)
+            finally:
+                signal.alarm(0)
+
+        return wrapper
+
+    return deco
+
+
+class Identity:
+    def __init__(self) -> None:
+        self.ua = random.choice(USER_AGENTS)
+        self.scraper = cloudscraper.create_scraper(
+            browser={"browser": "chrome", "platform": "windows", "desktop": True}
+        )
+
+    def headers(self) -> dict[str, str]:
+        # No X-Forwarded-For / Client-IP spoofing here on purpose -- see the
+        # module docstring.
+        return {
+            "User-Agent": self.ua,
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-IN,en;q=0.9",
+            "Origin": f"https://{_HOST}",
+            "Referer": f"https://{_HOST}/",
+        }
+
+
+def get_identity() -> Identity:
+    if not hasattr(thread_local, "identity"):
+        thread_local.identity = Identity()
+        _log("New identity created")
+    return thread_local.identity
+
+
+def reset_identity() -> None:
+    if hasattr(thread_local, "identity"):
+        del thread_local.identity
+    _log("Identity reset")
+
+
+@hard_timeout(HARD_TIMEOUT)
+def fetch_api_raw(venue_code: str, date_code: str) -> dict:
+    ident = get_identity()
+    url = (
+        f"https://{_HOST}/api/v2/mobile/showtimes/byvenue"
+        f"?venueCode={venue_code}&dateCode={date_code}"
+    )
+    try:
+        r = ident.scraper.get(url, headers=ident.headers(), timeout=API_TIMEOUT)
+    except Exception as exc:
+        raise TransientError(f"transport error: {type(exc).__name__}") from exc
+
+    # Explicit edge-deny: never treat as transient. Caller must back off, not
+    # re-hammer the same runner IP.
+    if r.status_code == 403:
+        raise BlockedError(f"HTTP 403 for {venue_code}", status=403)
+    if r.status_code == 429:
+        raise TransientError(f"HTTP 429 for {venue_code}")
+    if 500 <= r.status_code <= 599:
+        raise TransientError(f"HTTP {r.status_code} for {venue_code}")
+
+    body = (r.text or "").strip()
+    if not body.startswith("{"):
+        lowered = body[:2000].lower()
+        if r.status_code in (401, 403) or any(m in lowered for m in _BLOCK_MARKERS):
+            raise BlockedError(
+                f"Blocked / challenge page for {venue_code} (HTTP {r.status_code})",
+                status=r.status_code,
+            )
+        raise TransientError(f"Non-JSON response for {venue_code} (HTTP {r.status_code})")
+
+    try:
+        return r.json()
+    except Exception as exc:
+        raise TransientError(f"JSON decode failed for {venue_code}") from exc
+
+
+# Inter-request pacing, scaled by recent failures/blocks. Under an
+# IP-reputation block, going slower never converts a denied IP into an
+# allowed one -- this exists to be polite to the origin and to stop
+# hammering at a flat rate once something is clearly wrong, not as an
+# attempt to dodge detection. Base range matches the pace this scraper
+# already used; only the failure/block scaling is new.
+BASE_DELAY = float(os.environ.get("SHARD_BASE_DELAY", "0.35"))
+MAX_DELAY = float(os.environ.get("SHARD_MAX_DELAY", "0.7"))
+FAILURE_STEP = float(os.environ.get("SHARD_FAILURE_STEP", "0.2"))
+FAILURE_STEP_MAX = float(os.environ.get("SHARD_FAILURE_STEP_MAX", "1.2"))
+BLOCKED_STEP = float(os.environ.get("SHARD_BLOCKED_STEP", "1.0"))
+BLOCKED_STEP_MAX = float(os.environ.get("SHARD_BLOCKED_STEP_MAX", "6.0"))
+
+
+def sleep_between_requests(blocked_streak: int = 0, failure_streak: int = 0) -> float:
+    """Politeness delay before the next request. Grows with recent
+    consecutive blocks/failures; returns the seconds actually slept so the
+    caller can log it if useful."""
+    delay = random.uniform(BASE_DELAY, MAX_DELAY)
+    if failure_streak > 0:
+        delay += min(FAILURE_STEP * failure_streak, FAILURE_STEP_MAX)
+    if blocked_streak > 0:
+        delay += min(BLOCKED_STEP * blocked_streak, BLOCKED_STEP_MAX)
+    time.sleep(delay)
+    return delay

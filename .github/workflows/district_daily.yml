@@ -1,0 +1,183 @@
+# Manual: workflow_dispatch (triggered by an external scheduler), same
+# pattern as pipeline_a.yml.
+#
+# Live-day only: every movie on District's /movies/ listing is checked against
+# every known District city (~830) for today's date (DISTRICT_ADVANCE_DAYS
+# defaults to 0; each extra date would be a full separate fetch), fetched
+# concurrently within each shard (see daily_shard.py). 24 shards / 75-minute
+# timeout is a starting point, not a proven-tuned value -- widen shard count or
+# lower DISTRICT_CITY_WORKERS if runs start timing out.
+#
+# Requests go to district.in directly and fall back to the district-proxy
+# Worker (district_worker/ in the bh repo) on an HTTP 403, if the
+# DISTRICT_WORKER_URL/DISTRICT_WORKER_KEY secrets are set (see
+# backend/scrapers/district/client.py).
+#
+# Since mid-August 2026 District's CDN has refused requests from GitHub-hosted
+# runner IPs, and from the Worker too. While that lasts, every shard finishes
+# with an empty result and the run completes GREEN with a single warning
+# annotation from the Combine job ("No District sessions scraped") plus a job
+# summary -- look at the run's annotations, not just its status, to see
+# whether District data actually landed. Partial and failed shards are tolerated
+# the same way (see pipeline_a.yml). Genuine breakage in combine/ingest (e.g.
+# the database being unreachable after retries) still fails the run.
+name: District Daily
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: district-daily
+  cancel-in-progress: false
+
+jobs:
+  shards:
+    name: Shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # A shard job dying must not fail the run or skip combine.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-scrape.txt
+
+      - name: Run shard
+        id: shard
+        continue-on-error: true
+        timeout-minutes: 65
+        env:
+          SHARD_ID: ${{ matrix.shard }}
+          DISTRICT_WORKER_URL: ${{ secrets.DISTRICT_WORKER_URL }}
+          DISTRICT_WORKER_KEY: ${{ secrets.DISTRICT_WORKER_KEY }}
+        # Progress and diagnostics go to stderr (visible in this log); stdout
+        # carries only the output path on its last line.
+        run: |
+          mkdir -p shard_out
+          OUT=$(python -m backend.scrapers.district.daily_shard | tail -1)
+          cp "$OUT" "shard_out/detailed${{ matrix.shard }}.json"
+          cp "$(dirname "$OUT")/status${{ matrix.shard }}.json" shard_out/
+
+      - name: Flag failed shard
+        if: steps.shard.outcome == 'failure'
+        run: echo "::warning title=District shard ${{ matrix.shard }} failed::the shard step failed or timed out (see the coverage report in the Combine job)"
+
+      - name: Upload shard artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: district-detailed-${{ matrix.shard }}
+          path: shard_out/
+          retention-days: 1
+          if-no-files-found: ignore
+
+  combine:
+    name: Combine shards
+    needs: shards
+    # A straggler shard or two (or District refusing every request) shouldn't
+    # drop the whole cycle -- combine.py tolerates missing shard files, and both
+    # ingest paths (district_show_log, district_current_daily/etc.) are
+    # upsert-only, so ingesting a partial run is always safe, never destructive.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-scrape.txt
+
+      - name: Download shard artifacts
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          path: shard_data
+          pattern: district-detailed-*
+          merge-multiple: true
+
+      - name: Download shard artifacts (retry)
+        if: steps.download.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          path: shard_data
+          pattern: district-detailed-*
+          merge-multiple: true
+
+      - name: Combine shards
+        run: |
+          mkdir -p shard_data combined
+          python -m backend.scrapers.district.combine \
+            --input-dir shard_data \
+            --output combined/final_rows.json
+
+      - name: Upload combined rows
+        uses: actions/upload-artifact@v7
+        with:
+          name: district-combined-daily
+          path: combined/final_rows.json
+          retention-days: 1
+
+  ingest:
+    name: Ingest granular + aggregates
+    needs: combine
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download combined rows
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: district-combined-daily
+          path: combined
+
+      - name: Download combined rows (retry)
+        if: steps.download.outcome == 'failure'
+        uses: actions/download-artifact@v8
+        with:
+          name: district-combined-daily
+          path: combined
+
+      - name: Ingest granular + aggregate records
+        env:
+          DATABASE_URL: ${{ secrets.PIPE_DSN }}
+        run: |
+          python -m backend.jobs.ingest_district_combined \
+            --rows-file combined/final_rows.json
