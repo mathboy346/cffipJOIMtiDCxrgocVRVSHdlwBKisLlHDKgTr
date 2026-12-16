@@ -127,17 +127,18 @@ async def ingest_rows(
             "nett_cr_est": nett,
             "fetched_at": now,
         })
-        hist_records.append({
-            "variant_key": variant_key,
-            "date_for": date_for,
-            "snapshot_at": now,
-            "shows": shows,
-            "gross": gross,
-            "sold": sold,
-            "total_seats": seats,
-            "occupancy": occ,
-            "nett_cr_est": nett,
-        })
+        if snap_type == "advance":
+            hist_records.append({
+                "variant_key": variant_key,
+                "date_for": date_for,
+                "snapshot_at": now,
+                "shows": shows,
+                "gross": gross,
+                "sold": sold,
+                "total_seats": seats,
+                "occupancy": occ,
+                "nett_cr_est": nett,
+            })
 
         for city_data in md.get("details", []):
             city_records.append({
@@ -234,6 +235,27 @@ async def ingest_rows(
     await _batch_upsert(
         db, snap_model, snap_records, snap_index_elements, snap_update_cols
     )
+
+    if snap_type == "daily":
+        from backend.api.live_totals import fetch_live_totals_by_variant
+
+        by_variant = await fetch_live_totals_by_variant(db, list(rows.keys()), date_for)
+        hist_records = []
+        for variant_key in sorted(rows.keys()):
+            totals = by_variant.get(variant_key)
+            if not totals or totals.shows <= 0:
+                continue
+            hist_records.append({
+                "variant_key": variant_key,
+                "date_for": date_for,
+                "snapshot_at": now,
+                "shows": totals.shows,
+                "gross": totals.gross,
+                "sold": totals.sold,
+                "total_seats": totals.total_seats,
+                "occupancy": totals.occupancy,
+                "nett_cr_est": totals.nett_cr_est,
+            })
 
     for i in range(0, len(hist_records), INGEST_BATCH_SIZE):
         batch = hist_records[i : i + INGEST_BATCH_SIZE]
