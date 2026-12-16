@@ -126,6 +126,20 @@ jobs:
             combined/coverage.json
           retention-days: 1
 
+      # A green run that fetched nothing hides an outage; turn it red so the
+      # failure notification fires. Partial coverage stays a warning (see the
+      # coverage report above). Runs after the upload so artifacts are kept.
+      - name: Fail if nothing was scraped
+        run: |
+          python - <<'PY'
+          import json, sys
+          n = len(json.load(open("combined/final_rows.json")))
+          if n == 0:
+              print("::error title=No data scraped::0 rows were scraped this cycle, so nothing was ingested.")
+              sys.exit(1)
+          print(f"{n} rows scraped")
+          PY
+
   ingest-granular:
     name: Ingest granular
     needs: combine
