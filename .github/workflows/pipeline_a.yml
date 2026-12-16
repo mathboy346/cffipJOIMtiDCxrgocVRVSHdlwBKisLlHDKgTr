@@ -52,6 +52,7 @@ jobs:
         # SHARD_TIME_BUDGET_S, a little below this) and the artifact still uploads.
         timeout-minutes: 40
         env:
+          BMS_PARTNER_HEADER: ${{ secrets.BMS_PARTNER_HEADER }}
           SHARD_ID: ${{ matrix.shard }}
           SHARD_TIME_BUDGET_S: "1800"
         run: |

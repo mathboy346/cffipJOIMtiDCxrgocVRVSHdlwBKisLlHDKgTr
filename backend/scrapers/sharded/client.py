@@ -96,6 +96,20 @@ def hard_timeout(seconds: int):
     return deco
 
 
+def partner_header(env_name: str) -> dict[str, str]:
+    """Optional partner header issued to us by the data owner, from a secret.
+
+    Format of the env var: "Header-Name: value". Empty/unset -> no header.
+    This is the agreed way to be recognised by the edge; it is not a disguise.
+    """
+    raw = os.environ.get(env_name, "").strip()
+    if ":" not in raw:
+        return {}
+    name, _, value = raw.partition(":")
+    name, value = name.strip(), value.strip()
+    return {name: value} if name and value else {}
+
+
 class Identity:
     def __init__(self) -> None:
         self.ua = random.choice(USER_AGENTS)
@@ -106,13 +120,15 @@ class Identity:
     def headers(self) -> dict[str, str]:
         # No X-Forwarded-For / Client-IP spoofing here on purpose -- see the
         # module docstring.
-        return {
+        hdrs = {
             "User-Agent": self.ua,
             "Accept": "application/json, text/plain, */*",
             "Accept-Language": "en-IN,en;q=0.9",
             "Origin": f"https://{_HOST}",
             "Referer": f"https://{_HOST}/",
         }
+        hdrs.update(partner_header("BMS_PARTNER_HEADER"))
+        return hdrs
 
 
 def get_identity() -> Identity:

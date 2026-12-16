@@ -63,6 +63,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 65
         env:
+          DISTRICT_PARTNER_HEADER: ${{ secrets.DISTRICT_PARTNER_HEADER }}
           SHARD_ID: ${{ matrix.shard }}
           DISTRICT_WORKER_URL: ${{ secrets.DISTRICT_WORKER_URL }}
           DISTRICT_WORKER_KEY: ${{ secrets.DISTRICT_WORKER_KEY }}

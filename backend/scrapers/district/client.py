@@ -37,6 +37,19 @@ _BROWSER_HEADERS = {
     "Accept-Language": "en-IN,en;q=0.9",
 }
 
+
+
+def _partner_header() -> dict[str, str]:
+    """Optional partner header issued by the data owner ("Name: value" in the
+    DISTRICT_PARTNER_HEADER secret). Unset/empty -> no header."""
+    raw = os.environ.get("DISTRICT_PARTNER_HEADER", "").strip()
+    name, _, value = raw.partition(":")
+    name, value = name.strip(), value.strip()
+    return {name: value} if name and value else {}
+
+
+_BROWSER_HEADERS.update(_partner_header())
+
 _NEXT_DATA_RE = re.compile(
     r'<script id="__NEXT_DATA__" type="application/json">([\s\S]*?)</script>'
 )
