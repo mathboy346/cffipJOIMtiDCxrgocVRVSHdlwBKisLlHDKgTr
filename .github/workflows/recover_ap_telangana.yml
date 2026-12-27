@@ -20,6 +20,9 @@ jobs:
     name: Shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # A shard job dying must not fail the run or skip combine; combine merges
+    # whatever shard artifacts exist (missing ones just show as no output).
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -38,17 +41,27 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run shard
+        id: shard
+        # Keep going even if the crawl fails: whatever venues were discovered
+        # are written by then, and the artifact still uploads below.
+        continue-on-error: true
         env:
           SHARD_ID: ${{ matrix.shard }}
           RECOVERY_SHARD_COUNT: 8
         run: python -m backend.jobs.recover_region_crawl_shard
 
+      - name: Flag failed shard
+        if: steps.shard.outcome == 'failure'
+        run: echo "::warning title=Recovery shard ${{ matrix.shard }} failed::the crawl step failed or timed out; its cities may be missing from the merge (combine reports what landed)"
+
       - name: Upload shard result
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: discovered-shard-${{ matrix.shard }}
           path: discovered_shard_${{ matrix.shard }}.json
           retention-days: 1
+          if-no-files-found: ignore
 
   combine:
     name: Combine and merge into venue shards
@@ -92,5 +105,9 @@ jobs:
             echo "No new venues found — skipping commit."
           else
             git commit -m "Recover AP/Telangana venues via sharded crawl"
+            # Rebase onto any concurrent push (e.g. a parallel refresh run) so
+            # the push can't be rejected as non-fast-forward. The tree is
+            # clean by now, so a plain --rebase pull is safe.
+            git pull --rebase
             git push
           fi

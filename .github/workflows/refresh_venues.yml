@@ -49,5 +49,9 @@ jobs:
             echo "No venue changes — skipping commit."
           else
             git commit -m "Refresh venue shards from live BMS catalog crawl"
+            # Rebase onto any concurrent push (e.g. a parallel recover run) so
+            # the push can't be rejected as non-fast-forward. The tree is
+            # clean by now, so a plain --rebase pull is safe.
+            git pull --rebase
             git push
           fi

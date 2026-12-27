@@ -10,7 +10,7 @@ from datetime import date
 import asyncpg
 
 from backend.config import get_settings
-from backend.scrapers.show_log import _asyncpg_dsn, _asyncpg_ssl
+from backend.scrapers.show_log import _asyncpg_dsn, _asyncpg_ssl, session_key_for
 
 SHOW_LOG_BATCH_SIZE = int(os.environ.get("SHOW_LOG_BATCH_SIZE", "3000"))
 
@@ -40,7 +40,11 @@ _DISTRICT_SHOW_LOG_COLUMNS = [
 
 
 def _district_show_log_record(row: dict, show_date: date) -> dict:
-    session_key = f"{row['venue']}|{row['time']}|{row['session_id']}|{row['audi']}"
+    # Same key scheme as BMS (movie included, varchar(600)-safe via
+    # session_key_for) so the two show logs stay parallel.
+    session_key = session_key_for(
+        row["movie"], row["venue"], row["time"], row["session_id"], row["audi"]
+    )
     occ = (row["sold"] / row["totalSeats"] * 100) if row["totalSeats"] else 0.0
     return {
         "show_date": show_date,

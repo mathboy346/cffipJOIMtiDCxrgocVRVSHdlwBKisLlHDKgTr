@@ -35,8 +35,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Discovery runs ONCE before the shard matrix and uploads the movie-id
+  # universe as an artifact, so every shard scrapes the SAME deterministic
+  # movie list instead of 24 shards each fetching (and possibly parsing
+  # differently) the live listing. Shards fall back to self-discovery when
+  # the artifact is missing, so a failed discover job degrades gracefully
+  # instead of emptying the run.
+  discover:
+    name: Discover movie list
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-scrape.txt
+
+      - name: Run discovery
+        continue-on-error: true
+        env:
+          DISTRICT_PARTNER_HEADER: ${{ secrets.DISTRICT_PARTNER_HEADER }}
+          DISCOVER_OUTPUT_DIR: shard_out
+        run: python -m backend.scrapers.district.discover
+
+      - name: Upload movie list
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: district-movie-list
+          path: shard_out/district_movies.json
+          retention-days: 1
+          if-no-files-found: ignore
+
   shards:
     name: Shard ${{ matrix.shard }}
+    needs: discover
     runs-on: ubuntu-latest
     timeout-minutes: 75
     # A shard job dying must not fail the run or skip combine.
@@ -58,6 +98,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements-scrape.txt
 
+      - name: Download movie list
+        id: movie-list
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: district-movie-list
+          path: shard_in
+
       - name: Run shard
         id: shard
         continue-on-error: true
@@ -65,8 +113,15 @@ jobs:
         env:
           DISTRICT_PARTNER_HEADER: ${{ secrets.DISTRICT_PARTNER_HEADER }}
           SHARD_ID: ${{ matrix.shard }}
+          # Explicit so the shard math (DISTRICT_SHARD_COUNT) is not coupled
+          # to the hardcoded matrix list above -- change one without the
+          # other silently splitting movies unevenly.
+          DISTRICT_SHARD_COUNT: "24"
           DISTRICT_WORKER_URL: ${{ secrets.DISTRICT_WORKER_URL }}
           DISTRICT_WORKER_KEY: ${{ secrets.DISTRICT_WORKER_KEY }}
+          # The discover job's artifact; shards fall back to fetching the
+          # live listing themselves when it's absent.
+          DISTRICT_MOVIES_FILE: shard_in/district_movies.json
         # Progress and diagnostics go to stderr (visible in this log); stdout
         # carries only the output path on its last line.
         run: |
@@ -140,7 +195,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: district-combined-daily
-          path: combined/final_rows.json
+          path: |
+            combined/final_rows.json
+            combined/coverage.json
           retention-days: 1
 
       # A green run that fetched nothing hides an outage; turn it red so the

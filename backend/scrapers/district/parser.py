@@ -52,6 +52,13 @@ def parse_payload(raw: dict, wanted_date_codes: set[str]) -> list[dict]:
     movie_name = movie_meta.get("name") or "Unknown"
     primary_language = movie_meta.get("primary_language") or ""
     runtime_minutes = movie_meta.get("duration")
+    # District has been observed sending duration as a string/float; the
+    # district_show_log column is integer, so cast defensively. An unparseable
+    # duration becomes None -- it must not drop the whole row.
+    try:
+        runtime_minutes = int(runtime_minutes) if runtime_minutes is not None else None
+    except (TypeError, ValueError):
+        runtime_minutes = None
 
     for cinema_entry in obj.get("arrangedSessions") or []:
         cinema = cinema_entry.get("data") or {}
@@ -107,11 +114,13 @@ def parse_payload(raw: dict, wanted_date_codes: set[str]) -> list[dict]:
 
 
 def dedupe_rows(rows: list[dict]) -> list[dict]:
-    """Deduplicate by (venue, time, session_id, audi) — same key shape as
-    BMS's parser.dedupe_rows."""
+    """Deduplicate by (movie, venue, time, session_id, audi) — same key shape
+    as BMS's parser.dedupe_rows. Movie is part of the key: the same
+    venue/time/session_id can belong to two different movies, and without it
+    one of the two shows would be silently dropped."""
     seen, out = set(), []
     for r in rows:
-        key = (r["venue"], r["time"], r["session_id"], r["audi"])
+        key = (r["movie"], r["venue"], r["time"], r["session_id"], r["audi"])
         if key not in seen:
             seen.add(key)
             out.append(r)

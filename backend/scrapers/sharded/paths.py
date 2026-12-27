@@ -19,6 +19,12 @@ def venues_path(sid: int | None = None) -> str:
     return os.path.normpath(os.path.join(_DATA_DIR, f"v{sid}.json"))
 
 
+def cities_path() -> str:
+    """The BMS city universe (backend/data/citiesbms.json) -- the denominator
+    anchor for per-city coverage reporting in combine.py."""
+    return os.path.normpath(os.path.join(_DATA_DIR, "citiesbms.json"))
+
+
 def output_dir(mode: str, date_code: str) -> str:
     base = os.environ.get(
         "SHARD_OUTPUT_DIR",

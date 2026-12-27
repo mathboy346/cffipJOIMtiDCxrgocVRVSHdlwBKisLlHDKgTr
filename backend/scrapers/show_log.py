@@ -1,3 +1,4 @@
+import hashlib
 import logging
 import os
 import time
@@ -20,6 +21,30 @@ SHOW_LOG_USE_COPY = os.environ.get("SHOW_LOG_USE_COPY", "1").lower() not in (
 )
 
 logger = logging.getLogger(__name__)
+
+# session_key is varchar(600) in BOTH show-log tables (bms_show_log and
+# district_show_log). The key parts can exceed that (movie 400 + venue 300 +
+# audi 200 + time 20 + session_id 100 + separators = up to ~1028 chars), so
+# session_key_for() falls back to a stable SHA-1 digest. Capping in code means
+# NO bh-side schema migration is required -- but note bh writes the same
+# table, so any bh-side key builder must match this scheme (or at least stay
+# under the same 600-char cap) to avoid duplicate rows for the same show.
+SESSION_KEY_MAX_LEN = 600
+
+
+def session_key_for(
+    movie: str, venue: str, time_str: str, session_id: str, audi: str
+) -> str:
+    """Stable dedupe/upsert key for a show-log row, now including the movie:
+    venue+time+session_id+audi alone can collide across movies at the same
+    venue (shared/reused session ids), which would silently drop one of the
+    two shows. Falls back to a SHA-1 digest when the concatenation would
+    exceed the varchar(600) column limit."""
+    key = f"{movie}|{venue}|{time_str}|{session_id}|{audi}"
+    if len(key) <= SESSION_KEY_MAX_LEN:
+        return key
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()
+    return f"sha1:{digest}"
 
 _SHOW_LOG_COLUMNS = [
     "show_date",
@@ -59,8 +84,8 @@ def _asyncpg_ssl(database_url: str) -> str | None:
 
 
 def _show_log_record(row: dict, show_date: date) -> dict:
-    session_key = (
-        f"{row['venue']}|{row['time']}|{row['session_id']}|{row['audi']}"
+    session_key = session_key_for(
+        row["movie"], row["venue"], row["time"], row["session_id"], row["audi"]
     )
     occ = (row["sold"] / row["totalSeats"] * 100) if row["totalSeats"] else 0.0
     return {

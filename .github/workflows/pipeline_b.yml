@@ -111,6 +111,11 @@ jobs:
           merge-multiple: true
 
       - name: Combine shards
+        env:
+          # Explicit so the coverage denominator can't drift from the matrix
+          # above: combine.py reads ADVANCE_OFFSETS to know which (shard,
+          # day_offset) units this cycle expected.
+          ADVANCE_OFFSETS: "1,2,3"
         run: |
           mkdir -p shard_data combined
           python -m backend.scrapers.sharded.combine \

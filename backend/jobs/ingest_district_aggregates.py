@@ -18,17 +18,21 @@ from sqlalchemy import text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.ingest import _batch_upsert, INGEST_BATCH_SIZE
+from backend.ingest import _batch_upsert, INGEST_ADVISORY_LOCK_ID, INGEST_BATCH_SIZE
 from backend.processors.nett import estimate_nett_cr
 from backend.processors.normalizer import (
     parse_variant_key, normalize_for_matching, slugify, classify_language
 )
 
 IST = timezone(timedelta(hours=5, minutes=30))
-# Distinct from BMS's INGEST_ADVISORY_LOCK_ID (7320451) -- District and BMS
-# ingestion touch entirely disjoint tables, so there's no reason for one to
-# block the other.
-DISTRICT_INGEST_ADVISORY_LOCK_ID = 7320452
+# Same advisory lock as BMS aggregate ingest, NOT a distinct id: both ingests
+# upsert the SHARED movies/movie_variants tables, and their norm_key collision
+# handling is a read-then-write -- two concurrent ingests on different locks
+# could each claim the same norm_key for different slugs and trip the UNIQUE
+# constraint. One lock serializes them; the District-only aggregate tables
+# gain nothing from parallelism here (the two pipelines rarely overlap in
+# time anyway).
+DISTRICT_INGEST_ADVISORY_LOCK_ID = INGEST_ADVISORY_LOCK_ID
 
 
 async def ingest_district_aggregates(

@@ -18,7 +18,7 @@ import json
 import logging
 import sys
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime
 
 from backend.database import AsyncSessionLocal
 from backend.jobs.ingest_district_aggregates import ingest_district_aggregates
@@ -28,7 +28,6 @@ from backend.scrapers.district.movie_matching import resolve_variant_keys
 from backend.scrapers.district.show_log import ingest_district_show_log
 
 logger = logging.getLogger(__name__)
-IST = timezone(timedelta(hours=5, minutes=30))
 
 
 def _group_rows_by_date(rows: list[dict]) -> dict[date, list[dict]]:
@@ -42,8 +41,12 @@ def _group_rows_by_date(rows: list[dict]) -> dict[date, list[dict]]:
     return groups
 
 
-def _mode_for_date(show_date: date) -> str:
-    return "daily" if show_date == datetime.now(IST).date() else "advance"
+def _mode_for_date(show_date: date, scrape_date: date) -> str:
+    """'daily' only for the scrape's own day. scrape_date is the batch's
+    earliest show date (see ingest_from_rows), NOT datetime.now(): a scrape
+    that starts late at night and is ingested after midnight would otherwise
+    reclassify yesterday's rows as 'advance'."""
+    return "daily" if show_date == scrape_date else "advance"
 
 
 async def _ingest_granular(rows: list[dict], mode: str, show_date: date) -> None:
@@ -88,8 +91,16 @@ async def ingest_from_rows(rows: list[dict]) -> None:
         logger.warning("No rows had a parseable `date` field — skipping")
         return
 
+    # A single District run covers today + DISTRICT_ADVANCE_DAYS forward, so
+    # the batch's earliest show date IS the scrape's "today" -- stamping modes
+    # against it keeps a post-midnight ingest from misclassifying the daily
+    # rows as advance. (Edge case: if today's rows are entirely absent, the
+    # first future date takes the daily stamp -- harmless, there are no today
+    # rows to misclassify.)
+    scrape_date = min(groups)
+
     for show_date, date_rows in sorted(groups.items()):
-        mode = _mode_for_date(show_date)
+        mode = _mode_for_date(show_date, scrape_date)
         logger.info("Loaded %d rows for %s (%s)", len(date_rows), mode, show_date)
 
         t0 = time.monotonic()
