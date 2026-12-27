@@ -155,6 +155,66 @@ jobs:
           print(f"{n} rows scraped")
           PY
 
+  coverage-history:
+    name: Persist coverage history
+    needs: combine
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Persistence is best-effort: a failed commit/push must not fail the data
+    # run, but it must be visible in this job's log.
+    continue-on-error: true
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download combined rows
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: combined-advance
+          path: combined
+
+      - name: Append coverage snapshot
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          src = "combined/coverage.json"
+          if not os.path.exists(src):
+              print("::warning title=No coverage file::combine did not leave coverage.json to persist")
+              raise SystemExit(0)
+          os.makedirs("coverage", exist_ok=True)
+          with open(src, encoding="utf-8") as f:
+              cov = json.load(f)
+          rec = {
+              "workflow": os.environ.get("GITHUB_WORKFLOW", ""),
+              "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+              "run_number": os.environ.get("GITHUB_RUN_NUMBER", ""),
+              "timestamp": datetime.now(timezone.utc).isoformat(),
+              "coverage": cov,
+          }
+          with open("coverage/history.jsonl", "a", encoding="utf-8") as f:
+              f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
+          print(f"Persisted coverage snapshot for run {rec['run_id']}")
+          PY
+
+      - name: Commit and push coverage history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add coverage/history.jsonl
+          if git diff --cached --quiet; then
+            echo "No coverage changes."
+            exit 0
+          fi
+          git commit -m "Persist coverage history for run ${GITHUB_RUN_NUMBER}"
+          git pull --rebase --autostash
+          git push
+
   ingest-granular:
     name: Ingest granular
     needs: combine
