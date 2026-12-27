@@ -15,7 +15,7 @@ concurrency:
 jobs:
   refresh:
     name: Crawl BMS catalog and regenerate venue shards
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 45
 
     steps:

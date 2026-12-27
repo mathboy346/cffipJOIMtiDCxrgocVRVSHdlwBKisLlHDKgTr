@@ -43,7 +43,7 @@ jobs:
   # instead of emptying the run.
   discover:
     name: Discover movie list
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 10
     continue-on-error: true
     steps:
@@ -77,7 +77,7 @@ jobs:
   shards:
     name: Shard ${{ matrix.shard }}
     needs: discover
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 75
     # A shard job dying must not fail the run or skip combine.
     continue-on-error: true
@@ -156,7 +156,7 @@ jobs:
     # ingest paths (district_show_log, district_current_daily/etc.) are
     # upsert-only, so ingesting a partial run is always safe, never destructive.
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
@@ -223,7 +223,7 @@ jobs:
     name: Persist coverage history
     needs: combine
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 10
     # Persistence is best-effort: a failed commit/push must not fail the data
     # run, but it must be visible in this job's log.
@@ -282,7 +282,7 @@ jobs:
   ingest:
     name: Ingest granular + aggregates
     needs: combine
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 30
 
     steps:

@@ -23,7 +23,7 @@ concurrency:
 jobs:
   shards:
     name: Shard ${{ matrix.shard }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 45
     # A shard job dying (runner lost, hard timeout) must not fail the run or
     # skip combine; its venues just show up as missing in the coverage report.
@@ -87,7 +87,7 @@ jobs:
     name: Combine shards
     needs: shards
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
@@ -154,7 +154,7 @@ jobs:
     name: Persist coverage history
     needs: combine
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 10
     # Persistence is best-effort: a failed commit/push must not fail the data
     # run, but it must be visible in this job's log.
@@ -213,7 +213,7 @@ jobs:
   ingest-granular:
     name: Ingest granular
     needs: combine
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 45
 
     steps:
@@ -256,7 +256,7 @@ jobs:
   ingest-aggregates:
     name: Ingest aggregates
     needs: combine
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 30
 
     steps:
