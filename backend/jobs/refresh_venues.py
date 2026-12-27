@@ -168,7 +168,7 @@ async def _venues_with_recent_shows(variant_venue_names: set[str], since: date) 
     return active
 
 
-async def build_refreshed_venue_map() -> tuple[dict[str, dict], int, int]:
+async def build_refreshed_venue_map() -> tuple[dict[str, dict], int, int, dict]:
     existing = load_existing_venues()
     logger.info("Existing tracked venues: %d", len(existing))
 
@@ -242,7 +242,16 @@ async def build_refreshed_venue_map() -> tuple[dict[str, dict], int, int]:
     for c in new_codes:
         final[c] = {**discovered[c], "FirstTracked": today_iso}
 
-    return final, len(new_codes), len(prune_codes)
+    fraction = len(discovered) / len(existing) if existing else 0.0
+    stats = {
+        "discovered": len(discovered),
+        "existing": len(existing),
+        "fraction": fraction,
+        "new": len(new_codes),
+        "pruned": len(prune_codes),
+        "min_fraction": MIN_DISCOVERY_FRACTION,
+    }
+    return final, len(new_codes), len(prune_codes), stats
 
 
 def reshard_and_write(venues: dict[str, dict]) -> None:
@@ -307,8 +316,8 @@ async def sync_venue_table(venues: dict[str, dict]) -> None:
         await db.commit()
 
 
-async def main_async() -> None:
-    final, n_added, n_pruned = await build_refreshed_venue_map()
+async def main_async() -> int:
+    final, n_added, n_pruned, stats = await build_refreshed_venue_map()
     reshard_and_write(final)
     await sync_venue_table(final)
     logger.info(
@@ -316,14 +325,34 @@ async def main_async() -> None:
         len(final), n_added, n_pruned,
     )
 
+    # A silent green run hid the fact that every city fetch had failed and the
+    # catalog contributed nothing. Keep partial-crawl writes (they are still real
+    # venues), but fail the run when the crawl did not meaningfully refresh the
+    # catalog, so a blocked catalog crawl is loud rather than a green no-op.
+    if stats["discovered"] == 0:
+        print(
+            "::error title=Venue catalog crawl empty::the catalog crawl discovered 0 venues; "
+            "venue shards were left unchanged and this run should not be treated as healthy",
+            flush=True,
+        )
+        return 1
+    if stats["fraction"] < stats["min_fraction"]:
+        print(
+            "::warning title=Venue catalog crawl thin::discovered %.1f%% of tracked venues "
+            "(%.0f%% minimum); the run is degraded, not fully healthy" % (
+                stats["fraction"] * 100, stats["min_fraction"] * 100
+            ),
+            flush=True,
+        )
+    return 0
+
 
 def main() -> int:
     try:
-        asyncio.run(main_async())
+        return asyncio.run(main_async())
     except Exception:
         logger.exception("Venue refresh failed")
         return 1
-    return 0
 
 
 if __name__ == "__main__":

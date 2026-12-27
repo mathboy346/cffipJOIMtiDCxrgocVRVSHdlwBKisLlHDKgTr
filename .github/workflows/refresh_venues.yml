@@ -36,6 +36,10 @@ jobs:
         run: python -m backend.jobs.refresh_venues
 
       - name: Commit and push updated venue shards
+        # Run even when the refresh step exited non-zero: a partial or failed
+        # catalog crawl can still produce useful venue additions, and the files
+        # are already written by then. The earlier failure still marks the run.
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
