@@ -12,6 +12,10 @@ concurrency:
   group: refresh-venues
   cancel-in-progress: false
 
+env:
+  RUNNER_TOOL_CACHE: ${{ github.workspace }}/.toolcache
+  AGENT_TOOLSDIRECTORY: ${{ github.workspace }}/.toolcache
+
 jobs:
   refresh:
     name: Crawl BMS catalog and regenerate venue shards

@@ -34,6 +34,10 @@ concurrency:
   group: district-daily
   cancel-in-progress: false
 
+env:
+  RUNNER_TOOL_CACHE: ${{ github.workspace }}/.toolcache
+  AGENT_TOOLSDIRECTORY: ${{ github.workspace }}/.toolcache
+
 jobs:
   # Discovery runs ONCE before the shard matrix and uploads the movie-id
   # universe as an artifact, so every shard scrapes the SAME deterministic
