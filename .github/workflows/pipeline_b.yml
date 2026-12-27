@@ -52,6 +52,8 @@ jobs:
         timeout-minutes: 52
         env:
           BMS_PARTNER_HEADER: ${{ secrets.BMS_PARTNER_HEADER }}
+          BMS_WORKER_URL: ${{ secrets.BMS_WORKER_URL }}
+          BMS_WORKER_KEY: ${{ secrets.BMS_WORKER_KEY }}
           SHARD_ID: ${{ matrix.shard }}
           ADVANCE_DAY_OFFSET: ${{ matrix.day_offset }}
           SHARD_TIME_BUDGET_S: "2400"

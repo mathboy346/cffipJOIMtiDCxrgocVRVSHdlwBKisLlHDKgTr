@@ -212,5 +212,84 @@ class FetchApiRawTests(unittest.TestCase):
                 client.fetch_api_raw("V1", "20261228")
 
 
+class WorkerFallbackTests(unittest.TestCase):
+    """fetch_api_raw falls back to the BMS Worker on a 403 when configured."""
+
+    def _identity(self):
+        ident = client.Identity(shard_id=1)
+        ident.session = Mock()
+        return ident
+
+    def test_403_with_worker_configured_returns_worker_json(self):
+        resp = Mock()
+        resp.status_code = 403
+        resp.text = ""
+        ident = self._identity()
+        ident.session.get.return_value = resp
+        worker_resp = Mock()
+        worker_resp.status_code = 200
+        worker_resp.text = '{"shows": ["worker"]}'
+        worker_resp.json.return_value = {"shows": ["worker"]}
+        fake_requests = Mock()
+        fake_requests.get.return_value = worker_resp
+        env = {
+            "FLARESOLVERR_URL": "",
+            "BMS_WORKER_URL": "https://worker.example",
+            "BMS_WORKER_KEY": "k",
+        }
+        with (
+            patch.object(client, "get_identity", return_value=ident),
+            patch.object(client, "requests", fake_requests),
+            patch.dict(os.environ, env, clear=False),
+        ):
+            data = client.fetch_api_raw("V1", "20261228")
+        self.assertEqual(data, {"shows": ["worker"]})
+        _, kwargs = fake_requests.get.call_args
+        self.assertEqual(kwargs["params"], {"v": "V1", "d": "20261228"})
+        self.assertEqual(kwargs["headers"], {"x-worker-key": "k"})
+
+    def test_403_with_failing_worker_still_raises_blocked(self):
+        resp = Mock()
+        resp.status_code = 403
+        resp.text = ""
+        ident = self._identity()
+        ident.session.get.return_value = resp
+        worker_resp = Mock()
+        worker_resp.status_code = 502
+        worker_resp.text = "denied"
+        fake_requests = Mock()
+        fake_requests.get.return_value = worker_resp
+        env = {
+            "FLARESOLVERR_URL": "",
+            "BMS_WORKER_URL": "https://worker.example",
+            "BMS_WORKER_KEY": "k",
+        }
+        with (
+            patch.object(client, "get_identity", return_value=ident),
+            patch.object(client, "requests", fake_requests),
+            patch.dict(os.environ, env, clear=False),
+        ):
+            with self.assertRaises(client.BlockedError):
+                client.fetch_api_raw("V1", "20261228")
+
+    def test_403_without_worker_raises_blocked(self):
+        resp = Mock()
+        resp.status_code = 403
+        resp.text = ""
+        ident = self._identity()
+        ident.session.get.return_value = resp
+        env = {
+            "FLARESOLVERR_URL": "",
+            "BMS_WORKER_URL": "",
+            "BMS_WORKER_KEY": "",
+        }
+        with (
+            patch.object(client, "get_identity", return_value=ident),
+            patch.dict(os.environ, env, clear=False),
+        ):
+            with self.assertRaises(client.BlockedError):
+                client.fetch_api_raw("V1", "20261228")
+
+
 if __name__ == "__main__":
     unittest.main()

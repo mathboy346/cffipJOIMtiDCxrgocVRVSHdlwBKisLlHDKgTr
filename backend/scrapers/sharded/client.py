@@ -19,6 +19,8 @@ behaviour is unchanged):
   * FLARESOLVERR_URL -- on a blocked/challenged response, retry the fetch
     through FlareSolverr's API and hand its solved HTML/JSON back to the
     existing parsers.
+  * BMS_WORKER_URL / BMS_WORKER_KEY -- on a blocked/challenged response,
+    retry through the BMS Worker (cf_worker byvenue mode) when both are set.
 Identity (UA, impersonation profile, proxy) is derived from SHARD_ID rather
 than randomised per thread, so a shard looks like one consistent client, and
 the session/cookie jar is kept across venues unless a block streak justifies
@@ -48,6 +50,13 @@ except ImportError:
 API_TIMEOUT = 12
 HARD_TIMEOUT = 15
 _HOST = base64.b64decode("aW4uYm9va215c2hvdy5jb20=").decode()
+
+# Optional BMS Worker fallback (bh repo's cf_worker, byvenue mode). Direct
+# first; on a 403/challenge, retry through the Worker when both env values are
+# set. No-op when unset, so the default behaviour is unchanged. Read at call
+# time so tests and runtime config changes do not need a module reload.
+BMS_WORKER_URL_ENV = "BMS_WORKER_URL"
+BMS_WORKER_KEY_ENV = "BMS_WORKER_KEY"
 
 # A small, stable set of ordinary desktop-browser UAs. Each shard picks ONE
 # of them deterministically from SHARD_ID and keeps it for its whole run
@@ -255,6 +264,31 @@ def reset_identity() -> None:
     _log("Identity reset")
 
 
+def _worker_configured() -> bool:
+    return bool(
+        os.environ.get(BMS_WORKER_URL_ENV, "").strip()
+        and os.environ.get(BMS_WORKER_KEY_ENV, "").strip()
+    )
+
+
+def _via_worker(venue_code: str, date_code: str):
+    """Fetch one venue-day through the BMS Worker (cf_worker byvenue mode).
+    Returns the parsed JSON, or raises RuntimeError on a non-JSON/failed
+    Worker response."""
+    resp = requests.get(
+        os.environ.get(BMS_WORKER_URL_ENV, "").strip(),
+        params={"v": venue_code, "d": date_code},
+        headers={"x-worker-key": os.environ.get(BMS_WORKER_KEY_ENV, "").strip()},
+        timeout=API_TIMEOUT,
+    )
+    body = (resp.text or "").strip()
+    if resp.status_code != 200 or not body.startswith("{"):
+        raise RuntimeError(
+            f"BMS Worker fallback failed ({resp.status_code}): {body[:200]}"
+        )
+    return resp.json()
+
+
 @hard_timeout(HARD_TIMEOUT)
 def fetch_api_raw(venue_code: str, date_code: str) -> dict:
     ident = get_identity()
@@ -297,16 +331,26 @@ def fetch_api_raw(venue_code: str, date_code: str) -> dict:
                 f"Non-JSON response for {venue_code} (HTTP {r.status_code})"
             )
 
-    # Optional FlareSolverr fallback (no-op when FLARESOLVERR_URL is unset):
-    # retry the same URL through FlareSolverr's API and hand its solved JSON
-    # back to the caller. On failure, fall through to the BlockedError --
-    # callers still back off exactly as before.
+    # Optional fallbacks for an edge denial (both no-ops when unset):
+    # 1. FlareSolverr: solve the challenge and hand its JSON back.
+    # 2. BMS Worker (cf_worker byvenue mode): a different egress/client that
+    #    already does cookie warm-up and edge caching.
+    # On failure, fall through to the BlockedError -- callers still back off
+    # exactly as before.
     if flaresolverr.enabled():
         solved = flaresolverr.fetch_json(url, session=ident.flaresolverr_session)
         if solved is not None:
             _log(f"FlareSolverr fallback solved {venue_code}")
             return solved
         _log(f"FlareSolverr fallback failed for {venue_code}")
+    if _worker_configured():
+        try:
+            solved = _via_worker(venue_code, date_code)
+        except Exception as exc:
+            _log(f"BMS Worker fallback failed for {venue_code}: {type(exc).__name__}: {exc}")
+        else:
+            _log(f"BMS Worker fallback solved {venue_code}")
+            return solved
     raise blocked
 
 

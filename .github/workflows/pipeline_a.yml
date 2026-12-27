@@ -53,6 +53,8 @@ jobs:
         timeout-minutes: 40
         env:
           BMS_PARTNER_HEADER: ${{ secrets.BMS_PARTNER_HEADER }}
+          BMS_WORKER_URL: ${{ secrets.BMS_WORKER_URL }}
+          BMS_WORKER_KEY: ${{ secrets.BMS_WORKER_KEY }}
           SHARD_ID: ${{ matrix.shard }}
           SHARD_TIME_BUDGET_S: "1800"
           # Optional evasive knobs — empty/unset keeps the defaults (no
