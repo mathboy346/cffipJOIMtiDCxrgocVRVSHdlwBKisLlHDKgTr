@@ -212,6 +212,7 @@ def main() -> int:
             "failed_movies": failed_movies,
             "budget_hit": budget_hit,
             "fetch": dict(client.STATS),
+            "proxy": client.selected_proxy_description(),
         }
 
     try:
@@ -233,6 +234,7 @@ def main() -> int:
             "failed_movies": [],
             "budget_hit": False,
             "fetch": dict(client.STATS),
+            "proxy": client.selected_proxy_description(),
         })
         print(out_path, flush=True)
         return 0

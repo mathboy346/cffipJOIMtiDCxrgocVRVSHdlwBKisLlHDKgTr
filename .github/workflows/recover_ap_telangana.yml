@@ -48,6 +48,13 @@ jobs:
         env:
           SHARD_ID: ${{ matrix.shard }}
           RECOVERY_SHARD_COUNT: 8
+          # Optional evasive knobs — empty/unset keeps the defaults (no
+          # behaviour change). BMS_HTTP_CLIENT is non-secret config (vars);
+          # the proxy pool and FlareSolverr URL may carry credentials/hosts,
+          # so they are secrets.
+          BMS_HTTP_CLIENT: ${{ vars.BMS_HTTP_CLIENT }}
+          BMS_PROXY_POOL: ${{ secrets.BMS_PROXY_POOL }}
+          FLARESOLVERR_URL: ${{ secrets.FLARESOLVERR_URL }}
         run: python -m backend.jobs.recover_region_crawl_shard
 
       - name: Flag failed shard

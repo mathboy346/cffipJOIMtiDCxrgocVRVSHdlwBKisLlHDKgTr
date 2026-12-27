@@ -13,6 +13,12 @@ TransientError / HardTimeoutError keep the full recovery budget.
 Every shard also writes a small status file next to its rows (venues assigned /
 missing, request count, whether the time budget was hit) so the combine job can
 report how complete a cycle was instead of only seeing which row files exist.
+
+Session policy: a shard keeps one session/cookie jar across its venues and
+retry rounds (so the edge sees a consistent client); the identity is only
+reset when a streak of consecutive BlockedErrors (BMS_BLOCK_RESET_STREAK,
+default 3) justifies throwing the session away. A fresh Identity keeps the
+same shard-derived UA/profile/proxy -- only the session and cookies are new.
 """
 
 import json
@@ -23,10 +29,15 @@ import time
 from datetime import datetime
 from typing import Callable
 
+from backend.scrapers import flaresolverr
 from backend.scrapers.parser import dedupe_rows, parse_payload
 from backend.scrapers.sharded import client
 from backend.scrapers.sharded.client import BlockedError, HardTimeoutError, TransientError
-from backend.scrapers.sharded.paths import IST, MAX_RECOVERY_ROUNDS, status_path
+from backend.scrapers.sharded.paths import IST, MAX_RECOVERY_ROUNDS, shard_id, status_path
+
+# Consecutive BlockedErrors before the shard's session is reset. Transient /
+# hard-timeout failures keep the session so its cookies persist across venues.
+BLOCK_RESET_STREAK = int(os.environ.get("BMS_BLOCK_RESET_STREAK", "3"))
 
 # Retry-policy tunables (env-overridable), mirroring bh's sharded runner.
 # Defaults encode "be polite, stop when denied".
@@ -81,6 +92,12 @@ def scrape_shard(
     """
     log = make_logger(log_file)
     client.set_log_fn(log)
+    log(
+        f"CONFIG http_client={client.http_client_name()} "
+        f"proxy={client.selected_proxy_description() or 'direct'} "
+        f"flaresolverr={'on' if flaresolverr.enabled() else 'off'} "
+        f"shard={shard_id()}"
+    )
 
     started = time.monotonic()
     budget = _time_budget_s()
@@ -99,6 +116,20 @@ def scrape_shard(
     blocked_streak = 0
     failure_streak = 0
     cooldowns = 0
+    # Consecutive-block counter for session reset only. Kept separate from
+    # blocked_streak (the early-abort counter) so a session reset does not
+    # also reset the sustained-block abort threshold.
+    session_block_streak = 0
+
+    def note_block(vcode: str, exc: Exception) -> None:
+        """Record an edge denial. Only a streak of consecutive blocks resets
+        the shard's session; transient failures keep it (cookies persist)."""
+        nonlocal session_block_streak
+        session_block_streak += 1
+        if session_block_streak >= BLOCK_RESET_STREAK:
+            client.reset_identity()
+            session_block_streak = 0
+            log(f"BLOCKED {vcode} | {exc} | block streak >= {BLOCK_RESET_STREAK} -> identity reset")
 
     def enrich(rows: list[dict], vcode: str) -> list[dict]:
         meta = venues[vcode]
@@ -136,12 +167,13 @@ def scrape_shard(
             done.add(vcode)
             blocked_streak = 0
             failure_streak = 0
+            session_block_streak = 0
         except BlockedError as e:
             # Edge deny for THIS runner IP. Record, cool down, do not hammer:
             # same IP => same verdict, so extra passes only add denied load.
             blocked.add(vcode)
             blocked_streak += 1
-            log(f"BLOCKED {vcode} | {e}")
+            note_block(vcode, e)
             # Sustained deny => this IP is burned for the run. Stop early so we
             # don't waste origin load and runner minutes pretending otherwise.
             # Partial output + the status file is the honest result.
@@ -158,7 +190,6 @@ def scrape_shard(
             retry.add(vcode)
             blocked_streak = 0
             failure_streak += 1
-            client.reset_identity()
             log(f"FAIL {vcode} | {type(e).__name__}: {str(e)[:80]}")
             # Circuit breaker: pause instead of hammering a struggling origin.
             if failure_streak >= TRANSIENT_ABORT_STREAK:
@@ -204,10 +235,10 @@ def scrape_shard(
                 done.add(vcode)
             except BlockedError as e:
                 blocked.add(vcode)
+                note_block(vcode, e)
                 log(f"RETRY BLOCKED {vcode} | {e}")
             except (TransientError, HardTimeoutError) as e:
                 retry.add(vcode)
-                client.reset_identity()
                 log(f"RETRY FAIL {vcode} | {type(e).__name__}: {str(e)[:80]}")
             except Exception as e:
                 errored.add(vcode)
@@ -306,6 +337,9 @@ def finish_shard(
         "blocked": result.get("blocked", []),
         "errored": result.get("errored", []),
         "aborted_early": result.get("aborted_early", False),
+        # Masked (credentials stripped) so the status file stays safe to keep
+        # in artifacts; empty string = direct connection.
+        "proxy": client.selected_proxy_description(),
     }
     with open(status_path(mode, date_code, sid), "w", encoding="utf-8") as f:
         json.dump(status, f, separators=(",", ":"))

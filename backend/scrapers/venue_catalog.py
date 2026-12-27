@@ -3,10 +3,11 @@
 Separate from the byvenue showtimes scrape (parser.py) — this hits BMS's
 per-city catalog endpoint instead, which lists every venue currently active in
 that city regardless of what's playing there today. Reuses client.py's
-per-thread identity rotation (thread_local cloudscraper session, reset on
-failure) rather than one shared session for every request — a single session
-serving hundreds of concurrent requests is exactly the pattern that gets a
-session rate-limited/blocked after the first batch.
+per-shard stable identity (thread-local sessions that all present the same
+SHARD_ID-derived UA/proxy/profile, kept across failures unless a block streak
+justifies a reset) rather than one shared session for every request — a
+single session serving hundreds of concurrent requests is exactly the pattern
+that gets a session rate-limited/blocked after the first batch.
 """
 import json
 
@@ -22,12 +23,12 @@ def fetch_city_catalog(city_slug: str) -> dict:
     headers = ident.headers()
 
     homepage_url = f"https://in.bookmyshow.com/explore/home/{city_slug}"
-    home_resp = ident.scraper.get(homepage_url, headers=headers, timeout=CATALOG_TIMEOUT)
+    home_resp = ident.session.get(homepage_url, headers=headers, timeout=CATALOG_TIMEOUT)
     if home_resp.status_code != 200:
         raise RuntimeError(f"Homepage fetch failed: HTTP {home_resp.status_code}")
 
     catalog_url = "https://in.bookmyshow.com/serv/getData?cmd=QUICKBOOK&type=MT"
-    catalog_resp = ident.scraper.get(catalog_url, headers=headers, timeout=CATALOG_TIMEOUT)
+    catalog_resp = ident.session.get(catalog_url, headers=headers, timeout=CATALOG_TIMEOUT)
     if catalog_resp.status_code != 200:
         raise RuntimeError(f"Catalog fetch failed: HTTP {catalog_resp.status_code}")
 

@@ -122,6 +122,11 @@ jobs:
           # The discover job's artifact; shards fall back to fetching the
           # live listing themselves when it's absent.
           DISTRICT_MOVIES_FILE: shard_in/district_movies.json
+          # Optional evasive knobs — empty/unset keeps the defaults (no
+          # behaviour change). The proxy pool may carry credentials and the
+          # FlareSolverr URL may carry a host/token, so both are secrets.
+          DISTRICT_PROXY_POOL: ${{ secrets.DISTRICT_PROXY_POOL }}
+          FLARESOLVERR_URL: ${{ secrets.FLARESOLVERR_URL }}
         # Progress and diagnostics go to stderr (visible in this log); stdout
         # carries only the output path on its last line.
         run: |
