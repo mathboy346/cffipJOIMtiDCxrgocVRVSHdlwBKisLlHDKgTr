@@ -121,12 +121,12 @@ async def _ingest_one_date(
         await _ingest_aggregates(summary, mode, show_date)
         return
 
-    # Full ingest: granular + aggregates in parallel (separate DB connections).
+    # Order doesn't matter for correctness (aggregates no longer read bms_show_log —
+    # see backend/ingest.py), granular first just so show_log is available first
+    # for anything else inspecting it mid-run.
     full_t0 = time.monotonic()
-    await asyncio.gather(
-        _ingest_granular(date_rows, mode, show_date),
-        _ingest_aggregates(summary, mode, show_date),
-    )
+    await _ingest_granular(date_rows, mode, show_date)
+    await _ingest_aggregates(summary, mode, show_date)
     logger.info("Full %s/%s ingest finished in %.1fs", mode, show_date, time.monotonic() - full_t0)
 
 
