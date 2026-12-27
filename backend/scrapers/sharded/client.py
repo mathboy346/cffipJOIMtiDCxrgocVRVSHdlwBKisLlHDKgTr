@@ -7,6 +7,22 @@ Spoofing a source header doesn't make a datacenter runner look residential,
 and it is exactly the kind of "get past the block" trick this project does
 not use. See BlockedError below for how a real block is actually handled:
 recognised, logged, and backed off from -- never disguised.
+
+Evasive options (all opt-in via env, all no-ops when unset -- default
+behaviour is unchanged):
+  * BMS_HTTP_CLIENT=curl_cffi -- use curl_cffi's browser impersonation
+    (safari/edge profiles) instead of cloudscraper, for a fingerprint
+    consistent with a real browser. Falls back to cloudscraper when
+    curl_cffi is not installed.
+  * BMS_PROXY_POOL / PROXY_POOL -- comma/newline-separated proxy pool; one
+    proxy is pinned per shard (SHARD_ID) for the shard's whole run.
+  * FLARESOLVERR_URL -- on a blocked/challenged response, retry the fetch
+    through FlareSolverr's API and hand its solved HTML/JSON back to the
+    existing parsers.
+Identity (UA, impersonation profile, proxy) is derived from SHARD_ID rather
+than randomised per thread, so a shard looks like one consistent client, and
+the session/cookie jar is kept across venues unless a block streak justifies
+a reset (see runner.py).
 """
 
 import base64
@@ -17,21 +33,36 @@ import threading
 import time
 from typing import Callable
 
-import cloudscraper
+from backend.scrapers import flaresolverr, proxy_pool
+
+try:
+    import cloudscraper
+except ImportError:  # pinned dep in requirements-scrape.txt; absent only in
+    cloudscraper = None  # minimal test envs -- _build_session degrades gracefully.
+
+try:
+    import requests
+except ImportError:
+    requests = None
 
 API_TIMEOUT = 12
 HARD_TIMEOUT = 15
 _HOST = base64.b64decode("aW4uYm9va215c2hvdy5jb20=").decode()
 
-# A small, stable set of ordinary desktop-browser UAs. Rotating through more
-# of them, or impersonating a specific browser/TLS fingerprint, wouldn't
-# change an IP-reputation verdict -- it would just be a different flavour of
-# the same spoofing this file deliberately avoids.
+# A small, stable set of ordinary desktop-browser UAs. Each shard picks ONE
+# of them deterministically from SHARD_ID and keeps it for its whole run
+# (see Identity), instead of rotating randomly per thread.
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/119 Safari/537.36",
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/118 Safari/537.36",
 ]
+
+# curl_cffi impersonation profiles for BMS_HTTP_CLIENT=curl_cffi. Safari and
+# Edge are preferred here (Chrome impersonation is the most common scraping
+# fingerprint); a shard's profile is fixed for its whole run so one shard
+# presents one consistent browser fingerprint.
+CURL_CFFI_PROFILES = ("safari", "edge")
 
 # Markers seen in edge-deny / challenge pages (Cloudflare and relatives), used
 # only to classify a non-JSON response -- never sent anywhere.
@@ -110,12 +141,92 @@ def partner_header(env_name: str) -> dict[str, str]:
     return {name: value} if name and value else {}
 
 
-class Identity:
-    def __init__(self) -> None:
-        self.ua = random.choice(USER_AGENTS)
-        self.scraper = cloudscraper.create_scraper(
+def _shard_id() -> int:
+    """SHARD_ID as a positive int (default 1); mirrors paths.shard_id() but
+    kept local so this module stays importable on its own."""
+    try:
+        return max(int(os.environ.get("SHARD_ID", "1")), 1)
+    except ValueError:
+        return 1
+
+
+def curl_cffi_profile_for(shard_id: int) -> str:
+    """The curl_cffi impersonation profile pinned for one shard."""
+    sid = max(int(shard_id), 1)
+    return CURL_CFFI_PROFILES[(sid - 1) % len(CURL_CFFI_PROFILES)]
+
+
+def _curl_cffi_requests():
+    """curl_cffi's requests-compatible API module, or None when curl_cffi is
+    not installed (the caller then falls back to cloudscraper/requests)."""
+    try:
+        from curl_cffi import requests as cffi_requests
+    except ImportError:
+        return None
+    return cffi_requests
+
+
+def http_client_name() -> str:
+    """Which HTTP stack this shard will use: 'curl_cffi' when selected via
+    BMS_HTTP_CLIENT and importable, else 'cloudscraper' (the default), else
+    bare 'requests' as a last resort."""
+    choice = os.environ.get("BMS_HTTP_CLIENT", "").strip().lower().replace("-", "_")
+    if choice == "curl_cffi" and _curl_cffi_requests() is not None:
+        return "curl_cffi"
+    if cloudscraper is not None:
+        return "cloudscraper"
+    return "requests"
+
+
+def _build_session(impersonate: str):
+    """curl_cffi Session (with browser impersonation) when BMS_HTTP_CLIENT
+    selects it and it is importable; else a cloudscraper session; else a bare
+    requests Session. Both curl_cffi and cloudscraper sessions expose the same
+    .get(url, headers=..., timeout=..., proxies=...) -> .status_code/.text/.json()
+    surface the fetchers rely on."""
+    if http_client_name() == "curl_cffi":
+        cffi_requests = _curl_cffi_requests()
+        return cffi_requests.Session(impersonate=impersonate)
+    if cloudscraper is not None:
+        return cloudscraper.create_scraper(
             browser={"browser": "chrome", "platform": "windows", "desktop": True}
         )
+    return requests.Session()
+
+
+def selected_proxy() -> str | None:
+    """The proxy this shard is pinned to (None = direct), from
+    BMS_PROXY_POOL / PROXY_POOL via sticky SHARD_ID selection."""
+    return proxy_pool.select_sticky_proxy(
+        proxy_pool.proxy_pool_for(("BMS_PROXY_POOL", "PROXY_POOL")), _shard_id()
+    )
+
+
+def selected_proxy_description() -> str:
+    """Masked (credentials stripped) proxy for logs/status files."""
+    return proxy_pool.describe_proxy(selected_proxy())
+
+
+class Identity:
+    """One shard's stable client identity: fixed UA, fixed curl_cffi
+    impersonation profile, one pinned proxy, and one session (cookie jar)
+    kept for the shard's whole run. All derived from SHARD_ID -- not random
+    per thread -- so a shard looks like a single consistent client to the
+    edge. Threads within a shard still get their own session objects (for
+    thread safety) but every session presents this same identity."""
+
+    def __init__(self, shard_id: int | None = None) -> None:
+        self.shard_id = shard_id if shard_id is not None else _shard_id()
+        self.ua = USER_AGENTS[(self.shard_id - 1) % len(USER_AGENTS)]
+        self.cffi_profile = curl_cffi_profile_for(self.shard_id)
+        self.proxy = proxy_pool.select_sticky_proxy(
+            proxy_pool.proxy_pool_for(("BMS_PROXY_POOL", "PROXY_POOL")), self.shard_id
+        )
+        self.proxies = {"http": self.proxy, "https": self.proxy} if self.proxy else None
+        self.session = _build_session(self.cffi_profile)
+        # Stable name so FlareSolverr (when configured) keeps this shard's
+        # challenge cookies across the run.
+        self.flaresolverr_session = f"shard-{self.shard_id}-bms"
 
     def headers(self) -> dict[str, str]:
         # No X-Forwarded-For / Client-IP spoofing here on purpose -- see the
@@ -151,34 +262,52 @@ def fetch_api_raw(venue_code: str, date_code: str) -> dict:
         f"https://{_HOST}/api/v2/mobile/showtimes/byvenue"
         f"?venueCode={venue_code}&dateCode={date_code}"
     )
+    kwargs: dict = {"headers": ident.headers(), "timeout": API_TIMEOUT}
+    if ident.proxies:
+        kwargs["proxies"] = ident.proxies
     try:
-        r = ident.scraper.get(url, headers=ident.headers(), timeout=API_TIMEOUT)
+        r = ident.session.get(url, **kwargs)
     except Exception as exc:
         raise TransientError(f"transport error: {type(exc).__name__}") from exc
 
     # Explicit edge-deny: never treat as transient. Caller must back off, not
     # re-hammer the same runner IP.
+    blocked: BlockedError | None = None
     if r.status_code == 403:
-        raise BlockedError(f"HTTP 403 for {venue_code}", status=403)
-    if r.status_code == 429:
+        blocked = BlockedError(f"HTTP 403 for {venue_code}", status=403)
+    elif r.status_code == 429:
         raise TransientError(f"HTTP 429 for {venue_code}")
-    if 500 <= r.status_code <= 599:
+    elif 500 <= r.status_code <= 599:
         raise TransientError(f"HTTP {r.status_code} for {venue_code}")
-
-    body = (r.text or "").strip()
-    if not body.startswith("{"):
+    else:
+        body = (r.text or "").strip()
+        if body.startswith("{"):
+            try:
+                return r.json()
+            except Exception as exc:
+                raise TransientError(f"JSON decode failed for {venue_code}") from exc
         lowered = body[:2000].lower()
         if r.status_code in (401, 403) or any(m in lowered for m in _BLOCK_MARKERS):
-            raise BlockedError(
+            blocked = BlockedError(
                 f"Blocked / challenge page for {venue_code} (HTTP {r.status_code})",
                 status=r.status_code,
             )
-        raise TransientError(f"Non-JSON response for {venue_code} (HTTP {r.status_code})")
+        else:
+            raise TransientError(
+                f"Non-JSON response for {venue_code} (HTTP {r.status_code})"
+            )
 
-    try:
-        return r.json()
-    except Exception as exc:
-        raise TransientError(f"JSON decode failed for {venue_code}") from exc
+    # Optional FlareSolverr fallback (no-op when FLARESOLVERR_URL is unset):
+    # retry the same URL through FlareSolverr's API and hand its solved JSON
+    # back to the caller. On failure, fall through to the BlockedError --
+    # callers still back off exactly as before.
+    if flaresolverr.enabled():
+        solved = flaresolverr.fetch_json(url, session=ident.flaresolverr_session)
+        if solved is not None:
+            _log(f"FlareSolverr fallback solved {venue_code}")
+            return solved
+        _log(f"FlareSolverr fallback failed for {venue_code}")
+    raise blocked
 
 
 # Inter-request pacing, scaled by recent failures/blocks. Under an

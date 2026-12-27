@@ -10,11 +10,17 @@ GH Actions runner IPs in mid-July, then the district-proxy Worker itself in
 early August, likely because Cloudflare Workers are a common enough scraping
 vector that District (or whatever's in front of it) started blocking that
 traffic class specifically. Neither path has proven durably reliable on its
-own, so every fetch tries direct first and falls back to the Worker
-(district_worker/, bh repo) only on a 403 specifically — never on a 404 or
-other error, so a movie that's genuinely not showing in a city doesn't
-trigger a pointless extra round-trip. The fallback is a no-op if
-DISTRICT_WORKER_URL/DISTRICT_WORKER_KEY aren't set.
+own, so every fetch tries direct first and falls back only on a 403: through
+FlareSolverr when FLARESOLVERR_URL is set, else the Worker (district_worker/,
+bh repo) when DISTRICT_WORKER_URL/DISTRICT_WORKER_KEY are set — never on a
+404 or other error, so a movie that's genuinely not showing in a city doesn't
+trigger a pointless extra round-trip. Both fallbacks are no-ops when their
+env is unset, leaving the direct-only behaviour exactly as before.
+
+Direct fetches also go through ONE persistent requests.Session per shard (a
+cookie jar kept across movies/cities) and, when DISTRICT_PROXY_POOL /
+PROXY_POOL is set, through a single proxy pinned by SHARD_ID for the shard's
+whole run (see backend/scrapers/proxy_pool.py).
 """
 
 import os
@@ -23,6 +29,8 @@ import threading
 import time
 
 import requests
+
+from backend.scrapers import flaresolverr, proxy_pool
 
 API_TIMEOUT = 15
 WORKER_URL = os.environ.get("DISTRICT_WORKER_URL", "")
@@ -50,9 +58,62 @@ def _partner_header() -> dict[str, str]:
 
 _BROWSER_HEADERS.update(_partner_header())
 
+
+def _shard_id() -> int:
+    """SHARD_ID as a positive int (default 1), matching daily_shard.shard_id()."""
+    try:
+        return max(int(os.environ.get("SHARD_ID", "1")), 1)
+    except ValueError:
+        return 1
+
+
+def build_session() -> requests.Session:
+    """A persistent session (cookie jar) for this shard's whole run, pinned to
+    one proxy from DISTRICT_PROXY_POOL / PROXY_POOL when set (sticky per
+    SHARD_ID). Unset pool -> plain direct session, as before."""
+    session = requests.Session()
+    proxy = proxy_pool.select_sticky_proxy(
+        proxy_pool.proxy_pool_for(("DISTRICT_PROXY_POOL", "PROXY_POOL")), _shard_id()
+    )
+    if proxy:
+        session.proxies.update({"http": proxy, "https": proxy})
+    return session
+
+
+_SESSION: requests.Session | None = None
+
+
+def _get_session() -> requests.Session:
+    """Lazily-built shard-local session, reused by every direct fetch so
+    District sees one consistent client (cookies included) per shard."""
+    global _SESSION
+    if _SESSION is None:
+        _SESSION = build_session()
+    return _SESSION
+
+
+def selected_proxy_description() -> str:
+    """Masked (credentials stripped) proxy for logs/status files; empty = direct."""
+    proxy = proxy_pool.select_sticky_proxy(
+        proxy_pool.proxy_pool_for(("DISTRICT_PROXY_POOL", "PROXY_POOL")), _shard_id()
+    )
+    return proxy_pool.describe_proxy(proxy)
+
+
 _NEXT_DATA_RE = re.compile(
     r'<script id="__NEXT_DATA__" type="application/json">([\s\S]*?)</script>'
 )
+
+
+def _next_data_from_html(html: str) -> dict:
+    """Extract + parse the __NEXT_DATA__ blob from a District page; RuntimeError
+    when it's missing (page shape changed)."""
+    match = _NEXT_DATA_RE.search(html)
+    if not match:
+        raise RuntimeError("No __NEXT_DATA__ found — page shape may have changed")
+    import json
+
+    return json.loads(match.group(1))
 
 
 class NotFoundError(Exception):
@@ -102,46 +163,56 @@ def fetch_movie_sessions_raw(movie_id: str, city_slug: str, from_date: str | Non
     # "-in-{city}-MV{id}" suffix is actually resolved.
     url = f"https://www.district.in/movies/x-movie-tickets-in-{city_slug}-MV{movie_id}"
     direct_params = {"fromdate": from_date} if from_date else None
-    resp = requests.get(url, params=direct_params, headers=_BROWSER_HEADERS, timeout=API_TIMEOUT)
+    resp = _get_session().get(
+        url, params=direct_params, headers=_BROWSER_HEADERS, timeout=API_TIMEOUT
+    )
 
-    if resp.status_code == 403 and _worker_configured():
-        direct_status = resp.status_code
-        worker_params = {"movie_id": movie_id, "city": city_slug}
-        if from_date:
-            worker_params["from_date"] = from_date
-        resp = _via_worker(worker_params)
-        if resp.status_code == 404:
-            raise NotFoundError(f"{movie_id}/{city_slug} not found on District")
-        if resp.status_code != 200:
-            raise RuntimeError(
-                f"District blocked the direct fetch ({direct_status}) and the "
-                f"Worker fallback also failed ({resp.status_code}): {resp.text[:200]}"
+    if resp.status_code == 403:
+        # Optional FlareSolverr fallback first (no-op when FLARESOLVERR_URL is
+        # unset): solve the challenge, then parse __NEXT_DATA__ from its HTML.
+        if flaresolverr.enabled():
+            html = flaresolverr.fetch_html(
+                url, session=f"shard-{_shard_id()}-district"
             )
-        return resp.json()
+            if html:
+                return _next_data_from_html(html)
+        if _worker_configured():
+            direct_status = resp.status_code
+            worker_params = {"movie_id": movie_id, "city": city_slug}
+            if from_date:
+                worker_params["from_date"] = from_date
+            resp = _via_worker(worker_params)
+            if resp.status_code == 404:
+                raise NotFoundError(f"{movie_id}/{city_slug} not found on District")
+            if resp.status_code != 200:
+                raise RuntimeError(
+                    f"District blocked the direct fetch ({direct_status}) and the "
+                    f"fallback also failed ({resp.status_code}): {resp.text[:200]}"
+                )
+            return resp.json()
 
     if resp.status_code == 404:
         raise NotFoundError(f"{movie_id}/{city_slug} not found on District")
     if resp.status_code != 200:
         raise RuntimeError(f"District returned {resp.status_code}")
 
-    match = _NEXT_DATA_RE.search(resp.text)
-    if not match:
-        raise RuntimeError("No __NEXT_DATA__ found — page shape may have changed")
-    import json
-
-    return json.loads(match.group(1))
+    return _next_data_from_html(resp.text)
 
 
 def fetch_movies_listing_html() -> str:
     """Fetch the general /movies/ listing page — used to discover currently
     showing/upcoming movie IDs and a sample of cities each is linked for.
-    Same direct-first, Worker-on-403-fallback pattern as
-    fetch_movie_sessions_raw."""
-    resp = requests.get(
-        "https://www.district.in/movies/", headers=_BROWSER_HEADERS, timeout=API_TIMEOUT
-    )
-    if resp.status_code == 403 and _worker_configured():
-        resp = _via_worker({"mode": "discover"})
+    Same direct-first, fallback-on-403 pattern as fetch_movie_sessions_raw
+    (FlareSolverr when FLARESOLVERR_URL is set, else the Worker)."""
+    url = "https://www.district.in/movies/"
+    resp = _get_session().get(url, headers=_BROWSER_HEADERS, timeout=API_TIMEOUT)
+    if resp.status_code == 403:
+        if flaresolverr.enabled():
+            html = flaresolverr.fetch_html(url, session=f"shard-{_shard_id()}-district")
+            if html:
+                return html
+        if _worker_configured():
+            resp = _via_worker({"mode": "discover"})
     resp.raise_for_status()
     return resp.text
 

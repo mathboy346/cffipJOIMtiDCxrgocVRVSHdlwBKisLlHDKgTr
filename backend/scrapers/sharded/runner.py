@@ -6,6 +6,12 @@ output path reliably. Human-readable summaries go to stderr.
 Every shard also writes a small status file next to its rows (venues assigned /
 missing, request count, whether the time budget was hit) so the combine job can
 report how complete a cycle was instead of only seeing which row files exist.
+
+Session policy: a shard keeps one session/cookie jar across its venues and
+retry rounds (so the edge sees a consistent client); the identity is only
+reset when a streak of consecutive BlockedErrors (BMS_BLOCK_RESET_STREAK,
+default 3) justifies throwing the session away. A fresh Identity keeps the
+same shard-derived UA/profile/proxy -- only the session and cookies are new.
 """
 
 import json
@@ -16,9 +22,14 @@ import time
 from datetime import datetime
 from typing import Callable
 
+from backend.scrapers import flaresolverr
 from backend.scrapers.parser import dedupe_rows, parse_payload
 from backend.scrapers.sharded import client
-from backend.scrapers.sharded.paths import IST, MAX_RECOVERY_ROUNDS, status_path
+from backend.scrapers.sharded.paths import IST, MAX_RECOVERY_ROUNDS, shard_id, status_path
+
+# Consecutive BlockedErrors before the shard's session is reset (see module
+# docstring). Transient/other failures keep the session so its cookies persist.
+BLOCK_RESET_STREAK = int(os.environ.get("BMS_BLOCK_RESET_STREAK", "3"))
 
 
 def make_logger(log_file: str):
@@ -62,6 +73,12 @@ def scrape_shard(
     """
     log = make_logger(log_file)
     client.set_log_fn(log)
+    log(
+        f"CONFIG http_client={client.http_client_name()} "
+        f"proxy={client.selected_proxy_description() or 'direct'} "
+        f"flaresolverr={'on' if flaresolverr.enabled() else 'off'} "
+        f"shard={shard_id()}"
+    )
 
     started = time.monotonic()
     budget = _time_budget_s()
@@ -74,6 +91,22 @@ def scrape_shard(
     done: set[str] = set()
     attempts = 0
     budget_hit = False
+    block_streak = 0
+
+    def note_failure(vcode: str, label: str, exc: Exception) -> None:
+        """Record a failed venue. Only a streak of consecutive blocks resets
+        the shard's session; transient/other failures keep it (its cookies
+        persist for the shard's whole run)."""
+        nonlocal block_streak
+        retry.add(vcode)
+        if isinstance(exc, client.BlockedError):
+            block_streak += 1
+            if block_streak >= BLOCK_RESET_STREAK:
+                client.reset_identity()
+                block_streak = 0
+                log(f"{label} {vcode} | block streak >= {BLOCK_RESET_STREAK} -> identity reset")
+        else:
+            block_streak = 0
 
     def enrich(rows: list[dict], vcode: str) -> list[dict]:
         meta = venues[vcode]
@@ -109,9 +142,9 @@ def scrape_shard(
         try:
             process_venue(vcode)
             done.add(vcode)
+            block_streak = 0
         except Exception as e:
-            retry.add(vcode)
-            client.reset_identity()
+            note_failure(vcode, "FAIL", e)
             log(f"FAIL {vcode} | {type(e).__name__}: {str(e)[:80]}")
         time.sleep(random.uniform(0.35, 0.7))
 
@@ -134,9 +167,9 @@ def scrape_shard(
             try:
                 process_venue(vcode)
                 done.add(vcode)
+                block_streak = 0
             except Exception as e:
-                retry.add(vcode)
-                client.reset_identity()
+                note_failure(vcode, "RETRY FAIL", e)
                 log(f"RETRY FAIL {vcode} | {type(e).__name__}: {str(e)[:80]}")
             time.sleep(random.uniform(0.4, 0.8))
 
@@ -184,6 +217,9 @@ def finish_shard(
         "attempts": result["attempts"],
         "elapsed_s": result["elapsed_s"],
         "budget_hit": result["budget_hit"],
+        # Masked (credentials stripped) so the status file stays safe to keep
+        # in artifacts; empty string = direct connection.
+        "proxy": client.selected_proxy_description(),
     }
     with open(status_path(mode, date_code, sid), "w", encoding="utf-8") as f:
         json.dump(status, f, separators=(",", ":"))

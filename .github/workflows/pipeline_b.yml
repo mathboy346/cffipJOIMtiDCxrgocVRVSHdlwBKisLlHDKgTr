@@ -55,6 +55,13 @@ jobs:
           SHARD_ID: ${{ matrix.shard }}
           ADVANCE_DAY_OFFSET: ${{ matrix.day_offset }}
           SHARD_TIME_BUDGET_S: "2400"
+          # Optional evasive knobs — empty/unset keeps the defaults (no
+          # behaviour change). BMS_HTTP_CLIENT is non-secret config (vars);
+          # the proxy pool and FlareSolverr URL may carry credentials/hosts,
+          # so they are secrets.
+          BMS_HTTP_CLIENT: ${{ vars.BMS_HTTP_CLIENT }}
+          BMS_PROXY_POOL: ${{ secrets.BMS_PROXY_POOL }}
+          FLARESOLVERR_URL: ${{ secrets.FLARESOLVERR_URL }}
         run: |
           mkdir -p shard_out
           OUT=$(python -m backend.scrapers.sharded.advance_shard)

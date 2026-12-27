@@ -140,7 +140,7 @@ def main() -> int:
         # whole run instead of 24 red shard failures.
         reason = f"{type(e).__name__}: {redact_urls(str(e))[:200]}"
         _log(f"DISTRICT SHARD {sid} | movie listing unavailable | {reason}")
-        _write_outputs(out_path, sid, [], {"listing_ok": False, "error": reason, "movies": 0, "fetch": dict(client.STATS)})
+        _write_outputs(out_path, sid, [], {"listing_ok": False, "error": reason, "movies": 0, "fetch": dict(client.STATS), "proxy": client.selected_proxy_description()})
         print(out_path, flush=True)
         return 0
 
@@ -171,7 +171,8 @@ def main() -> int:
     stats = dict(client.STATS)
     _write_outputs(
         out_path, sid, deduped,
-        {"listing_ok": True, "error": None, "movies": len(my_movie_ids), "fetch": stats},
+        {"listing_ok": True, "error": None, "movies": len(my_movie_ids), "fetch": stats,
+         "proxy": client.selected_proxy_description()},
     )
 
     _log(f"DONE | rows={len(deduped)} | page fetches {stats} | wrote {out_path}")

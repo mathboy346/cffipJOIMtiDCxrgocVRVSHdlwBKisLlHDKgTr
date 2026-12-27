@@ -67,6 +67,11 @@ jobs:
           SHARD_ID: ${{ matrix.shard }}
           DISTRICT_WORKER_URL: ${{ secrets.DISTRICT_WORKER_URL }}
           DISTRICT_WORKER_KEY: ${{ secrets.DISTRICT_WORKER_KEY }}
+          # Optional evasive knobs — empty/unset keeps the defaults (no
+          # behaviour change). The proxy pool may carry credentials and the
+          # FlareSolverr URL may carry a host/token, so both are secrets.
+          DISTRICT_PROXY_POOL: ${{ secrets.DISTRICT_PROXY_POOL }}
+          FLARESOLVERR_URL: ${{ secrets.FLARESOLVERR_URL }}
         # Progress and diagnostics go to stderr (visible in this log); stdout
         # carries only the output path on its last line.
         run: |
