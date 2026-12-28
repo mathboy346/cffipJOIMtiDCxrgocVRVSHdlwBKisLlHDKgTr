@@ -37,12 +37,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
+        run: python3 --version
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip3 install -r requirements.txt
 
       - name: Run shard
         id: shard
@@ -59,7 +57,7 @@ jobs:
           BMS_HTTP_CLIENT: ${{ vars.BMS_HTTP_CLIENT }}
           BMS_PROXY_POOL: ${{ secrets.BMS_PROXY_POOL }}
           FLARESOLVERR_URL: ${{ secrets.FLARESOLVERR_URL }}
-        run: python -m backend.jobs.recover_region_crawl_shard
+        run: python3 -m backend.jobs.recover_region_crawl_shard
 
       - name: Flag failed shard
         if: steps.shard.outcome == 'failure'
@@ -87,12 +85,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
+        run: python3 --version
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip3 install -r requirements.txt
 
       - name: Download all shard results
         uses: actions/download-artifact@v8
@@ -104,7 +100,7 @@ jobs:
       - name: Combine and merge (additive only, no pruning)
         env:
           DATABASE_URL: ${{ secrets.PIPE_DSN }}
-        run: python -m backend.jobs.recover_region_combine
+        run: python3 -m backend.jobs.recover_region_combine
 
       - name: Commit and push updated venue shards
         run: |

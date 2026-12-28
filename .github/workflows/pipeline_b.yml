@@ -41,12 +41,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
+        run: python3 --version
 
       - name: Install dependencies
-        run: pip install -r requirements-scrape.txt
+        run: pip3 install -r requirements-scrape.txt
 
       - name: Run shard
         id: shard
@@ -70,7 +68,7 @@ jobs:
           FLARESOLVERR_URL: ${{ secrets.FLARESOLVERR_URL }}
         run: |
           mkdir -p shard_out
-          OUT=$(python -m backend.scrapers.sharded.advance_shard)
+          OUT=$(python3 -m backend.scrapers.sharded.advance_shard)
           cp "$OUT" "shard_out/detailed-${{ matrix.shard }}-${{ matrix.day_offset }}.json"
           cp "$(dirname "$OUT")/status${{ matrix.shard }}.json" "shard_out/status-${{ matrix.shard }}-${{ matrix.day_offset }}.json"
 
@@ -99,9 +97,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
+        run: python3 --version
 
       - name: Download shard artifacts
         id: download
@@ -131,7 +127,7 @@ jobs:
           ADVANCE_OFFSETS: "1,2,3"
         run: |
           mkdir -p shard_data combined
-          python -m backend.scrapers.sharded.combine \
+          python3 -m backend.scrapers.sharded.combine \
             --mode advance \
             --input-dir shard_data \
             --output combined/final_rows.json
@@ -150,7 +146,7 @@ jobs:
       # coverage report above). Runs after the upload so artifacts are kept.
       - name: Fail if nothing was scraped
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import json, sys
           n = len(json.load(open("combined/final_rows.json")))
           if n == 0:
@@ -184,7 +180,7 @@ jobs:
 
       - name: Append coverage snapshot
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import json, os
           from datetime import datetime, timezone
           src = "combined/coverage.json"
@@ -230,12 +226,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
+        run: python3 --version
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip3 install -r requirements.txt
 
       - name: Download combined rows
         id: download
@@ -257,7 +251,7 @@ jobs:
           DATABASE_URL: ${{ secrets.PIPE_DSN }}
           SHOW_LOG_USE_COPY: "1"
         run: |
-          python -m backend.jobs.ingest_combined \
+          python3 -m backend.jobs.ingest_combined \
             --mode advance \
             --rows-file combined/final_rows.json \
             --granular-only
@@ -273,12 +267,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
+        run: python3 --version
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip3 install -r requirements.txt
 
       - name: Download combined rows
         id: download
@@ -299,7 +291,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.PIPE_DSN }}
         run: |
-          python -m backend.jobs.ingest_combined \
+          python3 -m backend.jobs.ingest_combined \
             --mode advance \
             --rows-file combined/final_rows.json \
             --aggregates-only
