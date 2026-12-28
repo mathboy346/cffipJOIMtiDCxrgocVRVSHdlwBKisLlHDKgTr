@@ -43,6 +43,32 @@ class SessionBuildTests(unittest.TestCase):
         self.assertIs(first, second)
         client._SESSION = None
 
+    def test_curl_cffi_selected_when_available(self):
+        fake = Mock()
+        env = {"SHARD_ID": "2", "DISTRICT_HTTP_CLIENT": "curl_cffi"}
+        with (
+            patch.object(client, "cffi_requests", fake),
+            patch.dict(os.environ, env, clear=False),
+        ):
+            session = client.build_session()
+            expected_profile = client._cffi_profile()
+        fake.Session.assert_called_once_with(impersonate=expected_profile)
+        self.assertEqual(expected_profile, client.CURL_CFFI_PROFILES[(2 - 1) % 2])
+
+    def test_falls_back_to_requests_when_curl_cffi_unavailable(self):
+        env = {"DISTRICT_HTTP_CLIENT": "curl_cffi"}
+        with (
+            patch.object(client, "cffi_requests", None),
+            patch.dict(os.environ, env, clear=False),
+        ):
+            session = client.build_session()
+        self.assertIsInstance(session, client.requests.Session)
+
+    def test_default_is_requests_when_env_unset(self):
+        with patch.dict(os.environ, {"DISTRICT_HTTP_CLIENT": ""}, clear=False):
+            session = client.build_session()
+        self.assertIsInstance(session, client.requests.Session)
+
 
 class ListingFetchTests(unittest.TestCase):
     def test_listing_uses_shard_session(self):

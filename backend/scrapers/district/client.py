@@ -17,10 +17,12 @@ bh repo) when DISTRICT_WORKER_URL/DISTRICT_WORKER_KEY are set — never on a
 trigger a pointless extra round-trip. Both fallbacks are no-ops when their
 env is unset, leaving the direct-only behaviour exactly as before.
 
-Direct fetches also go through ONE persistent requests.Session per shard (a
-cookie jar kept across movies/cities) and, when DISTRICT_PROXY_POOL /
-PROXY_POOL is set, through a single proxy pinned by SHARD_ID for the shard's
-whole run (see backend/scrapers/proxy_pool.py).
+Direct fetches also go through ONE persistent session per shard (a cookie jar
+kept across movies/cities) and, when DISTRICT_PROXY_POOL / PROXY_POOL is set,
+through a single proxy pinned by SHARD_ID for the shard's whole run (see
+backend/scrapers/proxy_pool.py). DISTRICT_HTTP_CLIENT=curl_cffi selects a
+fingerprint-consistent curl_cffi session (safari/edge) instead of plain
+requests; it falls back to requests when curl_cffi is unavailable.
 """
 
 import os
@@ -32,9 +34,19 @@ import requests
 
 from backend.scrapers import flaresolverr, proxy_pool
 
+try:
+    from curl_cffi import requests as cffi_requests
+except ImportError:
+    cffi_requests = None
+
 API_TIMEOUT = 15
 WORKER_URL = os.environ.get("DISTRICT_WORKER_URL", "")
 WORKER_KEY = os.environ.get("DISTRICT_WORKER_KEY", "")
+
+# curl_cffi impersonation profiles for DISTRICT_HTTP_CLIENT=curl_cffi. Same
+# reasoning as the BMS client: a coherent browser fingerprint (not a spoofed
+# header set) is the cheapest way to stop being classified as a bot.
+CURL_CFFI_PROFILES = ("safari", "edge")
 
 _BROWSER_HEADERS = {
     "User-Agent": (
@@ -67,23 +79,36 @@ def _shard_id() -> int:
         return 1
 
 
-def build_session() -> requests.Session:
+def _cffi_profile() -> str:
+    sid = _shard_id()
+    return CURL_CFFI_PROFILES[(sid - 1) % len(CURL_CFFI_PROFILES)]
+
+
+def build_session():
     """A persistent session (cookie jar) for this shard's whole run, pinned to
     one proxy from DISTRICT_PROXY_POOL / PROXY_POOL when set (sticky per
-    SHARD_ID). Unset pool -> plain direct session, as before."""
-    session = requests.Session()
+    SHARD_ID). Unset pool -> plain direct session, as before.
+
+    DISTRICT_HTTP_CLIENT=curl_cffi selects a fingerprint-consistent curl_cffi
+    session (safari/edge profiles) instead of a plain requests session; it
+    falls back to requests when curl_cffi is not installed."""
     proxy = proxy_pool.select_sticky_proxy(
         proxy_pool.proxy_pool_for(("DISTRICT_PROXY_POOL", "PROXY_POOL")), _shard_id()
     )
+    choice = os.environ.get("DISTRICT_HTTP_CLIENT", "").strip().lower().replace("-", "_")
+    if choice == "curl_cffi" and cffi_requests is not None:
+        session = cffi_requests.Session(impersonate=_cffi_profile())
+    else:
+        session = requests.Session()
     if proxy:
         session.proxies.update({"http": proxy, "https": proxy})
     return session
 
 
-_SESSION: requests.Session | None = None
+_SESSION = None
 
 
-def _get_session() -> requests.Session:
+def _get_session():
     """Lazily-built shard-local session, reused by every direct fetch so
     District sees one consistent client (cookies included) per shard."""
     global _SESSION
