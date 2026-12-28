@@ -64,6 +64,7 @@ jobs:
         continue-on-error: true
         env:
           DISTRICT_PARTNER_HEADER: ${{ secrets.DISTRICT_PARTNER_HEADER }}
+          DISTRICT_HTTP_CLIENT: ${{ vars.DISTRICT_HTTP_CLIENT }}
           DISCOVER_OUTPUT_DIR: shard_out
         run: python3 -m backend.scrapers.district.discover
 
@@ -112,6 +113,7 @@ jobs:
         timeout-minutes: 65
         env:
           DISTRICT_PARTNER_HEADER: ${{ secrets.DISTRICT_PARTNER_HEADER }}
+          DISTRICT_HTTP_CLIENT: ${{ vars.DISTRICT_HTTP_CLIENT }}
           SHARD_ID: ${{ matrix.shard }}
           # 20 concurrent city fetches per shard: enough parallelism for the
           # 24-shard matrix to finish inside the 2-hour District cadence on
