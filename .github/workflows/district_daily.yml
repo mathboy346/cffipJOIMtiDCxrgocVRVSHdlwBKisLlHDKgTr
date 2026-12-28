@@ -113,6 +113,10 @@ jobs:
         env:
           DISTRICT_PARTNER_HEADER: ${{ secrets.DISTRICT_PARTNER_HEADER }}
           SHARD_ID: ${{ matrix.shard }}
+          # 20 concurrent city fetches per shard: enough parallelism for the
+          # 24-shard matrix to finish inside the 2-hour District cadence on
+          # three self-hosted runners, still polite to one residential IP.
+          DISTRICT_CITY_WORKERS: "20"
           # Explicit so the shard math (DISTRICT_SHARD_COUNT) is not coupled
           # to the hardcoded matrix list above -- change one without the
           # other silently splitting movies unevenly.
